@@ -13,8 +13,8 @@ window.DOFLOW_CONFIG = {
   links: {
     kmong: "https://kmong.com/@doflow-placeholder",
     email: "contact@doflow.example.com",
-    github: "https://github.com/doflow-placeholder",
-    skillAuditGuardRepo: "https://github.com/doflow-placeholder/skill-audit-guard",
+    github: "https://github.com/AIOADAA",
+    skillAuditGuardRepo: "https://github.com/AIOADAA/skill-audit-guard",
   },
 
   // 응답 안내 문구
