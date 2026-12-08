@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoFlow 1분 매장 홍보 쇼츠·릴스 생성기 — 서버비 0원 로컬 스튜디오</title>
+  <meta
+    name="description"
+    content="로그인·설치·서버 전송 없이 사장님 PC·스마트폰 브라우저에서 1분 만에 9:16 세로 매장 홍보 영상과 인스타·쇼츠·당근 글을 만드는 무료 도구."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23141618'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%230F5C48' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='22' font-weight='700' fill='%23F6F5F0'%3EDF%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#studio-main">스튜디오 본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DF</span>
+        <div class="brand-text">
+          <strong>DoFlow 1분 매장 쇼츠 생성기</strong>
+          <span class="brand-sub mono">9:16 VERTICAL · 0 KRW</span>
+        </div>
+      </div>
+
+      <div class="trust-badge mono">
+        서버 전송 0건 · 사진은 내 기기에서만 처리
+      </div>
+    </div>
+  </header>
+
+  <main id="studio-main" class="container studio-main">
+    <section class="intro-head">
+      <p class="eyebrow mono">3-STEP LOCAL SHORTS &amp; REELS STUDIO</p>
+      <h1>매장 사진만 올리면 1분 만에 세로 홍보 영상과 SNS 글 완성</h1>
+      <p class="intro-lead">
+        회원가입이나 프로그램 설치 없이, 사진 2~6장과 가게 정보만 입력하면
+        9:16 세로 영상(720×1280)과 인스타·유튜브 쇼츠·당근 홍보 문구를 바로 내려받을 수 있습니다.
+      </p>
+    </section>
+
+    <div class="studio-layout">
+      <!-- LEFT COLUMN: STEP 1 + STEP 2 + COPYWRITER -->
+      <div class="studio-left">
+        <!-- STEP 1: PHOTOS -->
+        <section class="step-card" aria-labelledby="step1-title">
+          <div class="step-head">
+            <span class="step-num mono">STEP 01</span>
+            <h2 id="step1-title">매장·메뉴 사진 올리기 (2~6장)</h2>
+          </div>
+
+          <div class="dropzone" id="photo-dropzone">
+            <div class="dropzone-text">
+              <strong>사진 파일을 여기로 끌어놓거나 버튼을 눌러 선택하세요</strong>
+              <span class="muted">현재 <strong id="photo-count">0</strong> / 6장 등록됨 (JPG · PNG · WebP)</span>
+            </div>
+            <div class="dropzone-actions">
+              <label class="btn btn-primary" for="photo-input">내 사진 선택</label>
+              <input type="file" id="photo-input" class="sr-only" accept="image/*" multiple />
+              <button type="button" class="btn btn-outline" id="btn-load-samples">샘플 매장 사진 4장 불러오기</button>
+            </div>
+          </div>
+
+          <ol class="thumb-grid" id="thumb-list" aria-label="업로드된 사진 순서"></ol>
+          <p class="empty-msg" id="photo-empty">
+            아직 사진이 없습니다. 위 <strong>[샘플 매장 사진 4장 불러오기]</strong>를 누르면 바로 체험할 수 있습니다.
+          </p>
+        </section>
+
+        <!-- STEP 2: STORE INFO & INDUSTRY PRESET -->
+        <section class="step-card" aria-labelledby="step2-title">
+          <div class="step-head">
+            <span class="step-num mono">STEP 02</span>
+            <h2 id="step2-title">업종 선택 &amp; 가게 정보 입력</h2>
+          </div>
+
+          <div class="preset-section">
+            <span class="field-label">업종 프리셋 (누르면 예시 문구가 자동 채워집니다)</span>
+            <div class="preset-grid" id="preset-buttons" role="group" aria-label="업종 프리셋 선택"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="inp-store">가게명</label>
+              <input id="inp-store" type="text" class="field-input" maxlength="32" placeholder="예: 온기 로스터리 카페" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="inp-menu">대표 메뉴 / 서비스</label>
+              <input id="inp-menu" type="text" class="field-input" maxlength="48" placeholder="예: 수제 크루아상 · 시그니처 라떼" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="inp-benefit">핵심 혜택 (이벤트)</label>
+              <input id="inp-benefit" type="text" class="field-input" maxlength="48" placeholder="예: 첫 방문 아메리카노 1+1 증정" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="inp-location">위치 / 영업시간</label>
+              <input id="inp-location" type="text" class="field-input" maxlength="56" placeholder="예: 광주 동구 동명로 24 · 09:00–21:00" />
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="option-block">
+              <span class="field-label">사진 1장당 재생 시간</span>
+              <div class="seg-group" role="group" aria-label="컷당 재생 시간 선택">
+                <button type="button" class="seg-btn is-active" data-cut-sec="2">2초 (빠름)</button>
+                <button type="button" class="seg-btn" data-cut-sec="3">3초 (보통)</button>
+                <button type="button" class="seg-btn" data-cut-sec="4">4초 (여유)</button>
+              </div>
+            </div>
+
+            <div class="option-block">
+              <span class="field-label">배경 멜로디 (저작권 무료)</span>
+              <label class="toggle-check">
+                <input type="checkbox" id="chk-bgm" checked />
+                <span>잔잔한 배경음 넣기</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMO COPYWRITER & HASHTAGS -->
+        <section class="step-card" aria-labelledby="copy-title">
+          <div class="step-head">
+            <span class="step-num mono">BONUS</span>
+            <h2 id="copy-title">원클릭 홍보 문구 · 해시태그 10개</h2>
+          </div>
+
+          <div class="copy-toolbar">
+            <div class="seg-group" role="tablist" aria-label="플랫폼별 홍보 문구 선택">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-copy-tab="instagram">인스타 릴스</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-copy-tab="shorts">유튜브 쇼츠</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-copy-tab="karrot">당근 비즈프로필</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-copy-promo">홍보 글 복사하기</button>
+          </div>
+
+          <textarea id="promo-output" class="promo-area" rows="8" readonly aria-label="생성된 홍보 문구"></textarea>
+          <p class="copy-feedback mono" id="copy-feedback" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: STEP 3 LIVE 9:16 PREVIEW & VIDEO EXPORT -->
+      <aside class="studio-right">
+        <section class="step-card preview-card" aria-labelledby="step3-title">
+          <div class="step-head">
+            <span class="step-num mono">STEP 03</span>
+            <h2 id="step3-title">9:16 미리보기 &amp; 영상 만들기</h2>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="preview-canvas" width="720" height="1280" aria-label="9:16 세로 홍보 영상 미리보기"></canvas>
+          </div>
+
+          <div class="timeline-bar mono">
+            <span id="time-label">0.0초 / 0.0초</span>
+            <span id="format-label">720×1280 · 30fps</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <p class="validation-msg" id="validation-msg" hidden></p>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-outline" id="btn-play">미리보기 재생</button>
+            <button type="button" class="btn btn-primary" id="btn-record">영상 파일 만들기 &amp; 저장</button>
+          </div>
+
+          <div class="download-box" id="download-box" hidden>
+            <p class="mono download-info" id="download-info"></p>
+            <a href="#" class="btn btn-primary" id="btn-download-again" download>완성 영상 다시 다운로드</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-cta">
+        <strong>매장 사진 대량 자동화·정기 업로드 구축 문의</strong>
+        <span class="muted">DoFlow(도플로우) · 소상공인 0원 업무 자동화 스튜디오</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="https://aioadaa.github.io/doflow-portfolio/" target="_blank" rel="noopener noreferrer">DoFlow 포트폴리오 &rarr;</a>
+        <a href="mailto:dohyeon2233@naver.com">dohyeon2233@naver.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
