@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="DoFlow — Zero-Cost Automation and Static Security Engineering">
+  <rect width="1200" height="630" fill="#F6F5F0"/>
+  <rect x="48" y="48" width="1104" height="534" fill="#FFFFFF" stroke="#D9D5C9" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="6" fill="#0F5C48"/>
+
+  <!-- Brand Mark -->
+  <rect x="96" y="96" width="44" height="44" rx="4" fill="#141618"/>
+  <text x="118" y="125" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700" fill="#FFFFFF">DF</text>
+  <text x="156" y="125" font-family="Pretendard, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#141618">DoFlow</text>
+  <text x="258" y="125" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="500" fill="#656C75">ENGINEERING STUDIO · AUTOMATION &amp; STATIC SECURITY</text>
+
+  <!-- Main Headline -->
+  <text x="96" y="226" font-family="Pretendard, -apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#141618">Zero-Cost Automation.</text>
+  <text x="96" y="286" font-family="Pretendard, -apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="-1" fill="#0F5C48">Verified Static Security.</text>
+  <text x="96" y="340" font-family="Pretendard, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#474E56">월 0원 업무 자동화 · 에이전트 스킬 정적 보안 검사 (BYOK · Read-Only · Local Web Demos)</text>
+
+  <!-- Divider -->
+  <line x1="96" y1="384" x2="1104" y2="384" stroke="#141618" stroke-width="2"/>
+
+  <!-- Metric Block 1 -->
+  <text x="96" y="426" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F5C48">SKILL-AUDIT-GUARD V1.0</text>
+  <text x="96" y="476" font-family="JetBrains Mono, ui-monospace, monospace" font-size="38" font-weight="700" fill="#141618">F1 1.00</text>
+  <text x="96" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" fill="#474E56">40-case bench · 20/20 Recall · 0/20 FP</text>
+  <text x="96" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" fill="#656C75">4-tier severity · text / json / html / SARIF</text>
+
+  <!-- Vertical Hairline -->
+  <line x1="600" y1="404" x2="600" y2="548" stroke="#D9D5C9" stroke-width="2"/>
+
+  <!-- Metric Block 2 -->
+  <text x="640" y="426" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F5C48">DOFLOW V4.1 ARCHITECTURE</text>
+  <text x="640" y="476" font-family="JetBrains Mono, ui-monospace, monospace" font-size="38" font-weight="700" fill="#141618">0 KRW / mo</text>
+  <text x="640" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" fill="#474E56">Read-only non-root · Approval-gated remote ops</text>
+  <text x="640" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" fill="#656C75">Live demos: /demo/ &amp; /scanner/ (100% browser)</text>
+</svg>

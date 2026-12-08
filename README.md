@@ -1,25 +1,25 @@
-# DoFlow(도플로우) B2B 포트폴리오 & 오픈소스 보안 쇼케이스
+# DoFlow(도플로우) B2B 포트폴리오 & 라이브 데모 2종
 
-별도 빌드 도구 없이 **GitHub Pages**에 바로 올릴 수 있는 단일 정적 웹사이트입니다.
+별도 빌드 도구 없이 **GitHub Pages**에 바로 올릴 수 있는 정적 웹사이트입니다.
 
-## 파일 구성
-- `index.html` — 시맨틱 HTML5 랜딩 페이지 (Hero / 대표 구축 사례 3종 / 안전 납품 원칙 / 패키지·진행 절차 / 문의·푸터)
-- `styles.css` — Anti-Slop 에디토리얼/엔지니어링 스튜디오 스타일시트 (`Pretendard` + `JetBrains Mono`)
-- `app.js` — 사례 탭 전환, `skill-audit-guard` JSON 감사 리포트 샘플 뷰어(PASS/WARN/BLOCK), 문의 양식 생성기
-- `config.js` — 크몽·이메일·GitHub 링크 상수 파일 (배포 전 이 파일만 수정하면 전체 링크 자동 반영)
-- `.nojekyll` — GitHub Pages 정적 파일 그대로 서빙하기 위한 설정 파일
+## 구성
+- `index.html` / `styles.css` / `app.js` — 에디토리얼 스튜디오 톤 메인 포트폴리오 (라이브 데모 2종, 대표 구축 사례 3종, 납품 원칙, 3단계 패키지·4단계 절차, 문의 초안 생성기)
+- `demo/` — **라이브 데모 1호:** 100% 로컬 주문·입금 정산 자동 대조기 (UTF-8/EUC-KR CSV/TSV 파싱, 분할입금 합산, 수수료 반영, UTF-8 BOM 다운로드)
+- `scanner/` — **라이브 데모 2호:** `SKILL.md` 보안 정적 스캐너 (`skill-audit-guard` 15종 규칙 브라우저 포팅, 샘플 3종, 위험 줄 하이라이트, 심각도 점수·수정 권고안)
+- `config.js` — 크몽·이메일·GitHub 링크 상수 관리 파일
+- `.nojekyll` — GitHub Pages 정적 파일 서빙용
 
-## 1. 링크 교체 (`config.js`)
-`config.js` 안의 `links.kmong`, `links.email`, `links.github`, `links.skillAuditGuardRepo` 값을 실제 주소로 수정하세요.
-
-## 2. 로컬 미리보기 실행 방법
+## 테스트 & 로컬 미리보기
 ```powershell
 cd C:\Users\dohye\Projects\doflow-portfolio
+
+# 스캐너 규칙 단위 테스트 (10종)
+node --test scanner/tests/scanner-core.test.js
+
+# 로컬 미리보기 서버 실행
 python -m http.server 8080
 ```
-브라우저에서 `http://127.0.0.1:8080` 으로 접속하면 바로 확인할 수 있습니다.
-
-## 3. GitHub Pages 배포 방법
-1. 새 GitHub 저장소(예: `doflow-portfolio` 또는 `<username>.github.io`)를 생성하고 이 폴더의 파일 전체(`.nojekyll` 포함)를 `main` 브랜치에 푸시합니다.
-2. GitHub 저장소 **Settings → Pages → Build and deployment**에서 `Source: Deploy from a branch`, `Branch: main / (root)`를 선택 후 저장합니다.
-3. 약 1~2분 뒤 발급된 GitHub Pages URL에서 바로 확인할 수 있습니다.
+브라우저에서 아래 경로로 바로 확인할 수 있습니다:
+- 메인 포트폴리오: `http://127.0.0.1:8080/`
+- 정산 자동 대조기: `http://127.0.0.1:8080/demo/`
+- SKILL.md 보안 스캐너: `http://127.0.0.1:8080/scanner/`

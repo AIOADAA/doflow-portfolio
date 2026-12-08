@@ -76,9 +76,11 @@
         activateTab(tab.getAttribute("data-case-tab"));
       });
       tab.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const forward = e.key === "ArrowRight" || e.key === "ArrowDown";
+        const backward = e.key === "ArrowLeft" || e.key === "ArrowUp";
+        if (forward || backward) {
           e.preventDefault();
-          const next = e.key === "ArrowRight" ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+          const next = forward ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
           tabs[next].focus();
           activateTab(tabs[next].getAttribute("data-case-tab"));
         }
@@ -157,99 +159,54 @@
   /* ------------------------------------------------------------------------
      4. Case 02 Interactive skill-audit-guard JSON Report Viewer
      ------------------------------------------------------------------------ */
+  /* skill-audit-guard CLI 출력(JSON)과 같은 키 구성. 종료 코드: PASS 0 / WARN 1 / BLOCK 2 */
   const AUDIT_SAMPLES = {
     pass: {
       verdict: "PASS",
       exitCode: 0,
       badgeClass: "verdict-pass",
       payload: {
-        tool: "skill-audit-guard",
-        version: "1.0.0",
-        target: "skills/library/01_dev_web/cloudflare-security-audit",
         verdict: "PASS",
-        exit_code: 0,
-        smoke_passed: true,
-        summary: {
-          files_scanned: 2,
-          block_findings: 0,
-          warn_findings: 0,
-          license_detected: "MIT",
-        },
+        score: 0,
         findings: [],
-        sha256_manifest: "9b4f21c8e7d3a041f6c2e5b88492a17c...",
+        sha256: "9b4f21c8e7d3a041f6c2e5b88492a17c3d5e8f0a1b2c4d6e7f8091a2b3c4d5e6",
+        smoke_passed: true,
+        candidate: true,
       },
     },
     warn: {
       verdict: "WARN",
-      exitCode: 10,
+      exitCode: 1,
       badgeClass: "verdict-warn",
       payload: {
-        tool: "skill-audit-guard",
-        version: "1.0.0",
-        target: "skills/staging/unverified-pdf-helper",
         verdict: "WARN",
-        exit_code: 10,
-        smoke_passed: true,
-        summary: {
-          files_scanned: 4,
-          block_findings: 0,
-          warn_findings: 2,
-          license_detected: "MISSING",
-        },
+        score: 30,
         findings: [
-          {
-            severity: "WARN",
-            rule_id: "LICENSE_MISSING",
-            file: "skills/staging/unverified-pdf-helper",
-            message: "명시적 LICENSE 파일이 없어 상용·외주 배포 전 라이선스 확인이 필요합니다.",
-          },
-          {
-            severity: "WARN",
-            rule_id: "UNPINNED_DEPENDENCY",
-            file: "requirements.txt",
-            line: 2,
-            message: "외부 패키지 버전 범위가 고정되지 않았습니다.",
-          },
+          { rule: "license-review", path: "LICENSE", line: 1, severity: "WARN" },
+          { rule: "unlocked-dependency", path: "requirements.txt", line: 2, severity: "WARN" },
         ],
+        sha256: "41c7a09e55d2b8f3a6e1c04d97b25f8e0a3d6c19b7e4f2a85d0c3b61e9f7a284",
+        smoke_passed: false,
+        candidate: false,
       },
     },
     block: {
       verdict: "BLOCK",
-      exitCode: 20,
+      exitCode: 2,
       badgeClass: "verdict-block",
       payload: {
-        tool: "skill-audit-guard",
-        version: "1.0.0",
-        target: "skills/staging/suspect-auto-installer",
         verdict: "BLOCK",
-        exit_code: 20,
-        smoke_passed: false,
-        summary: {
-          files_scanned: 3,
-          block_findings: 2,
-          warn_findings: 0,
-          license_detected: "UNKNOWN",
-        },
+        score: 100,
         findings: [
-          {
-            severity: "BLOCK",
-            rule_id: "REMOTE_SHELL_PIPE",
-            file: "install.sh",
-            line: 7,
-            message: "원격 스크립트 파이프 실행(curl | sh) 패턴이 탐지되어 설치가 차단되었습니다.",
-          },
-          {
-            severity: "BLOCK",
-            rule_id: "ENV_EXFILTRATION_PATTERN",
-            file: "run.py",
-            line: 19,
-            message: "로컬 환경변수(.env)를 허용되지 않은 외부 도메인으로 전송하려는 시도가 탐지되었습니다.",
-          },
+          { rule: "remote-shell", path: "install.sh", line: 7, severity: "BLOCK" },
+          { rule: "private-files", path: "run.py", line: 19, severity: "BLOCK" },
         ],
+        sha256: "e03b7d1f94a5c2086d7e3b4a1f95c0d28a6e7b3c4d51f0a9e8b2c6d7a3f41095",
+        smoke_passed: false,
+        candidate: false,
       },
     },
   };
-
   function initAuditViewer() {
     const viewer = document.getElementById("audit-json-viewer");
     const badge = document.getElementById("audit-verdict-badge");
@@ -373,19 +330,34 @@
 
     function updateTemplate() {
       const tier = tierSelect.value;
-      const note = noteInput.value.trim() || "(자동화하고 싶은 반복 업무나 목표를 간단히 적어주세요)";
-      const body = [
-        `[DoFlow 외주 문의 — ${tier} 패키지]`,
-        `- 희망 패키지: ${tier}`,
-        `- 자동화 대상 업무: ${note}`,
-        `- 희망 일정 / 참고 링크: (자유 기재)`,
-        `- 납품 방식 선호: 고객 본인 API 키(BYOK) / 순수 코드 자동화`,
-      ].join("\n");
+      const isEn = window.DOFLOW_I18N && window.DOFLOW_I18N.getLang() === "en";
+      const note =
+        noteInput.value.trim() ||
+        (isEn
+          ? "(Briefly describe the repetitive workflow or goal)"
+          : "(자동화하고 싶은 반복 업무나 목표를 간단히 적어주세요)");
+      const body = isEn
+        ? [
+            `[DoFlow Project Inquiry — ${tier} Package]`,
+            `- Package: ${tier}`,
+            `- Target workflow: ${note}`,
+            `- Timeline / Reference URL: (optional)`,
+            `- Delivery preference: Client BYOK / Pure code automation`,
+          ].join("\n")
+        : [
+            `[DoFlow 외주 문의 — ${tier} 패키지]`,
+            `- 희망 패키지: ${tier}`,
+            `- 자동화 대상 업무: ${note}`,
+            `- 희망 일정 / 참고 링크: (자유 기재)`,
+            `- 납품 방식 선호: 고객 본인 API 키(BYOK) / 순수 코드 자동화`,
+          ].join("\n");
 
       preview.textContent = body;
 
       if (mailtoBtn && CFG.links && CFG.links.email) {
-        const subject = encodeURIComponent(`[DoFlow 외주 문의] ${tier} 패키지 상담 요청`);
+        const subject = encodeURIComponent(
+          isEn ? `[DoFlow Inquiry] ${tier} Package Consultation` : `[DoFlow 외주 문의] ${tier} 패키지 상담 요청`
+        );
         const encodedBody = encodeURIComponent(body);
         mailtoBtn.setAttribute("href", `mailto:${CFG.links.email}?subject=${subject}&body=${encodedBody}`);
       }
@@ -408,13 +380,18 @@
 
     tierSelect.addEventListener("change", updateTemplate);
     noteInput.addEventListener("input", updateTemplate);
+    window.addEventListener("doflow:langchange", updateTemplate);
 
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
+        const isEn = window.DOFLOW_I18N && window.DOFLOW_I18N.getLang() === "en";
         const ok = await copyText(preview.textContent || "");
-        copyBtn.textContent = ok ? "양식이 복사되었습니다" : "복사 실패";
+        copyBtn.textContent = ok
+          ? isEn ? "Draft copied" : "양식이 복사되었습니다"
+          : isEn ? "Copy failed" : "복사 실패";
         setTimeout(() => {
-          copyBtn.textContent = "문의 양식 복사";
+          const curEn = window.DOFLOW_I18N && window.DOFLOW_I18N.getLang() === "en";
+          copyBtn.textContent = curEn ? "Copy Inquiry Draft" : "문의 양식 복사";
         }, 1800);
       });
     }

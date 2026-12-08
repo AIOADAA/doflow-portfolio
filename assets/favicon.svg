@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DoFlow">
+  <rect width="64" height="64" rx="8" fill="#141618"/>
+  <rect x="6" y="6" width="52" height="52" rx="4" fill="none" stroke="#0F5C48" stroke-width="2"/>
+  <text x="32" y="40" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="24" font-weight="700" letter-spacing="1" fill="#F6F5F0">DF</text>
+</svg>
