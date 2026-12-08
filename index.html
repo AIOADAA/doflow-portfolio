@@ -6,7 +6,7 @@
   <title>DoFlow(도플로우) — 월 0원 업무 자동화 · 에이전트 스킬 보안 검사</title>
   <meta
     name="description"
-    content="소상공인·1인 사업자를 위한 월 0원 업무 자동화와 AI 에이전트 스킬 정적 보안 검사(skill-audit-guard v1.0 F1 1.00). 정산 대조기와 SKILL.md 보안 스캐너를 브라우저에서 바로 써볼 수 있습니다."
+    content="소상공인·1인 사업자를 위한 월 0원 업무 자동화와 AI 에이전트 스킬·MCP 정적 보안 검사(skill-audit-guard v2.0 80/80 F1 1.000 · 6.41ms). 정산 대조기·스킬 스캐너·CTF 보안 워크벤치를 브라우저에서 바로 써볼 수 있습니다."
   />
   <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="DoFlow(도플로우) — 월 0원 업무 자동화 · 정적 보안 엔지니어링" />
   <meta
     property="og:description"
-    content="skill-audit-guard v1.0 (40케이스 F1 1.00 · 오탐 0)과 DoFlow v4.1 비루트·승인제 자동화 아키텍처. 정산 대조기·스킬 스캐너 라이브 데모 제공."
+    content="skill-audit-guard v2.0 (80/80 F1 1.000 · 6.41ms · AST Taint + MCP)과 DoFlow v4.1 비루트·승인제 아키텍처. 정산 대조기·스킬 스캐너·CTF 워크벤치 라이브 앱 3종 제공."
   />
   <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
   <meta property="og:image:type" content="image/svg+xml" />
@@ -30,7 +30,7 @@
   <meta name="twitter:title" content="DoFlow — Zero-Cost Automation & Static Security Engineering" />
   <meta
     name="twitter:description"
-    content="skill-audit-guard v1.0 (20/20 recall, 0/20 FP, F1 1.00) & DoFlow v4.1 hardened automation harness. Try 2 zero-server demos in your browser."
+    content="skill-audit-guard v2.0 (80/80 F1 1.000, 6.41ms, AST Taint + MCP) & DoFlow v4.1 hardened harness. Try 3 zero-server live web apps in your browser."
   />
   <meta name="twitter:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
 
@@ -63,9 +63,9 @@
       <nav class="site-nav" aria-label="주요 섹션 이동">
         <a href="#metrics" data-i18n="nav.metrics">실측 성과</a>
         <a href="./security/" data-i18n="nav.security">보안 설계</a>
-        <a href="#demos" data-i18n="nav.demos">라이브 데모</a>
+        <a href="#demos" data-i18n="nav.demos">라이브 앱</a>
+        <a href="./workbench/" data-i18n="nav.workbench">워크벤치</a>
         <a href="#cases" data-i18n="nav.cases">구축 사례</a>
-        <a href="#principles" data-i18n="nav.principles">납품 원칙</a>
         <a href="#pricing" data-i18n="nav.pricing">패키지</a>
         <a href="#contact" data-i18n="nav.contact">문의</a>
       </nav>
@@ -95,7 +95,7 @@
               파일을 규칙으로 검사하는 도구를 만듭니다. 아래 두 도구는 서버 없이 브라우저에서 바로 써볼 수 있습니다.
             </p>
             <div class="hero-cta">
-              <a href="#demos" class="btn btn-primary" data-i18n="hero.cta.demos">라이브 데모 2종 보기</a>
+              <a href="#demos" class="btn btn-primary" data-i18n="hero.cta.demos">라이브 앱 3종 보기</a>
               <a href="#contact" class="btn btn-outline" data-i18n="hero.cta.contact">외주 문의</a>
             </div>
           </div>
@@ -126,16 +126,16 @@
             <span class="figure-label" data-i18n="fig.1.lbl">월 서버 유지비</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.2.val">1.00</span>
-            <span class="figure-label" data-i18n="fig.2.lbl">skill-audit-guard F1 (40케이스 실측)</span>
+            <span class="figure-num" data-i18n-html="fig.2.val">80/80</span>
+            <span class="figure-label" data-i18n="fig.2.lbl">v2.0 적대적 벤치마크 (F1 1.000 · 6.41ms)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.3.val">28/28</span>
-            <span class="figure-label" data-i18n="fig.3.lbl">스킬 창고 전수 감사 통과</span>
+            <span class="figure-num" data-i18n-html="fig.3.val">56<small>개</small></span>
+            <span class="figure-label" data-i18n="fig.3.lbl">skill-audit-guard 단위 테스트 PASS</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.4.val">2<small>개</small></span>
-            <span class="figure-label" data-i18n="fig.4.lbl">브라우저에서 바로 쓰는 라이브 데모</span>
+            <span class="figure-num" data-i18n-html="fig.4.val">3<small>개</small></span>
+            <span class="figure-label" data-i18n="fig.4.lbl">브라우저에서 바로 쓰는 라이브 앱</span>
           </li>
         </ul>
       </div>
@@ -148,45 +148,45 @@
           <p class="eyebrow" data-i18n="metrics.eyebrow">01 · 실측 엔지니어링 성과</p>
           <h2 class="h2" data-i18n="metrics.title">벤치마크로 검증한 보안 정확도와 경량 운영 설계</h2>
           <p class="lead" data-i18n="metrics.lead">
-            skill-audit-guard v1.0의 40케이스 실측 결과와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
+            skill-audit-guard v2.0의 80케이스 적대적 벤치마크 실측 결과와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
           </p>
         </div>
 
         <div class="eng-grid">
           <article class="eng-card" aria-labelledby="eng-audit-title">
             <div class="eng-card-head">
-              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V1.0 · BENCHMARK</span>
-              <span class="eng-badge" data-i18n="m1.badge">F1 1.00 실측</span>
+              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.0 · BENCHMARK</span>
+              <span class="eng-badge" data-i18n="m1.badge">80/80 · F1 1.000</span>
             </div>
-            <h3 class="h3" id="eng-audit-title" data-i18n="m1.title">AI 스킬 공급망 정적 보안 검사기</h3>
+            <h3 class="h3" id="eng-audit-title" data-i18n="m1.title">AI 스킬 · MCP 서버 정적 보안 스캐너</h3>
 
-            <div class="eng-kpi-row" aria-label="40케이스 벤치마크 핵심 지표">
+            <div class="eng-kpi-row" aria-label="80케이스 적대적 벤치마크 핵심 지표">
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">20/20</strong>
-                <span class="eng-kpi-lbl" data-i18n="m1.k1.lbl">악성 탐지 (재현율 100%)</span>
+                <strong class="eng-kpi-val">80/80</strong>
+                <span class="eng-kpi-lbl" data-i18n="m1.k1.lbl">적대적 벤치마크 (P/R/F1 1.000)</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">0/20</strong>
-                <span class="eng-kpi-lbl" data-i18n="m1.k2.lbl">정상 오탐 (FP 0%)</span>
+                <strong class="eng-kpi-val">6.41ms</strong>
+                <span class="eng-kpi-lbl" data-i18n="m1.k2.lbl">중앙값 정적 스캔 속도</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">1.00</strong>
-                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">40케이스 F1 스코어</span>
+                <strong class="eng-kpi-val">56 PASS</strong>
+                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">단위 테스트 전수 통과</span>
               </div>
             </div>
 
             <dl class="eng-spec-list">
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r1.k">심각도 체계</dt>
-                <dd data-i18n-html="m1.r1.v">4단계 분류(<code>CRITICAL</code> · <code>HIGH</code> · <code>MEDIUM</code> · <code>LOW</code>)와 PASS/WARN/BLOCK 게이트 매핑</dd>
+                <dt data-i18n="m1.r1.k">분석 엔진</dt>
+                <dd data-i18n-html="m1.r1.v">Python AST 오염 추적(Taint Analysis) + MCP 서버 보안 스캐너(<code>--mode auto|skill|mcp</code>)</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r2.k">리포트 포맷</dt>
-                <dd data-i18n-html="m1.r2.v">4종 출력 지원: <code>text</code>, <code>json</code>, <code>html</code>, <code>SARIF</code> (GitHub Code Scanning 연동)</dd>
+                <dt data-i18n="m1.r2.k">리포터 5종</dt>
+                <dd data-i18n-html="m1.r2.v"><code>text</code>, <code>json</code>, <code>sarif(2.1.0)</code>, <code>markdown</code>, <code>html</code> + OWASP LLM Top 10 &amp; CWE 매핑</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r3.k">실행 방식</dt>
-                <dd data-i18n="m1.r3.v">후보 스킬 코드를 실행하지 않고 정적 규칙으로만 격리 검사</dd>
+                <dt data-i18n="m1.r3.k">생태계 연동</dt>
+                <dd data-i18n-html="m1.r3.v">GitHub Composite Action, <code>pre-commit</code> 훅 지원 · 후보 코드 비실행 격리 검사</dd>
               </div>
             </dl>
           </article>
@@ -228,10 +228,10 @@
     <section id="demos" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="demos.eyebrow">02 · 라이브 데모</p>
-          <h2 class="h2" data-i18n="demos.title">설치 없이 지금 써볼 수 있는 도구 2개</h2>
+          <p class="eyebrow" data-i18n="demos.eyebrow">02 · 라이브 앱</p>
+          <h2 class="h2" data-i18n="demos.title">설치 없이 지금 써볼 수 있는 도구 3개</h2>
           <p class="lead" data-i18n="demos.lead">
-            두 도구 모두 서버가 없습니다. 올리거나 붙여넣은 내용은 이 브라우저 밖으로 나가지 않습니다.
+            세 도구 모두 서버가 없습니다. 올리거나 붙여넣은 내용은 이 브라우저 밖으로 나가지 않습니다.
           </p>
         </div>
 
@@ -322,6 +322,45 @@
             </div>
           </div>
         </article>
+
+        <article class="demo-entry" aria-labelledby="demo3-title">
+          <div>
+            <span class="demo-index" data-i18n="demo3.idx">DEMO 03 · 보안 워크벤치</span>
+            <h3 class="h3" id="demo3-title" data-i18n="demo3.title">DoFlow CTF &amp; Security Workbench</h3>
+            <p class="demo-desc" data-i18n="demo3.desc">
+              드림핵·CTF 실전 풀이용 로컬 퍼스트 보안 분석 워크벤치입니다. 다단계 인코딩·XOR·해시 변환 파이프라인,
+              JWT/Pwn/De Bruijn 계산기, 5대 카테고리 취약점 체크리스트와 Markdown 오답노트 스튜디오를 한 화면에 담았습니다.
+            </p>
+            <ul class="demo-points">
+              <li><span class="label" data-i18n="demo3.p1.k">파이프라인</span><span data-i18n="demo3.p1.v">Base64/32 · Hex · Caesar 1–25 · 단일/반복 XOR · SHA · 엔트로피 · Hexdump</span></li>
+              <li><span class="label" data-i18n="demo3.p2.k">계산기</span><span data-i18n="demo3.p2.v">JWT KST/alg:none 점검 · 32/64-bit 패킹(p32/p64) · PIE/Libc · De Bruijn 오프셋</span></li>
+              <li><span class="label" data-i18n="demo3.p3.k">오답노트</span><span data-i18n="demo3.p3.v">localStorage 영구 저장 · Markdown(.md) 내보내기 · 전체 JSON 백업/복원</span></li>
+            </ul>
+            <div class="demo-actions">
+              <a href="./workbench/" class="btn btn-primary" data-i18n="demo3.cta1">보안 워크벤치 열기</a>
+              <a href="./security/" class="text-link" data-i18n="demo3.cta2">보안 아키텍처 보기</a>
+            </div>
+          </div>
+
+          <div class="demo-preview">
+            <div class="preview-cap">
+              <span class="label" data-i18n="demo3.cap">WORKBENCH MODULES // DARK &amp; LIGHT · ALT+1/2/3</span>
+            </div>
+            <div class="scan-peek" role="img" aria-label="DoFlow CTF Workbench 3대 모듈 미리보기: 파이프라인 Base64+XOR, JWT alg:none 점검 및 De Bruijn 오프셋, 드림핵 Markdown 오답노트.">
+              <div class="scan-peek-head" aria-hidden="true">
+                <strong>WORKBENCH</strong>
+                <span>3 MODULES · 24 UNIT TESTS PASS</span>
+                <span>0 SERVER</span>
+              </div>
+              <div aria-hidden="true">
+                <div class="peek-line"><span class="ln">M1</span><span class="code">Base64 Decode → XOR(0x2a) → DH{local_xor_ok} + Hexdump</span><span class="tag">pipeline</span></div>
+                <div class="peek-line is-block"><span class="ln">M2</span><span class="code">JWT alg:none CRITICAL · exp KST · p64(0xdeadbeef)</span><span class="tag">jwt / pwn</span></div>
+                <div class="peek-line"><span class="ln">M2</span><span class="code">De Bruijn cyclic(200) → offset("aaab") == 1 byte</span><span class="tag">offset</span></div>
+                <div class="peek-line"><span class="ln">M3</span><span class="code">Pwnable/Web/Rev/Crypto/Forensics → Writeup (.md / .json)</span><span class="tag">writeup</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -400,16 +439,16 @@
 
             <dl class="case-specs">
               <div>
-                <dt class="label" data-i18n="p2.s1.k">출력 포맷</dt>
-                <dd data-i18n-html="p2.s1.v">4단계 심각도 및 <code>PASS</code>·<code>WARN</code>·<code>BLOCK</code> 판정 (text, json, html, SARIF)</dd>
+                <dt class="label" data-i18n="p2.s1.k">출력·매핑</dt>
+                <dd data-i18n-html="p2.s1.v">5종 리포터(<code>text</code>·<code>json</code>·<code>sarif(2.1.0)</code>·<code>markdown</code>·<code>html</code>) + OWASP LLM Top 10 &amp; CWE 매핑</dd>
               </div>
               <div>
-                <dt class="label" data-i18n="p2.s2.k">벤치마크</dt>
-                <dd data-i18n="p2.s2.v">40케이스 탐지 20/20 · 오탐 0/20 (F1 1.00) · DoFlow 스킬 창고 28/28 통과</dd>
+                <dt class="label" data-i18n="p2.s2.k">v2.0 실측</dt>
+                <dd data-i18n="p2.s2.v">80케이스 적대적 벤치마크 80/80(P/R/F1 1.000) · 중앙값 6.41ms · 단위 테스트 56개 PASS</dd>
               </div>
               <div>
-                <dt class="label" data-i18n="p2.s3.k">한계</dt>
-                <dd data-i18n-html="p2.s3.v"><code>PASS</code>는 정적 검사 통과이며 안전 보증이 아닙니다. 난독화와 의미 수준 위험은 사람이 확인해야 합니다.</dd>
+                <dt class="label" data-i18n="p2.s3.k">확장 기능</dt>
+                <dd data-i18n-html="p2.s3.v">Python AST 오염 추적(Taint Analysis) + MCP 서버 보안 스캐너(<code>--mode auto|skill|mcp</code>) · GitHub Action &amp; <code>pre-commit</code></dd>
               </div>
             </dl>
 
@@ -702,6 +741,7 @@
         <a href="./security/" data-i18n="footer.security">보안 설계</a>
         <a href="./demo/" data-i18n="footer.demo">정산 대조기</a>
         <a href="./scanner/" data-i18n="footer.scanner">스킬 스캐너</a>
+        <a href="./workbench/" data-i18n="footer.workbench">워크벤치</a>
         <a href="#pricing" data-i18n="footer.pricing">패키지</a>
         <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer" data-config-href="github">GitHub</a>
         <span class="footer-copy">&copy; <span id="copyright-year">2026</span> DoFlow</span>
