@@ -12,7 +12,7 @@ window.DOFLOW_CONFIG = {
   // 외부 링크 (실제 주소로 교체하세요)
   links: {
     kmong: "https://kmong.com/@doflow-placeholder",
-    email: "contact@doflow.example.com",
+    email: "dohyeon2233@naver.com",
     github: "https://github.com/AIOADAA",
     skillAuditGuardRepo: "https://github.com/AIOADAA/skill-audit-guard",
   },

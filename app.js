@@ -6,7 +6,7 @@
     brandKorean: "도플로우",
     links: {
       kmong: "https://kmong.com/@doflow-placeholder",
-      email: "contact@doflow.example.com",
+      email: "dohyeon2233@naver.com",
       github: "https://github.com/doflow-placeholder",
       skillAuditGuardRepo: "https://github.com/doflow-placeholder/skill-audit-guard",
     },
