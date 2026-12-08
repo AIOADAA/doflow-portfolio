@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보안 아키텍처 케이스스터디 — DoFlow v4.1 화이트박스 하드닝</title>
+  <meta
+    name="description"
+    content="DoFlow v4.1 컨테이너 최소 권한 설계(UID 10001 비루트, Read-Only, cap_drop: ALL, 내부망 분리)와 위협 모델 → 통제 매트릭스 화이트박스 기술 문서."
+  />
+  <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/security/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="DoFlow v4.1 보안 아키텍처 케이스스터디 — 화이트박스 하드닝" />
+  <meta property="og:description" content="비루트 Read-Only 컨테이너 격리, 원자적 1회 승인 토큰, 데이터 전용 .env 파서, .dockerignore 허용 목록, 간접 프롬프트 인젝션 격리 설계." />
+  <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./security.css" />
+</head>
+<body>
+  <a class="skip-link" href="#sec-main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="DoFlow 포트폴리오 홈">
+        <span class="brand-mark" aria-hidden="true">DF</span>
+        <span class="brand-text">
+          <strong>DoFlow</strong>
+          <span class="brand-sub" data-i18n="hdr.sub">보안 아키텍처</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="사이트 이동">
+        <a href="../" data-i18n="nav.home">포트폴리오</a>
+        <a href="./" aria-current="page" data-i18n="nav.security">보안 설계</a>
+        <a href="../demo/" data-i18n="nav.demo">정산 대조기</a>
+        <a href="../scanner/" data-i18n="nav.scanner">스킬 스캐너</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="언어 전환">
+          <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="true">KR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="../#contact" class="btn btn-primary" data-i18n="nav.cta">외주 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="sec-main">
+    <!-- INTRO -->
+    <section class="section sec-hero">
+      <div class="container sec-hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">SECURITY ARCHITECTURE // WHITE-BOX CASE STUDY</p>
+          <h1 class="display sec-title" data-i18n="hero.title">DoFlow v4.1 보안 설계와 하드닝 명세</h1>
+          <p class="lead" data-i18n="hero.lead">
+            24시간 자동화 하네스를 무과금 인프라에서 안전하게 운영하기 위해 적용한 컨테이너 최소 권한 정책과
+            실전 위협 모델·통제 매트릭스입니다. 본 문서에는 실제 IP, 키, 토큰, 내부 경로가 포함되지 않습니다.
+          </p>
+        </div>
+
+        <dl class="facts" aria-label="문서 범위 요약">
+          <div class="facts-row">
+            <dt class="label" data-i18n="meta.k1">대상 시스템</dt>
+            <dd data-i18n="meta.v1">DoFlow v4.1 5대 코어 컨테이너 + 승인형 원격 봇</dd>
+          </div>
+          <div class="facts-row">
+            <dt class="label" data-i18n="meta.k2">공개 기준</dt>
+            <dd data-i18n="meta.v2">화이트박스 구조만 공개 (실제 자격 증명·네트워크 주소 비노출)</dd>
+          </div>
+          <div class="facts-row">
+            <dt class="label" data-i18n="meta.k3">검증 방식</dt>
+            <dd data-i18n="meta.v3">Compose 보안 정책 단위 테스트 + skill-audit-guard 정적 게이트</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 1. CONTAINER LEAST PRIVILEGE -->
+    <section id="container-hardening" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="s1.eyebrow">01 · CONTAINER HARDENING</p>
+          <h2 class="h2" data-i18n="s1.title">컨테이너 최소 권한 설계</h2>
+          <p class="lead" data-i18n="s1.lead">
+            단일 프로세스가 침해되더라도 파일 변조, 권한 상승, 외부 데이터 반출로 이어지지 않도록 런타임 계층을 5중으로 고정합니다.
+          </p>
+        </div>
+
+        <div class="hardening-grid">
+          <ol class="hardening-list">
+            <li class="hardening-item">
+              <span class="mono h-num">01</span>
+              <div>
+                <h3 data-i18n="h1.t">비루트 실행 (UID / GID 10001)</h3>
+                <p data-i18n="h1.d">모든 앱 컨테이너는 root가 아닌 고정 비루트 사용자(10001:10001)로 실행하며, 시크릿 파일 역시 최소 읽기 권한으로만 마운트합니다.</p>
+              </div>
+            </li>
+            <li class="hardening-item">
+              <span class="mono h-num">02</span>
+              <div>
+                <h3 data-i18n="h2.t">Read-Only 루트 파일시스템</h3>
+                <p data-i18n-html="h2.d"><code>read_only: true</code>로 런타임 코드 변조를 차단하고, 임시 작업은 <code>noexec,nosuid,nodev</code> 옵션의 메모리 <code>tmpfs</code>로만 제한합니다.</p>
+              </div>
+            </li>
+            <li class="hardening-item">
+              <span class="mono h-num">03</span>
+              <div>
+                <h3 data-i18n="h3.t">리눅스 커널 권한 전면 제거 (cap_drop: ALL)</h3>
+                <p data-i18n-html="h3.d">기본 부여되는 모든 Linux Capability를 제거(<code>cap_drop: [ALL]</code>)해 소켓 스니핑이나 커널 레벨 악용 경로를 없앱니다.</p>
+              </div>
+            </li>
+            <li class="hardening-item">
+              <span class="mono h-num">04</span>
+              <div>
+                <h3 data-i18n="h4.t">권한 상승 차단 (no-new-privileges)</h3>
+                <p data-i18n-html="h4.d"><code>security_opt: ["no-new-privileges:true"]</code>와 <code>pids_limit</code>를 강제해 setuid 바이너리 악용 및 포크 폭탄을 방어합니다.</p>
+              </div>
+            </li>
+            <li class="hardening-item">
+              <span class="mono h-num">05</span>
+              <div>
+                <h3 data-i18n="h5.t">내부 전용 네트워크 분리 (internal: true)</h3>
+                <p data-i18n-html="h5.d">상태 저장소(<code>core-api</code>)와 정적 감사 샌드박스는 외부 인터넷 출구가 없는 <code>internal: true</code> 브리지에만 배치합니다.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="yaml-panel" aria-label="하드닝 참조 템플릿">
+            <div class="yaml-head">
+              <span class="mono">HARDENED_SERVICE_TEMPLATE.YML</span>
+              <span class="mono yaml-tag">SANITIZED</span>
+            </div>
+            <pre class="code-viewer mono" tabindex="0"><code>services:
+  core-api:
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - "no-new-privileges:true"
+    pids_limit: 64
+    mem_limit: 256m
+    tmpfs:
+      - "/tmp:size=32m,nosuid,nodev,noexec"
+    networks:
+      - internal-net
+
+networks:
+  internal-net:
+    driver: bridge
+    internal: true   # 외부 인터넷 직접 출구 차단</code></pre>
+            <p class="yaml-note" data-i18n-html="yaml.note">
+              Compose 정책 단위 테스트가 <code>read_only</code>, <code>cap_drop</code>, 비루트 UID, <code>env_file</code> 미사용 여부를 배포 전에 자동 검증합니다.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THREAT MODEL -> CONTROL MATRIX -->
+    <section id="threat-matrix" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="s2.eyebrow">02 · THREAT MODEL &amp; CONTROLS</p>
+          <h2 class="h2" data-i18n="s2.title">위협 모델 → 통제 매트릭스</h2>
+          <p class="lead" data-i18n="s2.lead">
+            에이전트 자동화 환경에서 실제로 발생하는 공격 표면을 심각도별로 분류하고, 코드·인프라 수준의 대응 통제를 1:1로 매핑했습니다.
+          </p>
+        </div>
+
+        <div class="matrix-toolbar">
+          <div class="matrix-filters" role="group" aria-label="위협 심각도 필터">
+            <button type="button" class="filter-btn is-active" data-sev-filter="all" aria-pressed="true">
+              <span data-i18n="flt.all">전체</span> <span class="mono f-cnt" id="cnt-all">6</span>
+            </button>
+            <button type="button" class="filter-btn" data-sev-filter="high" aria-pressed="false">
+              <span>CRITICAL · HIGH</span> <span class="mono f-cnt" id="cnt-high">4</span>
+            </button>
+            <button type="button" class="filter-btn" data-sev-filter="medium" aria-pressed="false">
+              <span>MEDIUM</span> <span class="mono f-cnt" id="cnt-med">2</span>
+            </button>
+          </div>
+          <p class="label matrix-summary" id="matrix-summary" aria-live="polite">6개 위협 항목 표시 중</p>
+        </div>
+
+        <div class="matrix-list" id="matrix-list">
+          <!-- Populated & filterable via security/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NEXT / LIVE TOOLS -->
+    <section class="section sec-next">
+      <div class="container sec-next-grid">
+        <div>
+          <p class="eyebrow" data-i18n="s3.eyebrow">03 · VERIFY LIVE</p>
+          <h2 class="h2" data-i18n="s3.title">정적 보안 도구를 브라우저에서 직접 확인하세요</h2>
+          <p class="lead" data-i18n="s3.lead">
+            외부 SKILL.md 파일을 올려 SARIF 2.1.0 리포트를 내려받거나, 외부 전송 없는 로컬 정산 대조기를 시험해 볼 수 있습니다.
+          </p>
+        </div>
+        <div class="sec-next-actions">
+          <a href="../scanner/" class="btn btn-primary" data-i18n="s3.cta1">SKILL.md 스캐너 열기</a>
+          <a href="../demo/" class="btn btn-outline" data-i18n="s3.cta2">로컬 정산 대조기 열기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong class="mono">DoFlow(도플로우)</strong>
+        <span aria-hidden="true">/</span>
+        <span data-i18n="ftr.sub">화이트박스 보안 아키텍처 케이스스터디</span>
+      </div>
+      <nav class="footer-right mono" aria-label="푸터 링크">
+        <a href="../" data-i18n="nav.home">포트폴리오</a>
+        <a href="../scanner/" data-i18n="nav.scanner">스킬 스캐너</a>
+        <a href="../demo/" data-i18n="nav.demo">정산 대조기</a>
+        <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer" data-config-href="github">GitHub</a>
+        <span class="footer-copy">&copy; <span id="copyright-year">2026</span> DoFlow</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

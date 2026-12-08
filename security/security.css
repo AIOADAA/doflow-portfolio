@@ -1,0 +1,285 @@
+/* ==========================================================================
+   DoFlow Security Architecture Case Study (/security/)
+   Extends ../styles.css tokens (4px grid, single accent #0f5c48, >=44px touch)
+   ========================================================================== */
+
+.sec-hero {
+  padding: var(--sp-16) 0 var(--sp-12);
+}
+
+.sec-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--sp-12);
+  align-items: end;
+}
+
+.sec-title {
+  margin-bottom: var(--sp-5);
+}
+
+/* 1. Container Hardening Grid */
+.hardening-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--sp-10);
+  align-items: start;
+}
+
+.hardening-list {
+  border-top: 2px solid var(--rule-strong);
+}
+
+.hardening-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--sp-4);
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.h-num {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 3px;
+}
+
+.hardening-item h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  margin-bottom: var(--sp-2);
+}
+
+.hardening-item p {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.yaml-panel {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.yaml-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.yaml-tag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.yaml-panel .code-viewer {
+  margin: 0;
+  padding: var(--sp-4);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.yaml-note {
+  padding: var(--sp-3) var(--sp-4);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule);
+}
+
+/* 2. Threat Model -> Control Matrix */
+.matrix-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-5);
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.matrix-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.filter-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--touch);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.f-cnt {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.matrix-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.threat-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--sp-6);
+  padding: var(--sp-6) 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.threat-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+
+.threat-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-subtle);
+  font-weight: 600;
+}
+
+.sev-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.sev-critical,
+.sev-high {
+  background: var(--block-bg);
+  color: var(--block-fg);
+}
+
+.sev-medium {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+
+.threat-col {
+  min-width: 0;
+}
+
+.col-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-subtle);
+  margin-bottom: var(--sp-1);
+}
+
+.threat-col h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  margin-bottom: var(--sp-2);
+}
+
+.threat-col p {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.control-box {
+  padding-left: var(--sp-4);
+  border-left: 2px solid var(--accent);
+}
+
+.control-proof {
+  margin-top: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+/* 3. Bottom CTA */
+.sec-next-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+}
+
+.sec-next-grid > div:first-child {
+  max-width: 640px;
+}
+
+.sec-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+@media (max-width: 960px) {
+  .sec-hero-grid,
+  .hardening-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+
+  .threat-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .threat-meta {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .sec-hero {
+    padding: var(--sp-10) 0 var(--sp-8);
+  }
+
+  .hardening-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .sec-next-actions,
+  .sec-next-actions .btn {
+    width: 100%;
+  }
+}

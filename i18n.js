@@ -4,6 +4,7 @@
   const EN = {
     "meta.title": "DoFlow — Zero-Cost Automation & Static Security Engineering",
     "nav.metrics": "Benchmarks",
+    "nav.security": "Security",
     "nav.demos": "Live Demos",
     "nav.cases": "Case Studies",
     "nav.principles": "Principles",
@@ -62,6 +63,7 @@
     "m2.r3.v": "Adaptive routing (fast-path skips skills; complex tasks load 1–3 on-demand skills via fail-closed free gateway)",
     "m2.r4.k": "Secret Hygiene",
     "m2.r4.v": "Automated <code>.env</code> guard blocks paid-card keys and institutional credentials before deploy",
+    "m2.cta": "Read Security Architecture Case Study →",
 
     "demos.eyebrow": "02 · Live Demos",
     "demos.title": "Two tools you can test right now — no install required",
@@ -204,6 +206,7 @@
     "contact.box.email": "Open in Email App",
 
     "footer.sub": "Automation & Static Security Engineering",
+    "footer.security": "Security",
     "footer.demo": "Reconciler",
     "footer.scanner": "Skill Scanner",
     "footer.pricing": "Pricing",

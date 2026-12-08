@@ -34,6 +34,10 @@
     btnScan: $("btn-scan"),
     btnClear: $("btn-clear"),
     btnCopy: $("btn-copy-json"),
+    btnSarif: $("btn-download-sarif"),
+    dropzone: $("dropzone"),
+    fileInput: $("file-skill"),
+    fileStatus: $("file-status"),
   };
   const tabs = Array.from(document.querySelectorAll("[data-sample]"));
 
@@ -50,7 +54,7 @@
     PASS: "",
   };
 
-  let state = { sampleId: null, report: null, hash: null, seq: 0, timer: 0 };
+  let state = { sampleId: null, filename: "SKILL.md", report: null, hash: null, seq: 0, timer: 0 };
 
   /* ------------------------------------------------------------------
      helpers
@@ -403,6 +407,77 @@
       els.btnCopy.textContent = "리포트 JSON 복사";
     }, 1600);
   });
+
+  /* SARIF 2.1.0 다운로드 */
+  if (els.btnSarif) {
+    els.btnSarif.addEventListener("click", () => {
+      if (!state.report || state.report.empty) return;
+      const sarifObj = Scanner.toSarif(state.report, {
+        artifactUri: state.filename || "SKILL.md",
+        sha256: state.hash,
+      });
+      const blob = new Blob([JSON.stringify(sarifObj, null, 2)], {
+        type: "application/sarif+json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const baseName = (state.filename || "SKILL.md").replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/\.[^.]+$/, "") || "skill";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${baseName}.skill-audit-guard.sarif`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  /* 로컬 SKILL.md 파일 선택 & 드래그앤드롭 (서버 전송 0) */
+  async function loadLocalFile(file) {
+    if (!file) return;
+    if (file.size > Scanner.MAX_BYTES) {
+      if (els.fileStatus) {
+        els.fileStatus.textContent = `${file.name} (${fmtBytes(file.size)}) — 512 KiB 상한 초과`;
+      }
+      return;
+    }
+    const text = await file.text();
+    markCustom();
+    state.filename = file.name || "SKILL.md";
+    els.src.value = text;
+    els.src.scrollTop = 0;
+    if (els.fileStatus) {
+      els.fileStatus.textContent = `불러옴: ${file.name} (${fmtBytes(file.size)} · 로컬 메모리 처리)`;
+    }
+    els.note.textContent = `로컬 파일(${file.name})을 브라우저 안에서 정적 검사했습니다. 외부 전송은 없습니다.`;
+    render();
+  }
+
+  if (els.fileInput) {
+    els.fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      loadLocalFile(file);
+      els.fileInput.value = "";
+    });
+  }
+
+  if (els.dropzone) {
+    ["dragenter", "dragover"].forEach((evt) => {
+      els.dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        els.dropzone.classList.add("is-dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      els.dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        els.dropzone.classList.remove("is-dragover");
+      });
+    });
+    els.dropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      loadLocalFile(file);
+    });
+  }
 
   window.addEventListener("hashchange", () => {
     const id = location.hash.slice(1);

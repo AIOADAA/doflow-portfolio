@@ -44,6 +44,7 @@
 
       <nav class="site-nav" aria-label="사이트 이동">
         <a href="../">포트폴리오</a>
+        <a href="../security/">보안 설계</a>
         <a href="../demo/">정산 대조기</a>
         <a href="./" aria-current="page">스킬 스캐너</a>
       </nav>
@@ -105,6 +106,20 @@
         <div class="sc-grid">
           <!-- 입력 + 하이라이트 -->
           <div class="sc-left">
+            <div class="dropzone" id="dropzone" aria-label="로컬 SKILL.md 파일 업로드 또는 드래그앤드롭">
+              <div class="dropzone-copy">
+                <span class="label">로컬 파일 검사</span>
+                <span class="dropzone-status" id="file-status"><code>SKILL.md</code> 파일을 끌어놓거나 직접 선택하세요 (서버 전송 0)</span>
+              </div>
+              <label class="btn btn-outline dropzone-btn" for="file-skill">파일 선택</label>
+              <input
+                type="file"
+                id="file-skill"
+                class="sr-only"
+                accept=".md,.markdown,.txt,text/markdown,text/plain"
+              />
+            </div>
+
             <div class="editor-head">
               <label class="label" for="src">SKILL.md 입력 (직접 붙여넣기 가능)</label>
               <span class="legend" aria-hidden="true">
@@ -179,6 +194,7 @@
 
               <div class="score-actions">
                 <button type="button" class="btn btn-outline" id="btn-copy-json">리포트 JSON 복사</button>
+                <button type="button" class="btn btn-primary" id="btn-download-sarif">SARIF 2.1.0 다운로드</button>
               </div>
             </section>
 

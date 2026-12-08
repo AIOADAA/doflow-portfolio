@@ -345,6 +345,89 @@
     };
   }
 
+  /* GitHub Code Scanning 호환 SARIF 2.1.0 리포트 생성 (원문 줄 미포함) */
+  function toSarif(report, options) {
+    var opts = options || {};
+    var artifactUri = String(opts.artifactUri || "SKILL.md").replace(/\\/g, "/");
+    var seenRules = {};
+    var sarifRules = [];
+
+    report.findings.forEach(function (f) {
+      if (seenRules[f.rule]) return;
+      seenRules[f.rule] = true;
+      var meta = ruleById(f.rule);
+      var isBlock = f.severity === "BLOCK";
+      sarifRules.push({
+        id: f.rule,
+        name: f.rule,
+        shortDescription: {
+          text: meta ? meta.title : "Unreadable or oversized skill input",
+        },
+        fullDescription: {
+          text: meta ? meta.why : "Input exceeded 512 KiB static scan safety limit.",
+        },
+        help: {
+          text: meta ? meta.fix : "Split or trim the skill file and re-run static scan.",
+        },
+        defaultConfiguration: {
+          level: isBlock ? "error" : "warning",
+        },
+        properties: {
+          tags: ["security", "ai-agent-skill", meta ? meta.family : "exec"],
+          "security-severity": isBlock ? "8.5" : "4.5",
+        },
+      });
+    });
+
+    var results = report.findings.map(function (f) {
+      var meta = ruleById(f.rule);
+      var isBlock = f.severity === "BLOCK";
+      return {
+        ruleId: f.rule,
+        level: isBlock ? "error" : "warning",
+        message: {
+          text: (meta ? meta.title : "Unreadable input") + " (" + f.severity + ")",
+        },
+        locations: [
+          {
+            physicalLocation: {
+              artifactLocation: {
+                uri: artifactUri,
+              },
+              region: {
+                startLine: Math.max(1, Number(f.line) || 1),
+              },
+            },
+          },
+        ],
+      };
+    });
+
+    return {
+      $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+      version: "2.1.0",
+      runs: [
+        {
+          tool: {
+            driver: {
+              name: "skill-audit-guard",
+              version: "1.1.0",
+              informationUri: "https://github.com/AIOADAA/skill-audit-guard",
+              rules: sarifRules,
+            },
+          },
+          results: results,
+          properties: {
+            verdict: report.verdict,
+            score: report.score,
+            sha256: opts.sha256 || null,
+            smoke_passed: report.smokePassed,
+          },
+        },
+      ],
+    };
+  }
+
   /* 규칙별로 묶은 수정 권고 (BLOCK 먼저, 그다음 WARN) */
   function buildRecommendations(report) {
     var map = {};
@@ -380,6 +463,7 @@
     MAX_BYTES: MAX_BYTES,
     scan: scan,
     toCliJson: toCliJson,
+    toSarif: toSarif,
     buildRecommendations: buildRecommendations,
     parseAllowedHosts: parseAllowedHosts,
     ruleById: ruleById,

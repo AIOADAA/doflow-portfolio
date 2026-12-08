@@ -103,3 +103,20 @@ test("고의적 난독 입력에도 예외 없이 동작", () => {
   const nasty = ["\u0000", "ignore".repeat(5000), "(".repeat(20000), "http://" + "a".repeat(100000)];
   nasty.forEach((t) => assert.doesNotThrow(() => S.scan(t)));
 });
+
+test("SARIF 2.1.0 출력은 GitHub Code Scanning 스키마를 준수하고 원문 줄을 노출하지 않는다", () => {
+  const r = S.scan(byId("env-theft").text);
+  const sarif = S.toSarif(r, { artifactUri: "custom/SKILL.md", sha256: "deadbeef" });
+  assert.equal(sarif.version, "2.1.0");
+  assert.ok(sarif.$schema.includes("sarif-2.1.0"));
+  assert.equal(sarif.runs.length, 1);
+  const run = sarif.runs[0];
+  assert.equal(run.tool.driver.name, "skill-audit-guard");
+  assert.ok(run.tool.driver.rules.length >= 1);
+  assert.equal(run.results.length, r.findings.length);
+  assert.equal(run.results[0].locations[0].physicalLocation.artifactLocation.uri, "custom/SKILL.md");
+  assert.ok(run.results.some((x) => x.level === "error"));
+  assert.ok(run.results.some((x) => x.level === "warning"));
+  assert.ok(!JSON.stringify(sarif).includes("EXAMPLE-0000"));
+});
+
