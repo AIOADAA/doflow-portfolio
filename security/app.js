@@ -104,16 +104,16 @@
       ko: {
         threatTitle: "외부 에이전트 스킬 공급망 악성 코드",
         threatDesc: "커뮤니티에서 가져온 SKILL.md나 보조 스크립트에 원격 셸 실행(curl | sh)이나 환경변수 유출 코드가 포함될 위험.",
-        controlTitle: "격리 staging 폴더 + skill-audit-guard v2.0 정적 게이트",
-        controlDesc: "모든 외부 스킬·MCP 서버는 staging 격리 단계에서 Python AST 오염 추적 및 skill-audit-guard v2.0 정적 검사(PASS)를 통과하기 전까지 본체 창고에 설치하지 않습니다.",
-        proof: "통제 검증: v2.0 80케이스 적대적 벤치마크 80/80 (F1 1.000 · 6.41ms · 56 PASS)",
+        controlTitle: "격리 staging 폴더 + skill-audit-guard v2.1.0 정적 게이트",
+        controlDesc: "모든 외부 스킬·MCP 서버는 staging 격리 단계에서 Python AST 오염 추적, Baseline/--git-diff 및 skill-audit-guard v2.1.0 정적 검사(PASS)를 통과하기 전까지 본체 창고에 설치하지 않습니다.",
+        proof: "통제 검증: v2.1.0 80/80 (F1 1.000 · 6.41ms · 74 PASS + 15 subtests · SHA-256 릴리스)",
       },
       en: {
         threatTitle: "Malicious Supply Chain in External Agent Skills & MCP",
         threatDesc: "Risk of third-party SKILL.md files, MCP servers, or helper scripts containing curl-to-shell pipes or credential exfiltration.",
-        controlTitle: "Isolated Staging Folder + skill-audit-guard v2.0 Static Gate",
-        controlDesc: "External skills and MCP servers remain quarantined in staging until Python AST Taint Analysis and skill-audit-guard v2.0 return PASS.",
-        proof: "Verification: v2.0 80-case adversarial bench 80/80 (F1 1.000 · 6.41ms · 56 PASS)",
+        controlTitle: "Isolated Staging Folder + skill-audit-guard v2.1.0 Static Gate",
+        controlDesc: "External skills and MCP servers remain quarantined in staging until Python AST Taint Analysis, Baseline/--git-diff, and skill-audit-guard v2.1.0 return PASS.",
+        proof: "Verification: v2.1.0 80/80 (F1 1.000 · 6.41ms · 74 PASS + 15 subtests · SHA-256 release)",
       },
     },
   ];

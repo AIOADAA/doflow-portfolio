@@ -6,7 +6,7 @@
   <title>DoFlow(도플로우) — 월 0원 업무 자동화 · 에이전트 스킬 보안 검사</title>
   <meta
     name="description"
-    content="소상공인·1인 사업자를 위한 월 0원 업무 자동화와 AI 에이전트 스킬·MCP 정적 보안 검사(skill-audit-guard v2.0 80/80 F1 1.000 · 6.41ms). 정산 대조기·스킬 스캐너·CTF 보안 워크벤치를 브라우저에서 바로 써볼 수 있습니다."
+    content="소상공인·1인 사업자를 위한 월 0원 업무 자동화와 AI 에이전트 스킬·MCP 정적 보안 검사(skill-audit-guard v2.1.0 80/80 F1 1.000 · 74 PASS). 정산 대조기·매장 쇼츠·스킬 스캐너·CTF 워크벤치 4종을 브라우저에서 바로 써볼 수 있습니다."
   />
   <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="DoFlow(도플로우) — 월 0원 업무 자동화 · 정적 보안 엔지니어링" />
   <meta
     property="og:description"
-    content="skill-audit-guard v2.0 (80/80 F1 1.000 · 6.41ms · AST Taint + MCP)과 DoFlow v4.1 비루트·승인제 아키텍처. 정산 대조기·스킬 스캐너·CTF 워크벤치 라이브 앱 3종 제공."
+    content="skill-audit-guard v2.1.0 (80/80 F1 1.000 · 74 PASS + 15 subtests · --git-diff · Baseline)과 DoFlow v4.1. 정산 대조기·1분 쇼츠·스킬 스캐너·CTF 워크벤치 4종 제공."
   />
   <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
   <meta property="og:image:type" content="image/svg+xml" />
@@ -30,7 +30,7 @@
   <meta name="twitter:title" content="DoFlow — Zero-Cost Automation & Static Security Engineering" />
   <meta
     name="twitter:description"
-    content="skill-audit-guard v2.0 (80/80 F1 1.000, 6.41ms, AST Taint + MCP) & DoFlow v4.1 hardened harness. Try 3 zero-server live web apps in your browser."
+    content="skill-audit-guard v2.1.0 (80/80 F1 1.000, 74 PASS + 15 subtests, --git-diff, Baseline) & 4 zero-server live web apps."
   />
   <meta name="twitter:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
 
@@ -64,8 +64,8 @@
         <a href="#metrics" data-i18n="nav.metrics">실측 성과</a>
         <a href="./security/" data-i18n="nav.security">보안 설계</a>
         <a href="#demos" data-i18n="nav.demos">라이브 앱</a>
+        <a href="./shorts/" data-i18n="nav.shorts">매장 쇼츠</a>
         <a href="./workbench/" data-i18n="nav.workbench">워크벤치</a>
-        <a href="#cases" data-i18n="nav.cases">구축 사례</a>
         <a href="#pricing" data-i18n="nav.pricing">패키지</a>
         <a href="#contact" data-i18n="nav.contact">문의</a>
       </nav>
@@ -95,7 +95,7 @@
               파일을 규칙으로 검사하는 도구를 만듭니다. 아래 세 도구는 서버 없이 브라우저에서 바로 써볼 수 있습니다.
             </p>
             <div class="hero-cta">
-              <a href="#demos" class="btn btn-primary" data-i18n="hero.cta.demos">라이브 앱 3종 보기</a>
+              <a href="#demos" class="btn btn-primary" data-i18n="hero.cta.demos">라이브 앱 4종 보기</a>
               <a href="#contact" class="btn btn-outline" data-i18n="hero.cta.contact">외주 문의</a>
             </div>
           </div>
@@ -127,17 +127,62 @@
           </li>
           <li>
             <span class="figure-num" data-i18n-html="fig.2.val">80/80</span>
-            <span class="figure-label" data-i18n="fig.2.lbl">v2.0 적대적 벤치마크 (F1 1.000 · 6.41ms)</span>
+            <span class="figure-label" data-i18n="fig.2.lbl">v2.1.0 벤치마크 (F1 1.000 · 6.41ms)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.3.val">56<small>개</small></span>
-            <span class="figure-label" data-i18n="fig.3.lbl">skill-audit-guard 단위 테스트 PASS</span>
+            <span class="figure-num" data-i18n-html="fig.3.val">74<small> PASS</small></span>
+            <span class="figure-label" data-i18n="fig.3.lbl">v2.1.0 테스트 (+ 15 subtests 통과)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.4.val">3<small>개</small></span>
+            <span class="figure-num" data-i18n-html="fig.4.val">4<small>개</small></span>
             <span class="figure-label" data-i18n="fig.4.lbl">브라우저에서 바로 쓰는 라이브 앱</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- 2-TRACK QUICK VISITOR GUIDE -->
+    <section id="tracks" class="tracks-section" aria-label="방문자 목적별 빠른 안내">
+      <div class="container">
+        <div class="tracks-head">
+          <p class="eyebrow" data-i18n="tracks.eyebrow">QUICK ROUTE · 방문 목적에 맞춰 바로 이동하세요</p>
+          <p class="label" data-i18n="tracks.sub">복잡한 설명을 건너뛰고 필요한 화면만 바로 열 수 있습니다.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card is-business">
+            <div>
+              <span class="track-tag" data-i18n="ta.tag">TRACK A · 사장님 · 실무자</span>
+              <h2 class="track-title" data-i18n="ta.title">엑셀·매장 홍보가 급한 사장님·실무자</h2>
+              <p class="track-desc" data-i18n="ta.desc">
+                어려운 개발 용어 없이 바로 써보실 수 있습니다. 주문·입금 엑셀을 10초 만에 맞추고,
+                매장 사진 4장으로 1분 만에 세로 홍보 영상을 만들어 보세요. 사진과 매출 파일은 내 기기 밖으로 나가지 않습니다.
+              </p>
+            </div>
+            <div class="track-links">
+              <a href="./demo/" class="btn btn-primary" data-i18n="ta.l1">정산 대조기 열기</a>
+              <a href="./shorts/" class="btn btn-outline" data-i18n="ta.l2">1분 매장 쇼츠</a>
+              <a href="#pricing" class="btn btn-outline" data-i18n="ta.l3">견적 · 외주 문의</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <span class="track-tag" data-i18n="tb.tag">TRACK B · 개발자 · 채용 담당자</span>
+              <h2 class="track-title" data-i18n="tb.title">보안 설계·오픈소스를 보는 개발자·채용 담당자</h2>
+              <p class="track-desc" data-i18n="tb.desc">
+                DoFlow v4.1의 비루트·Read-Only 컨테이너 하드닝 문서, skill-audit-guard v2.1.0 웹 스캐너(SARIF 2.1.0),
+                로컬 퍼스트 CTF 보안 워크벤치와 오픈소스 저장소를 바로 검증할 수 있습니다.
+              </p>
+            </div>
+            <div class="track-links">
+              <a href="./security/" class="btn btn-primary" data-i18n="tb.l1">화이트박스 설계</a>
+              <a href="./scanner/" class="btn btn-outline" data-i18n="tb.l2">스킬 스캐너</a>
+              <a href="./workbench/" class="btn btn-outline" data-i18n="tb.l3">CTF 워크벤치</a>
+              <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-config-href="github">GitHub</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -148,19 +193,19 @@
           <p class="eyebrow" data-i18n="metrics.eyebrow">01 · 실측 엔지니어링 성과</p>
           <h2 class="h2" data-i18n="metrics.title">벤치마크로 검증한 보안 정확도와 경량 운영 설계</h2>
           <p class="lead" data-i18n="metrics.lead">
-            skill-audit-guard v2.0의 80케이스 적대적 벤치마크 실측 결과와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
+            skill-audit-guard v2.1.0 릴리스의 80케이스 적대적 벤치마크 실측 결과와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
           </p>
         </div>
 
         <div class="eng-grid">
           <article class="eng-card" aria-labelledby="eng-audit-title">
             <div class="eng-card-head">
-              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.0 · BENCHMARK</span>
+              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.1.0 · RELEASE</span>
               <span class="eng-badge" data-i18n="m1.badge">80/80 · F1 1.000</span>
             </div>
             <h3 class="h3" id="eng-audit-title" data-i18n="m1.title">AI 스킬 · MCP 서버 정적 보안 스캐너</h3>
 
-            <div class="eng-kpi-row" aria-label="80케이스 적대적 벤치마크 핵심 지표">
+            <div class="eng-kpi-row" aria-label="v2.1.0 릴리스 실측 핵심 지표">
               <div class="eng-kpi">
                 <strong class="eng-kpi-val">80/80</strong>
                 <span class="eng-kpi-lbl" data-i18n="m1.k1.lbl">적대적 벤치마크 (P/R/F1 1.000)</span>
@@ -170,8 +215,8 @@
                 <span class="eng-kpi-lbl" data-i18n="m1.k2.lbl">중앙값 정적 스캔 속도</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">56 PASS</strong>
-                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">단위 테스트 전수 통과</span>
+                <strong class="eng-kpi-val">74 PASS</strong>
+                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">+ 15 subtests 전수 통과</span>
               </div>
             </div>
 
@@ -181,12 +226,12 @@
                 <dd data-i18n-html="m1.r1.v">Python AST 오염 추적(Taint Analysis) + MCP 서버 보안 스캐너(<code>--mode auto|skill|mcp</code>)</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r2.k">리포터 5종</dt>
-                <dd data-i18n-html="m1.r2.v"><code>text</code>, <code>json</code>, <code>sarif(2.1.0)</code>, <code>markdown</code>, <code>html</code> + OWASP LLM Top 10 &amp; CWE 매핑</dd>
+                <dt data-i18n="m1.r2.k">v2.1.0 기능</dt>
+                <dd data-i18n-html="m1.r2.v">Suppression / Baseline 관리, <code>--git-diff</code> 변경분 스캔, SHA-256 자동 릴리스 무결성 검증</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r3.k">생태계 연동</dt>
-                <dd data-i18n-html="m1.r3.v">GitHub Composite Action, <code>pre-commit</code> 훅 지원 · 후보 코드 비실행 격리 검사</dd>
+                <dt data-i18n="m1.r3.k">리포터·생태계</dt>
+                <dd data-i18n-html="m1.r3.v">5종 리포터(<code>text</code>·<code>json</code>·<code>sarif(2.1.0)</code>·<code>markdown</code>·<code>html</code>), OWASP LLM Top 10 &amp; CWE, GitHub Action · <code>pre-commit</code></dd>
               </div>
             </dl>
           </article>
@@ -229,9 +274,9 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="demos.eyebrow">02 · 라이브 앱</p>
-          <h2 class="h2" data-i18n="demos.title">설치 없이 지금 써볼 수 있는 도구 3개</h2>
+          <h2 class="h2" data-i18n="demos.title">설치 없이 지금 써볼 수 있는 도구 4개</h2>
           <p class="lead" data-i18n="demos.lead">
-            세 도구 모두 서버가 없습니다. 올리거나 붙여넣은 내용은 이 브라우저 밖으로 나가지 않습니다.
+            네 도구 모두 서버가 없습니다. 올리거나 붙여넣은 내용은 이 브라우저 밖으로 나가지 않습니다.
           </p>
         </div>
 
@@ -361,6 +406,45 @@
             </div>
           </div>
         </article>
+
+        <article class="demo-entry" aria-labelledby="demo4-title">
+          <div>
+            <span class="demo-index" data-i18n="demo4.idx">DEMO 04 · 매장 홍보</span>
+            <h3 class="h3" id="demo4-title" data-i18n="demo4.title">1분 매장 홍보 쇼츠·릴스 생성기</h3>
+            <p class="demo-desc" data-i18n="demo4.desc">
+              소상공인 사장님이 로그인이나 프로그램 설치 없이 매장 사진 2~6장만 올려
+              9:16 세로 홍보 영상(MP4/WebM)과 인스타·유튜브 쇼츠·당근 홍보 문구를 바로 만드는 도구입니다.
+            </p>
+            <ul class="demo-points">
+              <li><span class="label" data-i18n="demo4.p1.k">업종</span><span data-i18n="demo4.p1.v">카페·디저트 · 음식점·배달 · 뷰티·헤어 · 공방·동네매장 4종 프리셋</span></li>
+              <li><span class="label" data-i18n="demo4.p2.k">영상</span><span data-i18n="demo4.p2.v">720×1280 9:16 줌인·자막·엔딩 혜택 카드 + 저작권 무료 배경음</span></li>
+              <li><span class="label" data-i18n="demo4.p3.k">홍보 글</span><span data-i18n="demo4.p3.v">인스타·쇼츠·당근 맞춤 본문 + 지역·업종 해시태그 10개 1클릭 복사</span></li>
+            </ul>
+            <div class="demo-actions">
+              <a href="./shorts/" class="btn btn-primary" data-i18n="demo4.cta1">1분 매장 쇼츠 열기</a>
+              <a href="#pricing" class="text-link" data-i18n="demo4.cta2">맞춤 자동화 견적 보기</a>
+            </div>
+          </div>
+
+          <div class="demo-preview">
+            <div class="preview-cap">
+              <span class="label" data-i18n="demo4.cap">9:16 VERTICAL STUDIO // 100% BROWSER LOCAL</span>
+            </div>
+            <div class="scan-peek" role="img" aria-label="1분 매장 홍보 쇼츠 생성기 3단계 미리보기: 사진 4장 업로드, 업종 프리셋 선택, 9:16 MP4 로컬 녹화 및 SNS 글 복사.">
+              <div class="scan-peek-head" aria-hidden="true">
+                <strong>9:16 SHORTS</strong>
+                <span>720×1280 · 30FPS · MP4/WEBM</span>
+                <span>0 UPLOAD</span>
+              </div>
+              <div aria-hidden="true">
+                <div class="peek-line"><span class="ln">01</span><span class="code">매장 사진 2~6장 선택 (또는 샘플 4장 1클릭 불러오기)</span><span class="tag">local</span></div>
+                <div class="peek-line"><span class="ln">02</span><span class="code">업종 프리셋 + 가게명 · 대표 메뉴 · 혜택 입력</span><span class="tag">preset</span></div>
+                <div class="peek-line"><span class="ln">03</span><span class="code">Ken Burns 줌인 · 자막 · 배경음 → 영상 즉시 저장</span><span class="tag">mp4</span></div>
+                <div class="peek-line"><span class="ln">04</span><span class="code">인스타 · 쇼츠 · 당근 홍보 문구 + 해시태그 10개 복사</span><span class="tag">copy</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -443,12 +527,12 @@
                 <dd data-i18n-html="p2.s1.v">5종 리포터(<code>text</code>·<code>json</code>·<code>sarif(2.1.0)</code>·<code>markdown</code>·<code>html</code>) + OWASP LLM Top 10 &amp; CWE 매핑</dd>
               </div>
               <div>
-                <dt class="label" data-i18n="p2.s2.k">v2.0 실측</dt>
-                <dd data-i18n="p2.s2.v">80케이스 적대적 벤치마크 80/80(P/R/F1 1.000) · 중앙값 6.41ms · 단위 테스트 56개 PASS</dd>
+                <dt class="label" data-i18n="p2.s2.k">v2.1.0 실측</dt>
+                <dd data-i18n="p2.s2.v">80케이스 적대적 벤치마크 80/80(P/R/F1 1.000) · 중앙값 6.41ms · 74 PASS + 15 subtests</dd>
               </div>
               <div>
                 <dt class="label" data-i18n="p2.s3.k">확장 기능</dt>
-                <dd data-i18n-html="p2.s3.v">Python AST 오염 추적(Taint Analysis) + MCP 서버 보안 스캐너(<code>--mode auto|skill|mcp</code>) · GitHub Action &amp; <code>pre-commit</code></dd>
+                <dd data-i18n-html="p2.s3.v">AST 오염 추적 + MCP 스캐너(<code>--mode auto|skill|mcp</code>) · Suppression/Baseline · <code>--git-diff</code> · SHA-256 자동 릴리스</dd>
               </div>
             </dl>
 
@@ -740,6 +824,7 @@
       <nav class="footer-right mono" aria-label="푸터 링크">
         <a href="./security/" data-i18n="footer.security">보안 설계</a>
         <a href="./demo/" data-i18n="footer.demo">정산 대조기</a>
+        <a href="./shorts/" data-i18n="footer.shorts">매장 쇼츠</a>
         <a href="./scanner/" data-i18n="footer.scanner">스킬 스캐너</a>
         <a href="./workbench/" data-i18n="footer.workbench">워크벤치</a>
         <a href="#pricing" data-i18n="footer.pricing">패키지</a>

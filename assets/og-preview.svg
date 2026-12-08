@@ -18,17 +18,17 @@
   <line x1="96" y1="384" x2="1104" y2="384" stroke="#141618" stroke-width="2"/>
 
   <!-- Metric Block 1 -->
-  <text x="96" y="426" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F5C48">SKILL-AUDIT-GUARD V2.0</text>
+  <text x="96" y="426" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F5C48">SKILL-AUDIT-GUARD V2.1.0</text>
   <text x="96" y="476" font-family="JetBrains Mono, ui-monospace, monospace" font-size="38" font-weight="700" fill="#141618">80/80 · F1 1.000</text>
-  <text x="96" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" fill="#474E56">AST Taint + MCP · Median 6.41ms · 56 PASS</text>
-  <text x="96" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" fill="#656C75">5 reporters (SARIF 2.1.0) · OWASP LLM &amp; CWE</text>
+  <text x="96" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" fill="#474E56">74 PASS + 15 subtests · 6.41ms · --git-diff</text>
+  <text x="96" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" fill="#656C75">AST Taint + MCP · Baseline · SHA-256 Release</text>
 
   <!-- Vertical Hairline -->
   <line x1="600" y1="404" x2="600" y2="548" stroke="#D9D5C9" stroke-width="2"/>
 
   <!-- Metric Block 2 -->
-  <text x="640" y="426" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F5C48">DOFLOW V4.1 &amp; LIVE APPS</text>
+  <text x="640" y="426" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#0F5C48">DOFLOW V4.1 &amp; 4 LIVE APPS</text>
   <text x="640" y="476" font-family="JetBrains Mono, ui-monospace, monospace" font-size="38" font-weight="700" fill="#141618">0 KRW / mo</text>
   <text x="640" y="510" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" fill="#474E56">Read-only non-root · Approval-gated remote ops</text>
-  <text x="640" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" fill="#656C75">Live: /demo/ · /scanner/ · /security/ · /workbench/</text>
+  <text x="640" y="536" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" fill="#656C75">/demo/ · /shorts/ · /scanner/ · /workbench/</text>
 </svg>
