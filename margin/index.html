@@ -1,0 +1,101 @@
+﻿<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>쇼핑몰 마진 계산기</title><style>:root{--bg:#f4f3ed;--paper:#fffefa;--ink:#172a24;--muted:#4a6057;--accent:#145744;--line:#cbd3c9;--tint:#e8f0e9;font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg)}
+*,*::after,*::before{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.frame{width:min(calc(100% - 3rem),72rem);margin-inline:auto}.mast{padding:2.55rem 0 1.6rem;border-bottom:1px solid var(--line)}.mast h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;letter-spacing:-.07em;margin:.25rem 0 .7rem}.mast p{margin:0;color:var(--muted);max-width:42rem}.mast .meta{font-size:.82rem;color:var(--accent);font-weight:800}
+main{padding-block:1.65rem 2.5rem}h2{font-size:1.25rem;letter-spacing:-.04em;margin:0 0 .6rem}h3{font-size:1rem;margin:0 0 .3rem}p{margin:0 0 .65rem}small,.hint{color:var(--muted);font-size:.89rem}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}.section{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;font-weight:700;padding:.55rem .85rem;min-height:42px;border:1px solid var(--line);background:var(--paper);border-radius:.3rem}button[aria-pressed=true],button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.52;cursor:default}:focus-visible{outline:3px solid #b66b34;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.drop{display:grid;gap:.35rem;background:var(--paper);border:1px dashed #7b9589;padding:.9rem;border-radius:.35rem;min-height:7rem}.drop.hover{background:var(--tint);border-style:solid}.drop input{max-width:100%;font-size:.85rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-top:.85rem}label.field{display:grid;gap:.2rem;align-content:start;font-size:.9rem;font-weight:700}input[type=number],select{min-width:0;width:100%;min-height:42px;padding:.4rem .5rem;background:var(--paper);border:1px solid var(--line);border-radius:.25rem}
+#message:not(:empty){margin:.85rem 0;padding:.6rem .75rem;border-left:3px solid var(--accent);background:var(--tint)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0 0 1.1rem;border-block:1px solid var(--line);background:var(--paper)}.stats>div{padding:.85rem;border-inline-end:1px solid var(--line)}.stats>div:last-child{border:0}.stats dt{font-size:.83rem;color:var(--muted)}.stats dd{margin:.2rem 0 0;font-weight:800;font-size:clamp(1.04rem,2.25vw,1.7rem);line-height:1.28}
+.table-wrap{overflow:auto;max-height:28rem;border:1px solid var(--line);background:var(--paper);margin:.75rem 0}.upsell{margin-top:1rem;padding:1rem;border-left:4px solid var(--accent);background:var(--tint);font-weight:700}.upsell a{color:var(--accent)}table{border-collapse:collapse;text-align:left;width:100%;font-size:.9rem}th,td{padding:.55rem .65rem;border-bottom:1px solid var(--line);min-width:6rem}thead th{position:sticky;top:0;background:var(--tint)}.badge{display:inline-block;background:#f8e6d6;color:#683517;border-radius:.26rem;padding:.06rem .4rem;font-weight:700;white-space:nowrap}.badge.ok{background:#dcece1;color:#174b38}.foot{border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:.88rem}.foot strong{color:var(--ink)}
+@media(max-width:43rem){.frame{width:calc(100% - 1.5rem)}.split{grid-template-columns:minmax(0,1fr)}.mast{padding-top:1.65rem}.stats>div{padding:.65rem .45rem}}
+</style></head><body><header class="mast frame"><p class="meta">DoFlow · 이 기기에서만 계산</p><h1>쇼핑몰 마진 계산기</h1><p>판매가와 건당 비용을 넣으면 한 건에 남는 금액과 손익분기 판매가를 볼 수 있습니다.</p></header><main class="frame">
+<section class="section" aria-labelledby="cost-title"><h2 id="cost-title">1. 주문 한 건에 드는 금액</h2>
+<p class="hint">판매처를 고르면 연습용 수수료율이 들어갑니다. 계산 전 정산표에서 확인한 실제 비율로 바꿔 주세요.</p>
+<form id="calculator">
+<div class="fields">
+<label class="field">판매처<select id="market"><option value="smart">스마트스토어</option><option value="coupang">쿠팡</option><option value="own">자사몰</option></select></label>
+<label class="field">판매가 (원)<input id="price" type="number" min="0" max="1000000000" step="1" value="25000" required></label>
+<label class="field">상품 원가 (원)<input id="cost" type="number" min="0" max="1000000000" step="1" value="10000" required></label>
+<label class="field">수수료율 (%)<input id="fee" type="number" min="0" max="100" step=".01" value="3" required></label>
+<label class="field">내가 내는 택배비 (원)<input id="shipping" type="number" min="0" max="1000000000" step="1" value="3000" required></label>
+<label class="field">주문당 광고비 (원)<input id="ads" type="number" min="0" max="1000000000" step="1" value="2000" required></label>
+<label class="field">부가세 계산<select id="vat"><option value="off">별도 계산 안 함</option><option value="sales">판매가 포함 10% · 매입 공제 없음</option><option value="deductible">판매가 포함 10% · 비용 모두 공제 가정</option></select></label>
+</div>
+<p class="hint" id="market-note"></p>
+<div class="actions"><button type="submit" class="primary">계산하기</button><button type="reset">예시로 되돌리기</button></div>
+</form><p id="message" role="status" aria-live="polite"></p></section>
+<section id="results" class="section" aria-labelledby="result-title" hidden><h2 id="result-title">2. 판매가에서 남는 금액</h2>
+<dl class="stats"><div><dt>건당 마진</dt><dd id="profit"></dd></div><div><dt>마진율</dt><dd id="rate"></dd></div><div><dt>손익분기 판매가</dt><dd id="breakeven"></dd></div></dl>
+<div class="table-wrap"><table aria-label="계산 내역"><tbody>
+<tr><th scope="row">판매 수수료</th><td id="cost-fee"></td></tr>
+<tr><th scope="row">상품·택배·광고 합계</th><td id="fixed"></td></tr>
+<tr><th scope="row">예상 부가세 차감액</th><td id="due"></td></tr>
+</tbody></table></div>
+<p class="hint">마진율은 건당 마진을 판매가로 나눈 값입니다. 수수료는 판매가에 비율을 곱합니다. 반품·쿠폰·월 고정비는 이 표에 자동으로 더해지지 않습니다.</p>
+<p class="hint">부가세는 일반 과세 10%의 단순 비교입니다. 비용을 모두 공제하는 모드는 수수료·택배·광고·원가에 부가세가 포함되어 있고 전액 공제된다고 가정합니다. 실제 신고나 정산에는 증빙과 계약 금액을 확인하세요.</p><div class="actions"><button id="csv-save" type="button">CSV 저장</button></div><p class="upsell">SKU 수백 개 일괄 업로드 + 부가세(일반/간이) 자동 산출 + 월간 손익 그래프가 필요하신가요? → <strong>DoFlow 셀러 손익 대시보드(19,000원 평생 소장)</strong> / 맞춤 정산기 제작 문의</p>
+</section></main><footer class="foot frame"><strong>만든 곳 · DoFlow</strong><p>판매가를 바꾸기 전에 비용을 한 번 적어 보려고 만들었습니다. 같이 일하는 분에게 이 HTML 파일을 그대로 공유해도 됩니다.</p></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const number=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:2});
+const presets={smart:{name:"스마트스토어",fee:3},coupang:{name:"쿠팡",fee:10},own:{name:"자사몰",fee:3.5}};
+function calculate(value){
+  const {price,cost,shipping,ads,fee,vat}=value;
+  if(![price,cost,shipping,ads].every(n=>Number.isInteger(n)&&n>=0&&n<=1e9)||
+      !Number.isFinite(fee)||fee<0||fee>100||!["off","sales","deductible"].includes(vat))
+    throw new Error("0 이상의 정수 원과 0~100% 수수료를 확인해 주세요.");
+  // Integer basis points keep the break-even threshold independent of binary floating point.
+  const bps=Math.round(fee*100);
+  if(Math.abs(bps-fee*100)>1e-7) throw new Error("수수료율은 소수 둘째 자리까지 적어 주세요.");
+  const variable=price*bps/10_000;
+  const fixed=cost+shipping+ads;
+  const expense=fixed+variable;
+  const due=vat==="off"?0:(price-(vat==="deductible"?expense:0))/11;
+  const profit=price-expense-due;
+  const factor=(vat==="off"?110_000:100_000)-bps*(vat==="deductible"?10:11);
+  const scale=vat==="deductible"?100_000:110_000;
+  const breakeven=fixed===0 && factor>=0?0:factor<=0?null:
+    Number((BigInt(fixed)*BigInt(scale)+BigInt(factor)-1n)/BigInt(factor));
+  return {variable,fixed,due,profit,breakeven,rate:price?profit/price*100:null};
+}
+const form=$("calculator");
+const modes=["price","cost","shipping","ads","fee"];
+function put(id,value){$(id).textContent=value;}
+function money(value){return number.format(Math.abs(value)<.005?0:value)+"원";}
+function note(){
+  const market=presets[$("market").value];
+  put("market-note",market.name+" 연습값 "+market.fee+"% · 실제 요율과 서로 다를 수 있습니다.");
+}
+let lastCalculation=null;
+function render(){
+  try{
+    if(!form.checkValidity()) throw new Error("비어 있거나 범위를 벗어난 값을 고쳐 주세요.");
+    const input=Object.fromEntries(modes.map(id=>[id,$(id).valueAsNumber]));
+    const vat=$("vat").value;
+    const out=calculate({...input,vat});
+    lastCalculation={input:{...input,vat,market:$("market").value},output:out};
+    put("profit",money(out.profit));put("rate",out.rate===null?"—":number.format(out.rate)+"%");
+    put("breakeven",out.breakeven===null?"도달 불가":money(out.breakeven));
+    put("cost-fee",money(out.variable));put("fixed",money(out.fixed));put("due",money(out.due));
+    $("results").hidden=false;put("message","");
+  } catch(error){lastCalculation=null;$("results").hidden=true;put("message",error.message);}
+}
+$("market").addEventListener("change",()=>{$("fee").value=presets[$("market").value].fee;note();});
+form.addEventListener("input",render);
+form.addEventListener("change",render);
+form.addEventListener("submit",event=>{event.preventDefault();render();});
+form.addEventListener("reset",()=>setTimeout(()=>{note();render();},0));
+note();render();
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
+$("csv-save").addEventListener("click",()=>{
+  if(!lastCalculation) render();
+  if(!lastCalculation){put("message","먼저 입력값을 확인해 주세요.");return;}
+  const {input,output}=lastCalculation;
+  const rows=[["항목","값"],["판매처",presets[input.market].name],["판매가(원)",input.price],["상품 원가(원)",input.cost],["수수료율(%)",input.fee],["택배비(원)",input.shipping],["광고비(원)",input.ads],["부가세 계산",input.vat],["건당 마진(원)",output.profit],["마진율(%)",output.rate??""],["손익분기 판매가(원)",output.breakeven??"도달 불가"],["판매 수수료(원)",output.variable],["상품·택배·광고 합계(원)",output.fixed],["예상 부가세 차감액(원)",output.due]];
+  const csv=String.fromCharCode(65279)+rows.map(row=>row.map(csvCell).join(",")).join(String.fromCharCode(13,10));
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="doflow-margin-result.csv";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+});
+</script></body></html>
+
+
+
