@@ -82,15 +82,162 @@
   </header>
 
   <main id="main-content">
-    <!-- 1. HERO -->
-    <section id="top" class="section hero">
+    <!-- 0. STUDIO SHOWCASE HERO (OFFSET/ONGI Editorial Stage) -->
+    <section id="top" class="studio-hero" aria-label="대표 프로젝트 쇼케이스">
+      <div class="container studio-inner">
+        <div class="studio-topbar">
+          <p class="mono studio-counter">
+            <span>대표 사례 ·</span>
+            <strong id="showcase-index">01 / 04</strong>
+          </p>
+          <p class="studio-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="studio.status">라이브 앱 5종 · 서버 전송 0건 · 프로젝트 상담 중</span>
+          </p>
+        </div>
+
+        <div class="studio-headline-row">
+          <h1 class="studio-wordmark">DOFLOW</h1>
+          <div class="studio-intro">
+            <p class="studio-tagline" data-i18n="studio.tagline">월 서버비 0원 업무 자동화 · AI 보안 스튜디오</p>
+            <p class="studio-sub" data-i18n="studio.sub">
+              소상공인 정산·매장 쇼츠부터 AI 스킬 정적 보안 스캐너, 퀀트 백테스트 터미널까지 —
+              실제로 돌아가는 결과물을 브라우저에서 바로 검증할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-stage-grid">
+          <div class="studio-viewport" id="showcase-viewport">
+            <div class="studio-slides" id="showcase-slides">
+              <figure class="studio-slide is-active" data-slide-idx="0" data-lightbox-src="./assets/showcase/quantlab_backtest.png" data-lightbox-title="QuantLab Pro — 매매전략 백테스트 & 과최적화 검증" data-lightbox-caption="노코드 전략 빌더 · Buy&Hold 비교 곡선 · 2D 민감도 히트맵 · 워크포워드 · 몬테카를로 500회" data-lightbox-href="./quantlab/">
+                <img src="./assets/showcase/quantlab_backtest.png" alt="QuantLab Pro 다크 핀테크 터미널 백테스트 실행 화면" loading="eager" />
+                <figcaption class="studio-caption">
+                  <span class="mono studio-cap-num">01 · QUANTLAB PRO</span>
+                  <strong>실전 투입 전 5분 만에 전략의 과최적화와 낙폭을 검증합니다.</strong>
+                </figcaption>
+              </figure>
+              <figure class="studio-slide" data-slide-idx="1" data-lightbox-src="./assets/showcase/reconciler_demo.png" data-lightbox-title="로컬 0원 주문·입금 엑셀 정산 자동 대조기" data-lightbox-caption="브라우저 내 100% 로컬 처리 · 분할입금 합산 · 수수료 차액 자동 판정 · 엑셀 CSV 다운로드" data-lightbox-href="./demo/">
+                <img src="./assets/showcase/reconciler_demo.png" alt="주문·입금 정산 자동 대조기 실제 결과 화면" loading="lazy" />
+                <figcaption class="studio-caption">
+                  <span class="mono studio-cap-num">02 · RECONCILER</span>
+                  <strong>매일 1시간 엑셀 복붙 정산을 버튼 한 번, 5초로 끝냅니다.</strong>
+                </figcaption>
+              </figure>
+              <figure class="studio-slide" data-slide-idx="2" data-lightbox-src="./assets/showcase/scanner_block.png" data-lightbox-title="skill-audit-guard v2.1.0 — AI 스킬·MCP 보안 스캐너" data-lightbox-caption="80/80 벤치마크 F1 1.000 · 중앙값 6.41ms · AST 오염 추적 · SARIF 2.1.0 내보내기" data-lightbox-href="./scanner/">
+                <img src="./assets/showcase/scanner_block.png" alt="skill-audit-guard 악성 스킬 BLOCK 탐지 화면" loading="lazy" />
+                <figcaption class="studio-caption">
+                  <span class="mono studio-cap-num">03 · SKILL-AUDIT-GUARD</span>
+                  <strong>낯선 AI 스킬과 MCP를 깔기 전, 위험 코드와 탈취 패턴을 6ms 만에 차단합니다.</strong>
+                </figcaption>
+              </figure>
+              <figure class="studio-slide" data-slide-idx="3" data-lightbox-src="./assets/showcase/shorts_preview.png" data-lightbox-title="1분 매장 홍보 세로 쇼츠·릴스 생성기" data-lightbox-caption="사진 4장으로 720×1280 9:16 영상 로컬 녹화 · 줌인 모션 · 인스타/쇼츠/당근 문구 자동 생성" data-lightbox-href="./shorts/">
+                <img src="./assets/showcase/shorts_preview.png" alt="1분 매장 홍보 세로 쇼츠 생성기 9:16 미리보기 화면" loading="lazy" />
+                <figcaption class="studio-caption">
+                  <span class="mono studio-cap-num">04 · SHORTS STUDIO</span>
+                  <strong>매장 사진 4장만 올리면 서버 전송 없이 1분 만에 세로 홍보 영상을 만듭니다.</strong>
+                </figcaption>
+              </figure>
+            </div>
+
+            <button type="button" class="studio-zoom-btn" id="showcase-zoom-btn" aria-label="현재 화면 크게 보기">
+              <span class="mono">ZOOM ⤢</span>
+            </button>
+
+            <div class="studio-progress-tabs" role="tablist" aria-label="대표 사례 슬라이드 전환">
+              <button type="button" class="studio-tab is-active" role="tab" aria-selected="true" data-goto="0">
+                <span class="studio-tab-bar"><i></i></span>
+                <span class="studio-tab-label">01 QuantLab</span>
+              </button>
+              <button type="button" class="studio-tab" role="tab" aria-selected="false" data-goto="1">
+                <span class="studio-tab-bar"><i></i></span>
+                <span class="studio-tab-label">02 정산 대조기</span>
+              </button>
+              <button type="button" class="studio-tab" role="tab" aria-selected="false" data-goto="2">
+                <span class="studio-tab-bar"><i></i></span>
+                <span class="studio-tab-label">03 보안 스캐너</span>
+              </button>
+              <button type="button" class="studio-tab" role="tab" aria-selected="false" data-goto="3">
+                <span class="studio-tab-bar"><i></i></span>
+                <span class="studio-tab-label">04 1분 쇼츠</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="studio-meta" aria-live="polite">
+            <dl class="studio-dl">
+              <div class="studio-dl-row">
+                <dt>프로젝트</dt>
+                <dd id="meta-project">QuantLab Pro</dd>
+              </div>
+              <div class="studio-dl-row">
+                <dt>분야</dt>
+                <dd id="meta-category">퀀트 백테스트 · 과최적화 검증</dd>
+              </div>
+              <div class="studio-dl-row">
+                <dt>검증 수치</dt>
+                <dd id="meta-metric" class="mono">8전략 프리셋 · 몬테카를로 500회 · 오프라인 체험</dd>
+              </div>
+              <div class="studio-dl-row">
+                <dt>운영 방식</dt>
+                <dd id="meta-ops">월 서버비 0원 · 로컬 실행 · 외부 전송 0건</dd>
+              </div>
+            </dl>
+
+            <div class="studio-actions">
+              <a href="./quantlab/" id="meta-live-link" class="studio-btn-primary">사례 · 라이브 체험 ↗</a>
+              <a href="#contact" class="studio-btn-ghost">프로젝트 문의</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Visual Gallery Strip with Category Filter (Seoyun-style) -->
+        <div class="studio-gallery-wrap" id="gallery">
+          <div class="studio-gallery-head">
+            <div class="studio-filter-group" role="tablist" aria-label="작업 분야 필터">
+              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>5</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="biz" aria-selected="false">자동화 · 매장 <span>2</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="sec" aria-selected="false">보안 · 감사 <span>1</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="quant" aria-selected="false">퀀트 · 데이터 <span>2</span></button>
+            </div>
+            <p class="mono studio-gallery-hint">이미지를 누르면 고해상도로 확대됩니다</p>
+          </div>
+
+          <div class="studio-gallery-grid" id="studio-gallery-grid">
+            <button type="button" class="gallery-tile" data-cat="quant" data-lightbox-src="./assets/showcase/quantlab_backtest.png" data-lightbox-title="QuantLab Pro — 전략 빌더 & 백테스트" data-lightbox-caption="수익곡선 · 낙폭(Drawdown) · 연월 히트맵 · 거래 내역 · 엑셀/HTML 내보내기" data-lightbox-href="./quantlab/">
+              <span class="gallery-img-wrap"><img src="./assets/showcase/quantlab_backtest.png" alt="QuantLab 백테스트 터미널" loading="lazy" /></span>
+              <span class="gallery-meta"><em class="mono">QUANT</em><strong>QuantLab Pro 터미널</strong></span>
+            </button>
+            <button type="button" class="gallery-tile" data-cat="quant" data-lightbox-src="./assets/showcase/quantlab_overfit.png" data-lightbox-title="QuantLab Overfitting Lab — 과최적화 정밀 점검" data-lightbox-caption="2D 파라미터 민감도 히트맵 · 워크포워드(IS vs OOS) · 몬테카를로 500회 팬 차트" data-lightbox-href="./quantlab/demo/index.html">
+              <span class="gallery-img-wrap"><img src="./assets/showcase/quantlab_overfit.png" alt="QuantLab 과최적화 히트맵" loading="lazy" /></span>
+              <span class="gallery-meta"><em class="mono">QUANT</em><strong>2D 민감도 · 과최적화 랩</strong></span>
+            </button>
+            <button type="button" class="gallery-tile" data-cat="biz" data-lightbox-src="./assets/showcase/reconciler_demo.png" data-lightbox-title="주문·입금 엑셀 정산 자동 대조기" data-lightbox-caption="분할입금 합산 · 수수료 차감 차액 판정 · 미입금/부분환불 필터 · 엑셀 호환 CSV" data-lightbox-href="./demo/">
+              <span class="gallery-img-wrap"><img src="./assets/showcase/reconciler_demo.png" alt="주문 입금 정산 대조기" loading="lazy" /></span>
+              <span class="gallery-meta"><em class="mono">AUTOMATION</em><strong>로컬 0원 정산 대조기</strong></span>
+            </button>
+            <button type="button" class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/scanner_block.png" data-lightbox-title="skill-audit-guard v2.1.0 웹 스캐너" data-lightbox-caption="드래그앤드롭 로컬 스캔 · 위험 줄 하이라이트 · GitHub SARIF 2.1.0 내보내기" data-lightbox-href="./scanner/">
+              <span class="gallery-img-wrap"><img src="./assets/showcase/scanner_block.png" alt="AI 스킬 보안 스캐너" loading="lazy" /></span>
+              <span class="gallery-meta"><em class="mono">SECURITY</em><strong>AI 스킬 정적 보안 스캐너</strong></span>
+            </button>
+            <button type="button" class="gallery-tile" data-cat="biz" data-lightbox-src="./assets/showcase/shorts_preview.png" data-lightbox-title="1분 매장 홍보 쇼츠·릴스 생성기" data-lightbox-caption="720×1280 9:16 캔버스 녹화 · Ken Burns 모션 · 업종별 홍보 글·해시태그 생성" data-lightbox-href="./shorts/">
+              <span class="gallery-img-wrap"><img src="./assets/showcase/shorts_preview.png" alt="1분 매장 쇼츠 생성기" loading="lazy" /></span>
+              <span class="gallery-meta"><em class="mono">STUDIO</em><strong>1분 매장 세로 쇼츠 생성기</strong></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. HERO SUMMARY & VERIFIED FIGURES -->
+    <section id="overview" class="section hero reveal-section">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="eyebrow" data-i18n="hero.eyebrow">DoFlow · 업무 자동화와 정적 보안 검사</p>
-            <h1 class="display hero-title" data-i18n-html="hero.title">
+            <h2 class="display hero-title" data-i18n-html="hero.title">
               반복 업무는 <em>월 0원</em>으로 돌리고, 낯선 스킬은 설치 전에 검사합니다.
-            </h1>
+            </h2>
             <p class="lead" data-i18n="hero.lead">
               소상공인과 1인 사업자의 엑셀·정산·알림 업무를 자동화하고, 외부에서 받은 AI 에이전트 스킬
               파일을 규칙으로 검사하는 도구를 만듭니다. 아래 세 도구는 서버 없이 브라우저에서 바로 써볼 수 있습니다.
@@ -873,6 +1020,31 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Studio Lightbox Modal -->
+  <div class="studio-lightbox" id="studio-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <div>
+          <span class="mono lightbox-counter" id="lightbox-counter">1 / 5</span>
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+        </div>
+        <button type="button" class="lightbox-close" data-lightbox-close aria-label="확대 창 닫기">닫기 ×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-bottom">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="이전 화면">← 이전</button>
+          <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="다음 화면">다음 →</button>
+          <a id="lightbox-href" href="./" class="studio-btn-primary">라이브 앱 열기 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="./config.js"></script>
   <script src="./i18n.js"></script>
