@@ -160,9 +160,10 @@ pre code {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(246, 245, 240, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
+  background: rgba(11, 12, 14, 0.94);
+  color: #f2f1ec;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #22252b;
 }
 
 .header-inner {
@@ -186,11 +187,11 @@ pre code {
   place-items: center;
   width: 32px;
   height: 32px;
-  background: var(--ink);
-  color: var(--surface);
+  background: #f5f4ef;
+  color: #0b0c0e;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   border-radius: var(--radius);
 }
@@ -204,11 +205,12 @@ pre code {
 .brand-text strong {
   font-size: 1rem;
   letter-spacing: -0.02em;
+  color: #f5f4ef;
 }
 
 .brand-sub {
   font-size: 0.8125rem;
-  color: var(--ink-subtle);
+  color: #8f96a0;
 }
 
 .site-nav {
@@ -216,7 +218,7 @@ pre code {
   align-items: center;
   gap: var(--sp-2);
   font-size: 0.9375rem;
-  color: var(--ink-muted);
+  color: #a6adb7;
 }
 
 .site-nav a {
@@ -231,8 +233,33 @@ pre code {
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: #f5f4ef;
+  border-bottom-color: #34d399;
+}
+
+.site-header .lang-toggle {
+  border-color: #2f343e;
+  background: #14171c;
+}
+
+.site-header .lang-btn {
+  color: #9ba1aa;
+}
+
+.site-header .lang-btn[aria-pressed="true"] {
+  background: #f5f4ef;
+  color: #0b0c0e;
+}
+
+.site-header .btn-primary {
+  background: #f5f4ef;
+  color: #0b0c0e;
+  border-color: #f5f4ef;
+}
+
+.site-header .btn-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 /* --------------------------------------------------------------------------
@@ -1804,8 +1831,8 @@ pre code {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: var(--sp-10) var(--sp-6) var(--sp-5);
-  background: linear-gradient(180deg, rgba(11, 12, 14, 0) 0%, rgba(11, 12, 14, 0.88) 65%, rgba(11, 12, 14, 0.96) 100%);
+  padding: var(--sp-12) var(--sp-6) var(--sp-5);
+  background: linear-gradient(180deg, rgba(11, 12, 14, 0) 0%, rgba(11, 12, 14, 0.82) 45%, rgba(11, 12, 14, 0.97) 100%);
   display: flex;
   flex-direction: column;
   gap: var(--sp-1);
