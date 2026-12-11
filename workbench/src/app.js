@@ -153,6 +153,7 @@ function initPipelineModule() {
   ];
   let outputView = "text";
   let lastResult = { output: "", hexdump: "" };
+  let activePresetNotice = "";
 
   async function execute() {
     const raw = pipeInput.value;
@@ -162,9 +163,15 @@ function initPipelineModule() {
 
     if (lastResult.error) {
       pipeStatus.hidden = false;
+      pipeStatus.classList.remove("is-info");
       pipeStatus.textContent = `Step #${lastResult.error.index + 1} (${lastResult.error.op}) 오류: ${lastResult.error.message}`;
+    } else if (activePresetNotice) {
+      pipeStatus.hidden = false;
+      pipeStatus.classList.add("is-info");
+      pipeStatus.textContent = activePresetNotice;
     } else {
       pipeStatus.hidden = true;
+      pipeStatus.classList.remove("is-info");
     }
 
     pipeOutput.textContent = outputView === "hexdump" ? lastResult.hexdump : lastResult.output;
@@ -302,7 +309,16 @@ function initPipelineModule() {
     });
   });
 
-  document.querySelectorAll("[data-pipe-preset]").forEach((btn) => {
+  const presetBtns = Array.from(document.querySelectorAll("[data-pipe-preset]"));
+  function setActivePresetBtn(key) {
+    presetBtns.forEach((b) => {
+      const active = b.getAttribute("data-pipe-preset") === key;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  presetBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = btn.getAttribute("data-pipe-preset");
       if (p === "b64_xor") {
@@ -312,19 +328,33 @@ function initPipelineModule() {
           { op: "base64_decode", enabled: true, params: {} },
           { op: "xor_single", enabled: true, params: { key: "0x2a" } },
         ];
+        activePresetNotice = "프리셋 적용됨: Base64 Decode → Single-byte XOR (0x2a)";
       } else if (p === "caesar") {
         pipeInput.value = "QU{pnrfne_oehgrsbepr}";
         recipe = [{ op: "caesar_bruteforce", enabled: true, params: {} }];
+        activePresetNotice = "프리셋 적용됨: Caesar 브루트포스 (Shift 1–25)";
       } else if (p === "regex") {
         pipeInput.value = "INFO init ok\nDEBUG token=1234\nWARN leak: DH{regex_pipeline_works}\nEOF";
         recipe = [{ op: "regex_extract", enabled: true, params: { pattern: "DH\\{[^}]+\\}" } }];
+        activePresetNotice = "프리셋 적용됨: 정규식 플래그 추출 (DH{...})";
       }
+      outputView = "text";
+      document.querySelectorAll("[data-out-view]").forEach((b) => {
+        const active = b.getAttribute("data-out-view") === "text";
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      setActivePresetBtn(p);
       renderRecipe();
       execute();
     });
   });
 
-  pipeInput.addEventListener("input", execute);
+  pipeInput.addEventListener("input", () => {
+    activePresetNotice = "";
+    setActivePresetBtn("");
+    execute();
+  });
   pipeInput.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();

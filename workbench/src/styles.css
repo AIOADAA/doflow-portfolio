@@ -356,6 +356,12 @@ ul, ol {
   color: var(--accent);
 }
 
+.preset-bar .btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .btn-link {
   appearance: none;
   border: none;
@@ -564,6 +570,11 @@ ul, ol {
   color: var(--crit-fg);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+}
+
+.status-banner.is-info {
+  background: var(--info-bg);
+  color: var(--info-fg);
 }
 
 /* Module 2: JWT & Pwn */

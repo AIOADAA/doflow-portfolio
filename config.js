@@ -9,9 +9,10 @@ window.DOFLOW_CONFIG = {
   brandKorean: "도플로우",
   tagline: "AI 자동화 · 정적 보안 엔지니어링 스튜디오",
 
-  // 외부 링크 (실제 주소로 교체하세요)
+  // 외부 링크
   links: {
-    kmong: "https://kmong.com/@doflow-placeholder",
+    kakao: "https://open.kakao.com/o/sscR9h0i",
+    kmong: "https://kmong.com",
     email: "dohyeon2233@naver.com",
     github: "https://github.com/AIOADAA",
     skillAuditGuardRepo: "https://github.com/AIOADAA/skill-audit-guard",

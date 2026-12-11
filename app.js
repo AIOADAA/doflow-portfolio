@@ -5,10 +5,11 @@
     brandName: "DoFlow",
     brandKorean: "도플로우",
     links: {
-      kmong: "https://kmong.com/@doflow-placeholder",
+      kakao: "https://open.kakao.com/o/sscR9h0i",
+      kmong: "https://kmong.com",
       email: "dohyeon2233@naver.com",
-      github: "https://github.com/doflow-placeholder",
-      skillAuditGuardRepo: "https://github.com/doflow-placeholder/skill-audit-guard",
+      github: "https://github.com/AIOADAA",
+      skillAuditGuardRepo: "https://github.com/AIOADAA/skill-audit-guard",
     },
     responseTime: "평일 기준 12시간 이내 1차 회신",
     copyrightYear: "2026",
@@ -634,30 +635,41 @@
 
   function initScrollReveal() {
     const targets = Array.from(
-      document.querySelectorAll("main > section:not(.studio-hero), .track-card, .demo-card, .metric-card, .gallery-tile")
+      document.querySelectorAll(".track-card, .demo-card, .metric-card, .gallery-tile, .plan, .row-item")
     );
     if (!targets.length || !("IntersectionObserver" in window)) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    document.documentElement.classList.add("js-reveal-ready");
-    targets.forEach((el, idx) => {
-      el.setAttribute("data-reveal", "");
-      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
-    });
+    let armed = false;
+    function armReveal() {
+      if (armed) return;
+      armed = true;
+      const vh = window.innerHeight || 900;
+      const belowFold = targets.filter((el) => el.getBoundingClientRect().top > vh + 40);
+      if (!belowFold.length) return;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
+      document.documentElement.classList.add("js-reveal-ready");
+      belowFold.forEach((el, idx) => {
+        el.setAttribute("data-reveal", "");
+        el.style.transitionDelay = `${(idx % 4) * 45}ms`;
+      });
 
-    targets.forEach((el) => io.observe(el));
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
+      );
+
+      belowFold.forEach((el) => io.observe(el));
+    }
+
+    window.addEventListener("scroll", armReveal, { once: true, passive: true });
   }
 
   /* Init */
