@@ -66,6 +66,7 @@
         <a href="./security/" data-i18n="nav.security">보안 설계</a>
         <a href="#demos" data-i18n="nav.demos">라이브 앱</a>
         <a href="./quantlab/" data-i18n="nav.quantlab">QuantLab</a>
+        <a href="./storyshorts/" data-i18n="nav.storyshorts">StoryShorts</a>
         <a href="./shorts/" data-i18n="nav.shorts">매장 쇼츠</a>
         <a href="./workbench/" data-i18n="nav.workbench">워크벤치</a>
         <a href="#pricing" data-i18n="nav.pricing">패키지</a>
@@ -196,8 +197,8 @@
         <div class="studio-gallery-wrap" id="gallery">
           <div class="studio-gallery-head">
             <div class="studio-filter-group" role="tablist" aria-label="작업 분야 필터">
-              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>5</span></button>
-              <button type="button" class="studio-filter" data-gallery-filter="biz" aria-selected="false">자동화 · 매장 <span>2</span></button>
+              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>6</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="biz" aria-selected="false">자동화 · 쇼츠 <span>3</span></button>
               <button type="button" class="studio-filter" data-gallery-filter="sec" aria-selected="false">보안 · 감사 <span>1</span></button>
               <button type="button" class="studio-filter" data-gallery-filter="quant" aria-selected="false">퀀트 · 데이터 <span>2</span></button>
             </div>
@@ -205,6 +206,10 @@
           </div>
 
           <div class="studio-gallery-grid" id="studio-gallery-grid">
+            <button type="button" class="gallery-tile" data-cat="biz" data-lightbox-src="./storyshorts/assets/00_KMONG_MAIN.png" data-lightbox-title="StoryShorts Pro — Windows AI 유튜브 썰·사연 쇼츠 제작 프로그램" data-lightbox-caption="검은 CMD 창 없이 실행 · 3인 멀티 성우(한/영/일) · 3색 자막 · 카메라 모션 · 1080×1920 MP4 로컬 완성" data-lightbox-href="./storyshorts/">
+              <span class="gallery-img-wrap"><img src="./storyshorts/assets/00_KMONG_MAIN.png" alt="StoryShorts Pro 대표 썸네일" loading="lazy" /></span>
+              <span class="gallery-meta"><em class="mono">WINDOWS APP</em><strong>StoryShorts Pro (AI 사연 쇼츠)</strong></span>
+            </button>
             <button type="button" class="gallery-tile" data-cat="quant" data-lightbox-src="./assets/showcase/quantlab_backtest.png" data-lightbox-title="QuantLab Pro — 전략 빌더 & 백테스트" data-lightbox-caption="수익곡선 · 낙폭(Drawdown) · 연월 히트맵 · 거래 내역 · 엑셀/HTML 내보내기" data-lightbox-href="./quantlab/">
               <span class="gallery-img-wrap"><img src="./assets/showcase/quantlab_backtest.png" alt="QuantLab 백테스트 터미널" loading="lazy" /></span>
               <span class="gallery-meta"><em class="mono">QUANT</em><strong>QuantLab Pro 터미널</strong></span>
@@ -309,8 +314,9 @@
               </p>
             </div>
             <div class="track-links">
-              <a href="./demo/" class="btn btn-primary" data-i18n="ta.l1">정산 대조기 열기</a>
-              <a href="./shorts/" class="btn btn-outline" data-i18n="ta.l2">1분 매장 쇼츠</a>
+              <a href="./storyshorts/" class="btn btn-primary" data-i18n="ta.l4">StoryShorts Pro (시연 영상)</a>
+              <a href="./demo/" class="btn btn-outline" data-i18n="ta.l1">정산 대조기 열기</a>
+              <a href="./shorts/" class="btn btn-outline" data-i18n="ta.l2">1분 매장 쇼츠 (웹 무료)</a>
               <a href="#pricing" class="btn btn-outline" data-i18n="ta.l3">견적 · 외주 문의</a>
             </div>
           </article>
@@ -631,6 +637,39 @@
                 <div class="peek-line is-warn"><span class="ln">NOTE</span><span class="code">연구·검증 전용 도구 (투자 자문·수익률 보장 아님)</span><span class="tag">notice</span></div>
               </div>
             </div>
+          </div>
+        </article>
+
+        <article class="demo-entry" aria-labelledby="demo6-title">
+          <div>
+            <span class="demo-index" data-i18n="demo6.idx">PRODUCT 06 · WINDOWS DESKTOP APP</span>
+            <h3 class="h3" id="demo6-title" data-i18n="demo6.title">StoryShorts Pro — Windows AI 유튜브 썰·사연 쇼츠 제작 프로그램</h3>
+            <p class="demo-desc" data-i18n="demo6.desc">
+              웹 무료 체험 도구인 「1분 매장 쇼츠(/shorts/)」와 별개로, 본격적인 유튜브 썰·사연 채널 운영을 위해 제작한
+              평생 소장형 Windows 데스크톱 앱입니다. 검은 CMD 창 없이 실행해 주제 한 줄부터 3인 멀티 성우·3색 자막·카메라 모션·1080×1920 MP4까지 로컬에서 완성합니다.
+            </p>
+            <ul class="demo-points">
+              <li><span class="label" data-i18n="demo6.p1.k">제작 흐름</span><span data-i18n="demo6.p1.v">딸깍 모드 / 상세·고급 편집(줌인·클로즈업·흔들림·고정, 효과음 15종)</span></li>
+              <li><span class="label" data-i18n="demo6.p2.k">시각·음성</span><span data-i18n="demo6.p2.v">프레임 6종 · 화풍 5종 · 3인 멀티 성우(한/영/일) · 자동 BGM 덕킹</span></li>
+              <li><span class="label" data-i18n="demo6.p3.k">비용 구조</span><span data-i18n="demo6.p3.v">월 사용료 0원 평생 소장 · API 키 없이 10초 무료 예제 체험 · 자동 그림은 본인 Gemini API 키 직접 결제</span></li>
+            </ul>
+            <div class="demo-actions">
+              <a href="./storyshorts/" class="btn btn-primary" data-i18n="demo6.cta1">실제 시연 영상 보기 &rarr;</a>
+              <a href="./shorts/" class="text-link" data-i18n="demo6.cta2">무료 웹 매장 쇼츠와 비교</a>
+            </div>
+          </div>
+
+          <div class="demo-preview">
+            <div class="preview-cap">
+              <span class="label" data-i18n="demo6.cap">STORYSHORTS PRO // WINDOWS · 1080×1920 MP4 · 3 VOICES</span>
+            </div>
+            <a href="./storyshorts/" class="storyshorts-thumb-card" aria-label="StoryShorts Pro 전용 쇼케이스 및 시연 영상 3편 보기">
+              <img src="./storyshorts/assets/00_KMONG_MAIN.png" alt="StoryShorts Pro 유튜브 사연 쇼츠 제작 프로그램 대표 이미지" loading="lazy" />
+              <span class="storyshorts-thumb-bar">
+                <strong data-i18n="demo6.bar">완성 쇼츠 + 49초 사용법 투어 + 고급 편집 영상 3편 수록</strong>
+                <span class="mono">/storyshorts/ &rarr;</span>
+              </span>
+            </a>
           </div>
         </article>
       </div>

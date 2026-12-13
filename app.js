@@ -748,20 +748,20 @@
   function initScrollReveal() {
     const targets = Array.from(
       document.querySelectorAll(
-        ".track-card, .demo-card, .metric-card, .plan, .row-item, .section-head"
+        ".track-card, .eng-card, .demo-entry, .case-panel, .principle-row, .principles li, .process li, .plan, .row-item, .contact-grid, .section-head"
       )
     );
     if (!targets.length || !("IntersectionObserver" in window)) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const vh = window.innerHeight || 900;
-    const belowFold = targets.filter((el) => el.getBoundingClientRect().top > vh - 20);
+    const belowFold = targets.filter((el) => el.getBoundingClientRect().top > vh - 10);
     if (!belowFold.length) return;
 
     document.documentElement.classList.add("js-reveal-ready");
     belowFold.forEach((el, idx) => {
       el.setAttribute("data-reveal", "");
-      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+      el.style.transitionDelay = `${(idx % 3) * 60}ms`;
     });
 
     const io = new IntersectionObserver(
@@ -773,7 +773,7 @@
           }
         });
       },
-      { threshold: 0.04, rootMargin: "0px 0px 60px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
 
     belowFold.forEach((el) => io.observe(el));

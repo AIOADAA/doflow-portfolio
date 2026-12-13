@@ -2199,8 +2199,48 @@ pre code {
 
 .studio-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-4);
+}
+
+.storyshorts-thumb-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 240ms ease;
+}
+
+.storyshorts-thumb-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 32px rgba(20, 22, 24, 0.1);
+}
+
+.storyshorts-thumb-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.storyshorts-thumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.storyshorts-thumb-bar .mono {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .gallery-tile {

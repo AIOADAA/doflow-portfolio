@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryShorts Pro — 유튜브 썰·사연 쇼츠 제작 프로그램 | DoFlow</title>
+  <meta
+    name="description"
+    content="검은 명령창(CMD) 없이 실행하고 안전 종료하는 Windows 평생 소장형 유튜브 썰·사연 쇼츠 제작 프로그램. 대본·그림·3인 멀티 성우·3색 자막·카메라 모션·1080×1920 MP4 로컬 완성."
+  />
+  <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/storyshorts/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StoryShorts Pro — 유튜브 썰·사연 쇼츠 제작 프로그램 | DoFlow" />
+  <meta property="og:description" content="Windows 평생 소장형 · 월 사용료 0원 · 3인 멀티 성우 · 1080×1920 MP4 로컬 제작. 실제 완성 쇼츠와 49초 사용법 투어를 바로 확인하세요." />
+  <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/storyshorts/assets/00_KMONG_MAIN.png" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #eeebe2;
+      --ink: #141618;
+      --ink-muted: #474e56;
+      --ink-subtle: #656c75;
+      --rule: #d9d5c9;
+      --accent: #0f5c48;
+      --accent-hover: #0a4636;
+      --accent-soft: #e4efe9;
+      --code-bg: #15171a;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-12: 48px;
+      --sp-16: 64px;
+      --touch: 44px;
+      --radius: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--font-mono); }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 2.5px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 250;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--sp-6);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: var(--sp-4);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: var(--touch);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      transition: color 180ms ease;
+    }
+    .back-link:hover { color: var(--accent); }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px; height: 30px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .lang-btn {
+      min-width: 44px;
+      min-height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--touch);
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .btn:hover { transform: translateY(-1.5px); }
+    .btn:active { transform: scale(0.975); }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--sp-12) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero {
+      padding: var(--sp-12) 0 var(--sp-12);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #bfd7cc;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: var(--sp-4);
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+      margin-bottom: var(--sp-4);
+      max-width: 880px;
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: var(--ink-muted);
+      max-width: 760px;
+      margin-bottom: var(--sp-6);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-6);
+    }
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-4);
+      padding-top: var(--sp-6);
+      border-top: 1px solid var(--rule);
+    }
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: var(--sp-4);
+    }
+    .spec-box strong {
+      display: block;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .spec-box span {
+      font-size: 0.8125rem;
+      color: var(--ink-subtle);
+    }
+
+    /* Video Showcase Stage */
+    .section-head {
+      margin-bottom: var(--sp-6);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .sub-lead {
+      color: var(--ink-muted);
+      font-size: 0.975rem;
+      max-width: 720px;
+    }
+
+    .video-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-5);
+    }
+    .video-tab {
+      min-height: var(--touch);
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .video-tab:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .video-tab.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+
+    .video-stage {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: var(--sp-6);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+      gap: var(--sp-8);
+      align-items: center;
+    }
+    .video-panel[hidden] { display: none; }
+    .phone-frame {
+      width: min(320px, 100%);
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #0d1014;
+      border: 6px solid #1c2026;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(20, 22, 24, 0.16);
+    }
+    .desktop-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d1014;
+      border: 1px solid #262b33;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(20, 22, 24, 0.14);
+    }
+    .phone-frame video,
+    .desktop-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #0d1014;
+    }
+    .video-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+    .video-info h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .video-info p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--rule);
+      padding-top: var(--sp-4);
+    }
+    .check-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Feature Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--sp-4);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      font-size: 0.925rem;
+      color: var(--ink-muted);
+    }
+
+    /* Cost & Pricing Table */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--sp-4);
+      margin-top: var(--sp-5);
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .pkg-card.is-featured {
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px rgba(15, 92, 72, 0.08);
+    }
+    .pkg-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .notice-box {
+      margin-top: var(--sp-5);
+      padding: var(--sp-4) var(--sp-5);
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Collapsible Engineering Details */
+    details.eng-details {
+      margin-top: var(--sp-6);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    details.eng-details summary {
+      min-height: 52px;
+      padding: var(--sp-4) var(--sp-5);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.eng-details summary::-webkit-details-marker { display: none; }
+    details.eng-details summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    details.eng-details[open] summary::after { content: "−"; }
+    .eng-body {
+      padding: 0 var(--sp-5) var(--sp-5);
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-4);
+      padding-top: var(--sp-4);
+      font-size: 0.9rem;
+    }
+    .eng-body code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--sp-3);
+    }
+    .gal-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+    .gal-btn:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .gal-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #14171c;
+    }
+    .gal-btn span {
+      padding: 10px 12px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-5);
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(8px);
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-dialog {
+      width: min(960px, 100%);
+      max-height: 92vh;
+      background: #14171c;
+      color: #f5f4ef;
+      border: 1px solid #2b303a;
+      border-radius: 12px;
+      padding: var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+    .lb-img-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      text-align: center;
+      background: #0b0d10;
+      border-radius: 8px;
+      padding: var(--sp-2);
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+    }
+    .lb-btn {
+      min-height: var(--touch);
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid #3a404c;
+      background: #1d2129;
+      color: #f5f4ef;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lb-btn:hover { border-color: #f5f4ef; }
+
+    /* Footer CTA */
+    .cta-banner {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: var(--sp-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-6);
+      flex-wrap: wrap;
+    }
+    .footer {
+      padding: var(--sp-8) 0;
+      font-size: 0.875rem;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    @media (max-width: 960px) {
+      .hero-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-stage { grid-template-columns: minmax(0, 1fr); }
+      .feat-grid, .pkg-grid { grid-template-columns: minmax(0, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .eng-body { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 var(--sp-4); }
+      .hero-specs { grid-template-columns: minmax(0, 1fr); }
+      .cta-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="back-link" data-i18n="nav.back">
+        <span class="brand-mark" aria-hidden="true">DF</span>
+        <span>&larr; DoFlow 홈</span>
+      </a>
+      <div class="top-actions">
+        <div class="lang-toggle" role="group" aria-label="언어 전환">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#buy" class="btn btn-primary" data-i18n="nav.buy">도입 · 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="section hero">
+      <div class="container">
+        <p class="badge" data-i18n="hero.badge">Windows 데스크톱 앱 · 평생 소장형 제품 · 최신 Nano Banana 3 연동</p>
+        <h1 class="hero-title" data-i18n="hero.title">StoryShorts Pro — 유튜브 썰·사연 쇼츠 제작 프로그램</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          검은 명령창(CMD) 없이 더블클릭으로 실행하고 안전하게 종료하는 40~60대 초보자 친화 Windows 앱입니다.
+          주제 한 줄에서 대본·그림·3인 멀티 성우·3색 자막·카메라 모션·효과음·1080×1920 MP4 완성까지 로컬 PC에서 처리합니다.
+        </p>
+
+        <div class="cta-row">
+          <a href="#videos" class="btn btn-primary" data-i18n="hero.cta.watch">실제 시연 영상 3편 보기</a>
+          <a href="#" class="btn btn-accent" data-kmong-link target="_blank" rel="noopener noreferrer" data-i18n="cta.kmong">크몽에서 보기 / 출시 알림</a>
+          <a href="#" class="btn btn-outline" data-kakao-link target="_blank" rel="noopener noreferrer" data-i18n="cta.kakao">카카오톡 1:1 도입·맞춤 제작 문의</a>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-box">
+            <strong class="mono">0원 / 월</strong>
+            <span data-i18n="spec.1">프로그램 월 구독료 없음 (평생 소장)</span>
+          </div>
+          <div class="spec-box">
+            <strong class="mono">1080×1920</strong>
+            <span data-i18n="spec.2">로컬 PC에서 MP4 즉시 렌더링</span>
+          </div>
+          <div class="spec-box">
+            <strong class="mono">3인 · 3색</strong>
+            <span data-i18n="spec.3">해설·인물 3성우 (한/영/일) &amp; 자막</span>
+          </div>
+          <div class="spec-box">
+            <strong class="mono">6프레임 · 5화풍</strong>
+            <span data-i18n="spec.4">내장 예제 10초 무료 체험 (키 불필요)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-TAB REAL VIDEO SHOWCASE -->
+    <section id="videos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="vid.eyebrow">REAL OUTPUT &amp; LIVE DEMO</p>
+          <h2 class="h2" data-i18n="vid.title">실제 완성 쇼츠와 프로그램 전체 시연 영상</h2>
+          <p class="sub-lead" data-i18n="vid.lead">말로만 설명하지 않습니다. 프로그램이 실제로 렌더링한 결과물과 편집 화면을 그대로 확인하세요.</p>
+        </div>
+
+        <div class="video-tabs" role="tablist" aria-label="시연 영상 선택">
+          <button type="button" class="video-tab is-active" role="tab" aria-selected="true" data-vtab="sample" data-i18n="vid.tab1">
+            01. 실제 완성 쇼츠 (레몬 옐로우 · 3인 성우)
+          </button>
+          <button type="button" class="video-tab" role="tab" aria-selected="false" data-vtab="tour" data-i18n="vid.tab2">
+            02. 전체 사용법 투어 (49초)
+          </button>
+          <button type="button" class="video-tab" role="tab" aria-selected="false" data-vtab="pro" data-i18n="vid.tab3">
+            03. 고급 편집 · 다국어 전환 (45초)
+          </button>
+        </div>
+
+        <!-- Panel 1: Sample Lemon -->
+        <div class="video-stage video-panel" data-vpanel="sample">
+          <div class="phone-frame">
+            <video id="vid-sample" src="./assets/02_SAMPLE_LEMON_ANIM.mp4" poster="./assets/poster_lemon.jpg" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-info">
+            <span class="card-tag">TAB 01 · 9:16 ACTUAL RENDER</span>
+            <h3 data-i18n="v1.title">실제 완성 쇼츠 — 레몬 옐로우 · 3인 멀티 성우</h3>
+            <p data-i18n="v1.desc">
+              해설과 두 등장인물의 목소리·자막 색상을 분리해 적용하고, 장면별 카메라 줌·효과음·자동 배경음악 덕킹까지 로컬에서 한 번에 합성한 실제 결과물입니다.
+            </p>
+            <ul class="check-list">
+              <li data-i18n="v1.c1">해설 · 등장인물 1 · 등장인물 2 각각 다른 목소리 &amp; 3색 자막 적용</li>
+              <li data-i18n="v1.c2">대사가 나올 때 배경음악 볼륨 자동 낮춤(오디오 덕킹)</li>
+              <li data-i18n="v1.c3">유튜브 업로드용 1080×1920 세로 MP4 직접 저장</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel 2: Full App Tour -->
+        <div class="video-stage video-panel" data-vpanel="tour" hidden>
+          <div class="desktop-frame">
+            <video id="vid-tour" src="./assets/01_APP_FULL_TOUR.mp4" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-info">
+            <span class="card-tag">TAB 02 · 49s FULL WORKFLOW</span>
+            <h3 data-i18n="v2.title">전체 사용법 투어 — 시작부터 MP4 저장까지 (49초)</h3>
+            <p data-i18n="v2.desc">
+              검은 명령창 없이 실행해 딸깍 모드에서 주제를 고르고, 채널명·프레임 미리보기, 장면별 그림 재생성, MP4 저장 폴더 열기까지 실제 조작 흐름을 담았습니다.
+            </p>
+            <ul class="check-list">
+              <li data-i18n="v2.c1">API 키 없이도 홈에서 10초 내장 예제 무료 렌더링 체험</li>
+              <li data-i18n="v2.c2">장면마다 대사 수정 · 마음에 안 드는 1장만 개별 재생성 또는 내 사진 교체</li>
+              <li data-i18n="v2.c3">작업 완료 후 우측 상단 안전 종료 버튼으로 프로세스 깔끔 종료</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel 3: Pro Edit & Multilang -->
+        <div class="video-stage video-panel" data-vpanel="pro" hidden>
+          <div class="desktop-frame">
+            <video id="vid-pro" src="./assets/05_PRO_EDIT_AND_MULTILANG.mp4" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-info">
+            <span class="card-tag">TAB 03 · 45s PRO EDIT &amp; I18N</span>
+            <h3 data-i18n="v3.title">고급 편집 · 카메라 모션 · 다국어 전환 (45초)</h3>
+            <p data-i18n="v3.desc">
+              장면별 줌인·클로즈업·흔들림·고정 모션을 고르고, 컷 길이와 효과음 시작 타이밍을 세밀하게 맞춘 뒤 한국어·영어·일본어 음성으로 전환하는 화면입니다.
+            </p>
+            <ul class="check-list">
+              <li data-i18n="v3.c1">카메라 모션 4종(줌인 · 클로즈업 · 흔들림 · 고정) 장면별 선택</li>
+              <li data-i18n="v3.c2">효과음 15종 타이밍 조절 + 내 MP3/WAV 배경음악 직접 삽입</li>
+              <li data-i18n="v3.c3">한국어 · 영어 · 일본어 성우 전환 (오프라인 시 Windows 음성/자막 폴백)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES & TRANSPARENT COST -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="feat.eyebrow">CORE FEATURES &amp; ARCHITECTURE</p>
+          <h2 class="h2" data-i18n="feat.title">초보자는 쉽게, 작업자는 세밀하게 설계했습니다</h2>
+          <p class="sub-lead" data-i18n="feat.lead">과장된 조회수 보장이나 숨겨진 구독료 없이, 실제로 작동하는 기능과 투명한 비용 구조만 제공합니다.</p>
+        </div>
+
+        <div class="feat-grid">
+          <article class="card">
+            <span class="card-tag">01 · DUAL MODE + PRO EDIT</span>
+            <h3 data-i18n="f1.title">딸깍 모드 / 상세 편집 + 고급 편집</h3>
+            <p data-i18n="f1.desc">
+              처음엔 주제 한 줄로 바로 뽑는 딸깍 모드로 시작하고, 익숙해지면 상세·고급 편집에서 줌인·클로즈업·흔들림·고정 모션과 효과음·컷 타이밍을 직접 다듬을 수 있습니다.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">02 · VISUAL &amp; AUDIO STUDIO</span>
+            <h3 data-i18n="f2.title">프레임 6종 · 화풍 5종 · 3인 멀티 성우</h3>
+            <p data-i18n="f2.desc">
+              레몬 옐로우·시네마틱·다크 등 6종 프레임과 5종 화풍 미리보기를 지원합니다. 한/영/일 3인 성우와 3색 자막, 대사 시 자동 BGM 볼륨 조절(덕킹)이 기본 탑재됩니다.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">03 · TRANSPARENT COST</span>
+            <h3 data-i18n="f3.title">투명한 비용 구조 (월 사용료 0원)</h3>
+            <p data-i18n="f3.desc">
+              프로그램 월 구독료는 0원입니다. API 키 없이 10초 내장 예제 체험과 내 사진 수동 제작은 0원이며, 자동 그림 생성 시에만 본인 Google Gemini API 키(절약형 6~7장 기준 약 350원 예시)로 직접 결제됩니다.
+            </p>
+          </article>
+        </div>
+
+        <!-- Packages -->
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <span class="card-tag">STANDARD</span>
+            <strong class="pkg-price">49,000원</strong>
+            <h3 data-i18n="pkg1.title">윈도우 평생 소장판</h3>
+            <p data-i18n="pkg1.desc">Windows 평생 소장, 기본 성우, 프레임 6종·화풍 5종, 내장 음악 3곡, 효과음 15종, 설치 및 API 키 발급 안내서 포함.</p>
+          </article>
+          <article class="pkg-card is-featured">
+            <span class="card-tag">DELUXE · 추천</span>
+            <strong class="pkg-price">89,000원</strong>
+            <h3 data-i18n="pkg2.title">추가 음악 + 6개월 업데이트</h3>
+            <p data-i18n="pkg2.desc">스탠다드 전체 구성 + 추가 배경음악 3곡(WAV 파일 별도 제공) + 구매일부터 6개월간 기능·안정화 무료 업데이트.</p>
+          </article>
+          <article class="pkg-card">
+            <span class="card-tag">PREMIUM</span>
+            <strong class="pkg-price">149,000원</strong>
+            <h3 data-i18n="pkg3.title">첫 쇼츠 완성까지 1:1 동행</h3>
+            <p data-i18n="pkg3.desc">디럭스 전체 + 1:1 원격 설치 안내, API 키 발급 동행, 채널 템플릿 세팅, 첫 사연 쇼츠 1편 완성까지 함께 진행.</p>
+          </article>
+        </div>
+
+        <div class="notice-box" data-i18n="notice.text">
+          <strong>구매 전 투명 안내:</strong> Windows 10/11 64비트 PC 전용(Mac·모바일 미지원)입니다. 안내 사양에서 설치 지원 후에도 실행이 불가능하면 크몽 절차에 따라 100% 전액 환불합니다. 조회수·구독자·수익은 보장하지 않으며, 유튜브 게시와 공개 설정은 사용자가 직접 진행합니다.
+        </div>
+
+        <!-- Engineering Accordion -->
+        <details class="eng-details">
+          <summary data-i18n="eng.summary">엔지니어링 설계 포인트 보기 (개발자 · 기업 클라이언트용)</summary>
+          <div class="eng-body">
+            <div>
+              <strong>무콘솔 배포 &amp; 단일 인스턴스 잠금</strong>
+              <p>PyInstaller <code>--noconsole</code> 패키징으로 검은 CMD 창을 제거하고, <code>session.lock</code> 파일 잠금으로 중복 실행 충돌을 원천 차단했습니다.</p>
+            </div>
+            <div>
+              <strong>로컬 전용 안전 종료 API</strong>
+              <p><code>127.0.0.1</code> 바인딩과 로컬 전용 <code>/api/shutdown</code> 엔드포인트로 브라우저 닫기 시 백그라운드 좀비 프로세스가 남지 않도록 설계했습니다.</p>
+            </div>
+            <div>
+              <strong>시크릿 하이진 &amp; 로그 마스킹</strong>
+              <p>사용자 Google API 키를 서버로 전송하거나 평문 로그에 남기지 않으며, 오류 리포트(<code>error_report.txt</code>) 출력 시 키 패턴을 자동 마스킹합니다.</p>
+            </div>
+            <div>
+              <strong>자동화 검증 체계</strong>
+              <p>렌더링 파이프라인·자막 타이밍·잠금 해제·예외 복구 경로를 <code>pytest</code> 자동화 테스트로 검증한 뒤 릴리스 패키지를 생성합니다.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- DETAIL IMAGE GALLERY -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="gal.eyebrow">SCREENSHOTS &amp; DETAIL GUIDE</p>
+          <h2 class="h2" data-i18n="gal.title">상세 기능 안내 이미지 (클릭하여 크게 보기)</h2>
+          <p class="sub-lead" data-i18n="gal.lead">각 카드를 누르면 고해상도 상세 안내 이미지를 확대해서 넘겨볼 수 있습니다.</p>
+        </div>
+
+        <div class="gallery-grid" id="detail-gallery">
+          <button type="button" class="gal-btn" data-img="./assets/00_KMONG_MAIN.png" data-title="StoryShorts Pro 대표 썸네일"><img src="./assets/00_KMONG_MAIN.png" alt="StoryShorts Pro 대표 썸네일" loading="lazy" /><span>00. 대표 썸네일</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/01_DETAIL.png" data-title="01. 프레임 네 가지 미리보기"><img src="./assets/01_DETAIL.png" alt="프레임 네 가지 미리보기" loading="lazy" /><span>01. 프레임 4종 미리보기</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/02_DETAIL.png" data-title="02. 월 사용료와 그림 비용 안내"><img src="./assets/02_DETAIL.png" alt="월 사용료와 그림 비용 안내" loading="lazy" /><span>02. 비용 투명 안내</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/03_DETAIL.png" data-title="03. 시작 화면과 두 가지 모드"><img src="./assets/03_DETAIL.png" alt="시작 화면과 두 가지 모드" loading="lazy" /><span>03. 딸깍 / 상세 모드</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/04_DETAIL.png" data-title="04. 채널 꾸미기"><img src="./assets/04_DETAIL.png" alt="채널 꾸미기" loading="lazy" /><span>04. 채널 꾸미기</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/05_DETAIL.png" data-title="05. 장면별 수정"><img src="./assets/05_DETAIL.png" alt="장면별 수정" loading="lazy" /><span>05. 장면별 수정</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/06_DETAIL.png" data-title="06. 성우와 음악"><img src="./assets/06_DETAIL.png" alt="성우와 음악" loading="lazy" /><span>06. 3인 성우 · 음악</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/07_DETAIL.png" data-title="07. 키 발급과 설정"><img src="./assets/07_DETAIL.png" alt="키 발급과 설정" loading="lazy" /><span>07. 키 발급 · 설정</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/08_DETAIL.png" data-title="08. 패키지 가격 비교"><img src="./assets/08_DETAIL.png" alt="패키지 가격 비교" loading="lazy" /><span>08. 패키지 비교</span></button>
+          <button type="button" class="gal-btn" data-img="./assets/09_DETAIL.png" data-title="09. 설치와 지원 · 환불 안내"><img src="./assets/09_DETAIL.png" alt="설치와 지원 안내" loading="lazy" /><span>09. 설치 · 전액 환불</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUY / CONTACT -->
+    <section id="buy" class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <p class="eyebrow">INQUIRY &amp; PURCHASE</p>
+            <h2 class="h2" data-i18n="buy.title">도입 문의 · 크몽 출시 확인</h2>
+            <p class="sub-lead" data-i18n="buy.desc">Windows 사양 확인이나 맞춤 채널 템플릿·외주 제작이 필요하시면 카카오톡으로 편하게 물어보세요.</p>
+          </div>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a href="#" class="btn btn-accent" data-kmong-link target="_blank" rel="noopener noreferrer" data-i18n="cta.kmong">크몽에서 보기 / 출시 알림</a>
+            <a href="#" class="btn btn-outline" data-kakao-link target="_blank" rel="noopener noreferrer" data-i18n="cta.kakao">카카오톡 1:1 도입·맞춤 제작 문의</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>&copy; 2026 DoFlow (도플로우) · StoryShorts Pro Showcase</span>
+    <a href="../">&larr; DoFlow 메인 포트폴리오로 돌아가기</a>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="상세 이미지 크게 보기">
+    <div class="lb-dialog">
+      <div class="lb-head">
+        <strong id="lb-title">상세 이미지</strong>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="lb-btn" id="lb-prev">&larr; 이전</button>
+          <button type="button" class="lb-btn" id="lb-next">다음 &rarr;</button>
+          <button type="button" class="lb-btn" id="lb-close">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lb-img" src="./assets/00_KMONG_MAIN.png" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* 상품 승인 후 아래 STORYSHORTS_KMONG_URL 1줄만 개별 서비스 URL로 교체하세요. */
+      const STORYSHORTS_KMONG_URL = "https://kmong.com/@AIHUB자동화";
+      const KAKAO_CHAT_URL = "https://open.kakao.com/o/sscR9h0i";
+
+      document.querySelectorAll("[data-kmong-link]").forEach((a) => {
+        a.setAttribute("href", STORYSHORTS_KMONG_URL);
+      });
+      document.querySelectorAll("[data-kakao-link]").forEach((a) => {
+        a.setAttribute("href", KAKAO_CHAT_URL);
+      });
+
+      /* Scroll progress bar */
+      const bar = document.getElementById("scroll-progress");
+      const updateBar = () => {
+        if (!bar) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
+      };
+      window.addEventListener("scroll", updateBar, { passive: true });
+      updateBar();
+
+      /* 3-tab video switcher */
+      const tabs = Array.from(document.querySelectorAll("[data-vtab]"));
+      const panels = Array.from(document.querySelectorAll("[data-vpanel]"));
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-vtab");
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach((p) => {
+            const active = p.getAttribute("data-vpanel") === target;
+            p.hidden = !active;
+            const v = p.querySelector("video");
+            if (v && !active) {
+              v.pause();
+            }
+          });
+        });
+      });
+
+      /* Gallery Lightbox */
+      const galBtns = Array.from(document.querySelectorAll("#detail-gallery .gal-btn"));
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbTitle = document.getElementById("lb-title");
+      let idx = 0;
+
+      const showLb = (i) => {
+        idx = (i + galBtns.length) % galBtns.length;
+        const b = galBtns[idx];
+        lbImg.src = b.getAttribute("data-img");
+        lbImg.alt = b.getAttribute("data-title");
+        lbTitle.textContent = `${idx + 1} / ${galBtns.length} · ${b.getAttribute("data-title")}`;
+      };
+      galBtns.forEach((b, i) => {
+        b.addEventListener("click", () => {
+          showLb(i);
+          lb.hidden = false;
+          document.body.style.overflow = "hidden";
+        });
+      });
+      const closeLb = () => {
+        lb.hidden = true;
+        document.body.style.overflow = "";
+      };
+      document.getElementById("lb-close").addEventListener("click", closeLb);
+      document.getElementById("lb-prev").addEventListener("click", () => showLb(idx - 1));
+      document.getElementById("lb-next").addEventListener("click", () => showLb(idx + 1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => {
+        if (lb.hidden) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") showLb(idx - 1);
+        if (e.key === "ArrowRight") showLb(idx + 1);
+      });
+
+      /* KR / EN i18n */
+      const KO_SNAP = {};
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        KO_SNAP[el.getAttribute("data-i18n")] = el.innerHTML;
+      });
+      const EN = {
+        "nav.back": '<span class="brand-mark" aria-hidden="true">DF</span><span>&larr; DoFlow Home</span>',
+        "nav.buy": "Inquire",
+        "hero.badge": "Windows Desktop App · Lifetime Ownership · Nano Banana 3 Ready",
+        "hero.title": "StoryShorts Pro — AI Story & Vertical Shorts Creator",
+        "hero.lead": "A beginner-friendly Windows desktop app that launches without a scary CMD window and exits cleanly. Turn a single story prompt into scripts, illustrations, 3-voice narration, 3-color captions, camera motion, SFX, and a 1080×1920 MP4 locally on your PC.",
+        "hero.cta.watch": "Watch 3 Demo Videos",
+        "cta.kmong": "View on Kmong / Launch Alert",
+        "cta.kakao": "1:1 Inquiry via KakaoTalk",
+        "spec.1": "0 KRW/mo subscription (lifetime license)",
+        "spec.2": "Direct local 1080×1920 MP4 render",
+        "spec.3": "3 voices (KR/EN/JP) & 3-color captions",
+        "spec.4": "10s built-in free sample (no API key)",
+        "vid.eyebrow": "REAL OUTPUT & LIVE DEMO",
+        "vid.title": "Actual rendered Shorts & full desktop walkthrough",
+        "vid.lead": "Watch a real rendered output and unedited desktop editing flows before deciding.",
+        "vid.tab1": "01. Rendered Short (Lemon · 3 Voices)",
+        "vid.tab2": "02. Full App Tour (49s)",
+        "vid.tab3": "03. Pro Edit & Multilang (45s)",
+        "v1.title": "Rendered Short — Lemon Yellow · 3-Voice Narration",
+        "v1.desc": "Narrator and two characters each receive distinct voices and caption colors, combined locally with camera zoom, SFX, and automatic BGM ducking.",
+        "v1.c1": "Separate voices & 3-color captions for narrator + 2 characters",
+        "v1.c2": "Automatic BGM volume ducking while voices speak",
+        "v1.c3": "Exports upload-ready 1080×1920 vertical MP4 locally",
+        "v2.title": "Full App Tour — Prompt to MP4 Export (49s)",
+        "v2.desc": "Launches cleanly without a console window: pick a topic in One-Click mode, preview channel frames, regenerate individual scenes, and export MP4.",
+        "v2.c1": "Try the 10-second built-in sample with zero API key",
+        "v2.c2": "Edit lines per scene or replace any single image with your own",
+        "v2.c3": "Clean one-click shutdown button with zero leftover processes",
+        "v3.title": "Pro Edit · Camera Motion · Multilingual Voices (45s)",
+        "v3.desc": "Fine-tune zoom, close-up, shake, or static framing per scene, align SFX timing, and switch between Korean, English, and Japanese voices.",
+        "v3.c1": "4 camera motions per scene (Zoom, Close-up, Shake, Fixed)",
+        "v3.c2": "15 built-in SFX with timing controls + custom MP3/WAV BGM",
+        "v3.c3": "Korean / English / Japanese voice switching with offline fallback",
+        "feat.eyebrow": "CORE FEATURES & ARCHITECTURE",
+        "feat.title": "Simple for beginners, flexible for creators",
+        "feat.lead": "No exaggerated view-count promises or hidden monthly fees—only transparent tools and clear operating costs.",
+        "f1.title": "One-Click / Detailed + Pro Editing",
+        "f1.desc": "Start with One-Click generation from a single line, or switch to Detailed/Pro Edit for camera motion, SFX start timing, and scene-level duration control.",
+        "f2.title": "6 Frames · 5 Art Styles · 3 Voices",
+        "f2.desc": "Preview 6 layout frames and 5 art styles live. Includes KR/EN/JP 3-voice narration, 3-color captions, and automatic BGM ducking.",
+        "f3.title": "Transparent Pricing (0 KRW/mo Fee)",
+        "f3.desc": "Zero monthly app fee. The 10s built-in sample and manual-image workflows cost 0 KRW. Auto-generated art bills directly to your own Google Gemini API key (economy 6–7 images).",
+        "pkg1.title": "Windows Lifetime Standard",
+        "pkg1.desc": "Lifetime Windows app, default voices, 6 frames, 5 art styles, 3 built-in BGM tracks, 15 SFX, and setup/API key guide.",
+        "pkg2.title": "Extra Music + 6-Month Updates",
+        "pkg2.desc": "Everything in Standard + 3 bonus WAV music tracks + 6 months of free feature & stability updates.",
+        "pkg3.title": "1:1 Guided Setup to First Short",
+        "pkg3.desc": "Everything in Deluxe + 1:1 remote install support, API key walkthrough, channel branding setup, and completing your first Short together.",
+        "notice.text": "<strong>Transparency & Refund Policy:</strong> Windows 10/11 64-bit PC only (macOS/mobile not supported). Full 100% refund via Kmong if the app fails to run on supported specs after install support. Views, subscribers, and revenue are never guaranteed; YouTube publishing is handled directly by the user.",
+        "eng.summary": "Engineering Architecture Details (for Developers & Enterprise Clients)",
+        "gal.eyebrow": "SCREENSHOTS & DETAIL GUIDE",
+        "gal.title": "Detailed Feature Slides (Click to Zoom)",
+        "gal.lead": "Click any card to inspect the high-resolution product slides in a lightbox.",
+        "buy.title": "Purchase & Custom Inquiry",
+        "buy.desc": "Have questions about Windows compatibility, channel presets, or custom automation? Reach out on KakaoTalk.",
+      };
+
+      const langBtns = Array.from(document.querySelectorAll(".lang-btn[data-lang]"));
+      const setLang = (lang) => {
+        const isEn = lang === "en";
+        document.documentElement.lang = isEn ? "en" : "ko";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (isEn && EN[k]) el.innerHTML = EN[k];
+          else if (!isEn && KO_SNAP[k]) el.innerHTML = KO_SNAP[k];
+        });
+        langBtns.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"));
+        try { localStorage.setItem("doflow-lang", lang); } catch (_) {}
+      };
+      langBtns.forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang"))));
+      try {
+        const saved = localStorage.getItem("doflow-lang");
+        if (saved === "en") setLang("en");
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
