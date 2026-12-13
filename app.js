@@ -622,7 +622,35 @@
     window.__openStudioLightbox = openLightboxByEl;
 
     tiles.forEach((tile) => {
-      tile.addEventListener("click", () => openLightboxByEl(tile));
+      const trigger = tile.querySelector(".gallery-zoom-trigger") || tile;
+      trigger.addEventListener("click", () => openLightboxByEl(tile));
+    });
+
+    /* Header Category Dropdowns (Touch / Click accessible) */
+    const drops = Array.from(document.querySelectorAll(".nav-dropdown"));
+    drops.forEach((dd) => {
+      const btn = dd.querySelector(".nav-drop-btn");
+      if (!btn) return;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains("is-open");
+        drops.forEach((other) => {
+          other.classList.remove("is-open");
+          const ob = other.querySelector(".nav-drop-btn");
+          if (ob) ob.setAttribute("aria-expanded", "false");
+        });
+        if (willOpen) {
+          dd.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    document.addEventListener("click", () => {
+      drops.forEach((dd) => {
+        dd.classList.remove("is-open");
+        const btn = dd.querySelector(".nav-drop-btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
     });
 
     modal.querySelectorAll("[data-lightbox-close]").forEach((el) => {
@@ -732,9 +760,9 @@
               } else if (/^74<small>/.test(html)) {
                 const suffix = html.slice(2);
                 animateCount(numEl, 74, "", suffix);
-              } else if (/^5<small>/.test(html)) {
+              } else if (/^7<small>/.test(html)) {
                 const suffix = html.slice(1);
-                animateCount(numEl, 5, "", suffix);
+                animateCount(numEl, 7, "", suffix);
               }
             });
           });

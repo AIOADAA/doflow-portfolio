@@ -62,13 +62,24 @@
       </a>
 
       <nav class="site-nav" aria-label="주요 섹션 이동">
-        <a href="#metrics" data-i18n="nav.metrics">실측 성과</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" data-i18n="nav.cat.products">제품 <span aria-hidden="true">▾</span></button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="./storyshorts/" role="menuitem"><strong>StoryShorts Pro</strong><span>Windows AI 유튜브 썰·사연 쇼츠</span></a>
+            <a href="./quantlab/" role="menuitem"><strong>QuantLab Pro</strong><span>매매전략 백테스트 · 과최적화 검증</span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" data-i18n="nav.cat.tools">무료 도구 <span aria-hidden="true">▾</span></button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="./demo/" role="menuitem"><strong>주문·입금 정산 대조기</strong><span>CSV 분할입금·차액 5초 정산</span></a>
+            <a href="./shorts/" role="menuitem"><strong>1분 매장 쇼츠 생성기</strong><span>사진 4장으로 9:16 세로 영상</span></a>
+            <a href="./margin/" role="menuitem"><strong>셀러 마진·부가세 계산기</strong><span>단품 마진 · 손익분기 · CSV 저장</span></a>
+            <a href="./scanner/" role="menuitem"><strong>AI 스킬 보안 스캐너</strong><span>SKILL.md 위험 코드 로컬 검사</span></a>
+            <a href="./workbench/" role="menuitem"><strong>CTF 보안 워크벤치</strong><span>CyberChef · JWT · Pwn 오프셋</span></a>
+          </div>
+        </div>
         <a href="./security/" data-i18n="nav.security">보안 설계</a>
-        <a href="#demos" data-i18n="nav.demos">라이브 앱</a>
-        <a href="./quantlab/" data-i18n="nav.quantlab">QuantLab</a>
-        <a href="./storyshorts/" data-i18n="nav.storyshorts">StoryShorts</a>
-        <a href="./shorts/" data-i18n="nav.shorts">매장 쇼츠</a>
-        <a href="./workbench/" data-i18n="nav.workbench">워크벤치</a>
         <a href="#pricing" data-i18n="nav.pricing">패키지</a>
         <a href="#contact" data-i18n="nav.contact">문의</a>
       </nav>
@@ -193,88 +204,93 @@
           </aside>
         </div>
 
-        <!-- Visual Gallery Strip with Category Filter (Seoyun-style) -->
+        <!-- Visual Product & Tool Hub with 4 Clean Categories -->
         <div class="studio-gallery-wrap" id="gallery">
           <div class="studio-gallery-head">
             <div class="studio-filter-group" role="tablist" aria-label="작업 분야 필터">
-              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>6</span></button>
-              <button type="button" class="studio-filter" data-gallery-filter="biz" aria-selected="false">자동화 · 쇼츠 <span>3</span></button>
-              <button type="button" class="studio-filter" data-gallery-filter="sec" aria-selected="false">보안 · 감사 <span>1</span></button>
-              <button type="button" class="studio-filter" data-gallery-filter="quant" aria-selected="false">퀀트 · 데이터 <span>2</span></button>
+              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>7</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="product" aria-selected="false">판매 제품 <span>2</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="tool" aria-selected="false">무료 업무 도구 <span>3</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="sec" aria-selected="false">보안 · 오픈소스 <span>2</span></button>
             </div>
-            <p class="mono studio-gallery-hint">이미지를 누르면 고해상도로 확대됩니다</p>
+            <p class="mono studio-gallery-hint">이미지 클릭 시 확대 · 버튼으로 바로 실행</p>
           </div>
 
           <div class="studio-gallery-grid" id="studio-gallery-grid">
-            <button type="button" class="gallery-tile" data-cat="biz" data-lightbox-src="./storyshorts/assets/00_KMONG_MAIN.png" data-lightbox-title="StoryShorts Pro — Windows AI 유튜브 썰·사연 쇼츠 제작 프로그램" data-lightbox-caption="검은 CMD 창 없이 실행 · 3인 멀티 성우(한/영/일) · 3색 자막 · 카메라 모션 · 1080×1920 MP4 로컬 완성" data-lightbox-href="./storyshorts/">
-              <span class="gallery-img-wrap"><img src="./storyshorts/assets/00_KMONG_MAIN.png" alt="StoryShorts Pro 대표 썸네일" loading="lazy" /></span>
-              <span class="gallery-meta"><em class="mono">WINDOWS APP</em><strong>StoryShorts Pro (AI 사연 쇼츠)</strong></span>
-            </button>
-            <button type="button" class="gallery-tile" data-cat="quant" data-lightbox-src="./assets/showcase/quantlab_backtest.png" data-lightbox-title="QuantLab Pro — 전략 빌더 & 백테스트" data-lightbox-caption="수익곡선 · 낙폭(Drawdown) · 연월 히트맵 · 거래 내역 · 엑셀/HTML 내보내기" data-lightbox-href="./quantlab/">
-              <span class="gallery-img-wrap"><img src="./assets/showcase/quantlab_backtest.png" alt="QuantLab 백테스트 터미널" loading="lazy" /></span>
-              <span class="gallery-meta"><em class="mono">QUANT</em><strong>QuantLab Pro 터미널</strong></span>
-            </button>
-            <button type="button" class="gallery-tile" data-cat="quant" data-lightbox-src="./assets/showcase/quantlab_overfit.png" data-lightbox-title="QuantLab Overfitting Lab — 과최적화 정밀 점검" data-lightbox-caption="2D 파라미터 민감도 히트맵 · 워크포워드(IS vs OOS) · 몬테카를로 500회 팬 차트" data-lightbox-href="./quantlab/demo/index.html">
-              <span class="gallery-img-wrap"><img src="./assets/showcase/quantlab_overfit.png" alt="QuantLab 과최적화 히트맵" loading="lazy" /></span>
-              <span class="gallery-meta"><em class="mono">QUANT</em><strong>2D 민감도 · 과최적화 랩</strong></span>
-            </button>
-            <button type="button" class="gallery-tile" data-cat="biz" data-lightbox-src="./assets/showcase/reconciler_demo.png" data-lightbox-title="주문·입금 엑셀 정산 자동 대조기" data-lightbox-caption="분할입금 합산 · 수수료 차감 차액 판정 · 미입금/부분환불 필터 · 엑셀 호환 CSV" data-lightbox-href="./demo/">
-              <span class="gallery-img-wrap"><img src="./assets/showcase/reconciler_demo.png" alt="주문 입금 정산 대조기" loading="lazy" /></span>
-              <span class="gallery-meta"><em class="mono">AUTOMATION</em><strong>로컬 0원 정산 대조기</strong></span>
-            </button>
-            <button type="button" class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/scanner_block.png" data-lightbox-title="skill-audit-guard v2.1.0 웹 스캐너" data-lightbox-caption="드래그앤드롭 로컬 스캔 · 위험 줄 하이라이트 · GitHub SARIF 2.1.0 내보내기" data-lightbox-href="./scanner/">
-              <span class="gallery-img-wrap"><img src="./assets/showcase/scanner_block.png" alt="AI 스킬 보안 스캐너" loading="lazy" /></span>
-              <span class="gallery-meta"><em class="mono">SECURITY</em><strong>AI 스킬 정적 보안 스캐너</strong></span>
-            </button>
-            <button type="button" class="gallery-tile" data-cat="biz" data-lightbox-src="./assets/showcase/shorts_preview.png" data-lightbox-title="1분 매장 홍보 쇼츠·릴스 생성기" data-lightbox-caption="720×1280 9:16 캔버스 녹화 · Ken Burns 모션 · 업종별 홍보 글·해시태그 생성" data-lightbox-href="./shorts/">
-              <span class="gallery-img-wrap"><img src="./assets/showcase/shorts_preview.png" alt="1분 매장 쇼츠 생성기" loading="lazy" /></span>
-              <span class="gallery-meta"><em class="mono">STUDIO</em><strong>1분 매장 세로 쇼츠 생성기</strong></span>
-            </button>
+            <article class="gallery-tile" data-cat="product" data-lightbox-src="./storyshorts/assets/00_KMONG_MAIN.png" data-lightbox-title="StoryShorts Pro — Windows AI 유튜브 썰·사연 쇼츠 제작 프로그램" data-lightbox-caption="검은 CMD 창 없이 실행 · 3인 멀티 성우(한/영/일) · 3색 자막 · 카메라 모션 · 1080×1920 MP4 로컬 완성" data-lightbox-href="./storyshorts/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="StoryShorts Pro 화면 크게 보기"><img src="./storyshorts/assets/00_KMONG_MAIN.png" alt="StoryShorts Pro 대표 썸네일" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">PRODUCT · WINDOWS</em>
+                <strong>StoryShorts Pro (AI 사연 쇼츠)</strong>
+                <p class="gallery-desc">주제 한 줄 → 3인 성우·자막·1080×1920 MP4 평생 소장 앱</p>
+                <a href="./storyshorts/" class="gallery-open-link">시연 영상 3편 보기 &rarr;</a>
+              </div>
+            </article>
+
+            <article class="gallery-tile" data-cat="product" data-lightbox-src="./assets/showcase/quantlab_backtest.png" data-lightbox-title="QuantLab Pro — 전략 빌더 & 과최적화 검증" data-lightbox-caption="8종 전략 프리셋 · 2D 파라미터 민감도 히트맵 · 워크포워드(IS vs OOS) · 몬테카를로 500회" data-lightbox-href="./quantlab/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="QuantLab Pro 화면 크게 보기"><img src="./assets/showcase/quantlab_backtest.png" alt="QuantLab 백테스트 터미널" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">PRODUCT · QUANT</em>
+                <strong>QuantLab Pro 터미널</strong>
+                <p class="gallery-desc">매매전략 백테스트 · 2D 과최적화 검증 · 웹 체험판 제공</p>
+                <a href="./quantlab/" class="gallery-open-link">소개 · 웹 체험판 열기 &rarr;</a>
+              </div>
+            </article>
+
+            <article class="gallery-tile" data-cat="tool" data-lightbox-src="./assets/showcase/reconciler_demo.png" data-lightbox-title="주문·입금 엑셀 정산 자동 대조기" data-lightbox-caption="분할입금 합산 · 수수료 차감 차액 판정 · 미입금/부분환불 필터 · 엑셀 호환 CSV" data-lightbox-href="./demo/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="정산 대조기 화면 크게 보기"><img src="./assets/showcase/reconciler_demo.png" alt="주문 입금 정산 대조기" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">FREE TOOL · EXCEL</em>
+                <strong>로컬 0원 정산 대조기</strong>
+                <p class="gallery-desc">주문표·입금표 CSV 분할입금·차액 5초 자동 판정</p>
+                <a href="./demo/" class="gallery-open-link">무료로 바로 쓰기 &rarr;</a>
+              </div>
+            </article>
+
+            <article class="gallery-tile" data-cat="tool" data-lightbox-src="./assets/showcase/shorts_preview.png" data-lightbox-title="1분 매장 홍보 쇼츠·릴스 생성기" data-lightbox-caption="720×1280 9:16 캔버스 녹화 · Ken Burns 모션 · 업종별 홍보 글·해시태그 생성" data-lightbox-href="./shorts/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="1분 매장 쇼츠 화면 크게 보기"><img src="./assets/showcase/shorts_preview.png" alt="1분 매장 쇼츠 생성기" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">FREE TOOL · STORE</em>
+                <strong>1분 매장 세로 쇼츠 생성기</strong>
+                <p class="gallery-desc">매장 사진 4장으로 서버 전송 없이 9:16 홍보 영상 제작</p>
+                <a href="./shorts/" class="gallery-open-link">무료로 바로 쓰기 &rarr;</a>
+              </div>
+            </article>
+
+            <article class="gallery-tile" data-cat="tool" data-lightbox-src="./assets/showcase/margin_preview.png" data-lightbox-title="셀러 마진 · 부가세 · 손익분기 계산기" data-lightbox-caption="오픈마켓 수수료·배송비·광고비·부가세 실시간 계산 및 엑셀 CSV 저장" data-lightbox-href="./margin/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="셀러 마진 계산기 화면 크게 보기"><img src="./assets/showcase/margin_preview.png" alt="셀러 마진 계산기" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">FREE TOOL · SELLER</em>
+                <strong>셀러 마진·부가세 계산기</strong>
+                <p class="gallery-desc">수수료·광고비·부가세 자동 반영 및 손익분기 판매량 계산</p>
+                <a href="./margin/" class="gallery-open-link">무료로 바로 쓰기 &rarr;</a>
+              </div>
+            </article>
+
+            <article class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/scanner_block.png" data-lightbox-title="skill-audit-guard v2.1.0 웹 스캐너" data-lightbox-caption="80/80 F1 1.000 · 중앙값 6.41ms · 드래그앤드롭 로컬 스캔 · GitHub SARIF 2.1.0 내보내기" data-lightbox-href="./scanner/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="AI 스킬 보안 스캐너 화면 크게 보기"><img src="./assets/showcase/scanner_block.png" alt="AI 스킬 보안 스캐너" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">SECURITY · MIT</em>
+                <strong>AI 스킬 정적 보안 스캐너</strong>
+                <p class="gallery-desc">80/80 F1 1.000 · 악성 SKILL.md·MCP 6ms 로컬 차단</p>
+                <a href="./scanner/" class="gallery-open-link">웹 스캐너 열기 &rarr;</a>
+              </div>
+            </article>
+
+            <article class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/workbench_preview.png" data-lightbox-title="DoFlow CTF & Security Workbench" data-lightbox-caption="CyberChef-lite 파이프라인 · JWT/Pwn/De Bruijn 계산기 · 5대 카테고리 취약점 체크리스트" data-lightbox-href="./workbench/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="CTF 보안 워크벤치 화면 크게 보기"><img src="./assets/showcase/workbench_preview.png" alt="CTF 보안 워크벤치" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">SECURITY · CTF</em>
+                <strong>CTF &amp; 보안 분석 워크벤치</strong>
+                <p class="gallery-desc">인코딩 파이프라인 · JWT/Pwn 계산기 · 오답노트 스튜디오</p>
+                <a href="./workbench/" class="gallery-open-link">워크벤치 열기 &rarr;</a>
+              </div>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 1. HERO SUMMARY & VERIFIED FIGURES -->
-    <section id="overview" class="section hero reveal-section">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow" data-i18n="hero.eyebrow">DoFlow · 업무 자동화와 정적 보안 검사</p>
-            <h2 class="display hero-title" data-i18n-html="hero.title">
-              반복 업무는 <em>월 0원</em>으로 돌리고, 낯선 스킬은 설치 전에 검사합니다.
-            </h2>
-            <p class="lead" data-i18n="hero.lead">
-              소상공인과 1인 사업자의 엑셀·정산·알림 업무를 자동화하고, 외부에서 받은 AI 에이전트 스킬
-              파일을 규칙으로 검사하는 도구를 만듭니다. 아래 다섯 도구는 서버 없이 브라우저에서 바로 써볼 수 있습니다.
-            </p>
-            <div class="hero-cta">
-              <a href="#demos" class="btn btn-primary" data-i18n="hero.cta.demos">라이브 앱 5종 보기</a>
-              <a href="#contact" class="btn btn-outline" data-i18n="hero.cta.contact">외주 문의</a>
-            </div>
-          </div>
-
-          <dl class="facts" aria-label="납품 기준 요약">
-            <div class="facts-row">
-              <dt class="label" data-i18n="hero.fact1.k">운영비</dt>
-              <dd data-i18n="hero.fact1.v">월 서버비 0원. 경량 컨테이너, SQLite, 무료 티어 기준으로 설계합니다.</dd>
-            </div>
-            <div class="facts-row">
-              <dt class="label" data-i18n="hero.fact2.k">키 정책</dt>
-              <dd data-i18n="hero.fact2.v">고객 본인 API 키(BYOK) 또는 AI를 쓰지 않는 순수 코드.</dd>
-            </div>
-            <div class="facts-row">
-              <dt class="label" data-i18n="hero.fact3.k">보안 게이트</dt>
-              <dd data-i18n-html="hero.fact3.v"><code>skill-audit-guard</code> 정적 검사를 통과한 뒤에만 납품합니다.</dd>
-            </div>
-            <div class="facts-row">
-              <dt class="label" data-i18n="hero.fact4.k">승인 방식</dt>
-              <dd data-i18n="hero.fact4.v">수집, AI 3줄 요약, 디스코드 1클릭 승인.</dd>
-            </div>
-          </dl>
-        </div>
-
-        <ul class="figures" aria-label="핵심 수치">
+        <!-- Compact 4-Figure Bar (Replaces redundant second hero) -->
+        <ul class="figures studio-figures-bar" aria-label="핵심 수치">
           <li>
             <span class="figure-num" data-i18n-html="fig.1.val">0<small>원</small></span>
             <span class="figure-label" data-i18n="fig.1.lbl">월 서버 유지비</span>
@@ -288,8 +304,8 @@
             <span class="figure-label" data-i18n="fig.3.lbl">v2.1.0 테스트 (+ 15 subtests 통과)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.4.val">5<small>개</small></span>
-            <span class="figure-label" data-i18n="fig.4.lbl">브라우저에서 바로 쓰는 라이브 앱</span>
+            <span class="figure-num" data-i18n-html="fig.4.val">7<small>개</small></span>
+            <span class="figure-label" data-i18n="fig.4.lbl">바로 검증할 수 있는 제품·무료 도구</span>
           </li>
         </ul>
       </div>
@@ -424,6 +440,17 @@
       </div>
     </section>
 
+    <!-- 3. EXPANDABLE TECHNICAL DEEP-DIVE (Keeps main flow crisp & short) -->
+    <div class="container deep-dive-wrap">
+      <details class="deep-dive-drawer" id="deep-dive">
+        <summary class="deep-dive-summary">
+          <div>
+            <span class="mono deep-dive-tag">DEEP DIVE · OPTIONAL</span>
+            <strong data-i18n="deepdive.summary">상세 기능 미리보기 · 정산표 · 스캐너 코드 · 구축 사례 · 납품 기준 펼치기</strong>
+          </div>
+          <span class="deep-dive-plus mono" aria-hidden="true">+</span>
+        </summary>
+        <div class="deep-dive-body">
     <!-- 3. LIVE DEMOS -->
     <section id="demos" class="section">
       <div class="container">
@@ -872,6 +899,9 @@
         </ol>
       </div>
     </section>
+        </div>
+      </details>
+    </div>
 
     <!-- 6. PRICING & PROCESS -->
     <section id="pricing" class="section">
