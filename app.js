@@ -577,9 +577,15 @@
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
-        tiles.forEach((tile) => {
+        tiles.forEach((tile, idx) => {
           const match = cat === "all" || tile.getAttribute("data-cat") === cat;
           tile.hidden = !match;
+          if (match) {
+            tile.classList.remove("is-filtering");
+            tile.style.animationDelay = `${(idx % 5) * 40}ms`;
+            void tile.offsetWidth;
+            tile.classList.add("is-filtering");
+          }
         });
       });
     });
@@ -633,47 +639,150 @@
     });
   }
 
+  function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    const header = document.querySelector(".site-header");
+    if (!bar && !header) return;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  function initKineticInteractions() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 1) Interactive clickable DOFLOW wordmark letters (subtle editorial wave)
+    const wm = document.querySelector(".studio-wordmark");
+    if (wm && !wm.dataset.split) {
+      const raw = (wm.textContent || "").trim();
+      wm.dataset.split = "1";
+      wm.setAttribute("aria-label", raw);
+      wm.textContent = "";
+      Array.from(raw).forEach((ch, idx) => {
+        const span = document.createElement("span");
+        span.className = "wm-char";
+        span.textContent = ch;
+        span.style.animationDelay = `${idx * 45}ms`;
+        wm.appendChild(span);
+      });
+      wm.addEventListener("click", () => {
+        if (prefersReduced) return;
+        wm.classList.remove("is-waving");
+        void wm.offsetWidth;
+        wm.classList.add("is-waving");
+      });
+    }
+
+    // 2) Tactile click pop on emphasized text & KPI figures
+    document.querySelectorAll(".hero-title em, .figure-num").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (prefersReduced) return;
+        el.classList.remove("is-popping");
+        void el.offsetWidth;
+        el.classList.add("is-popping");
+      });
+    });
+
+    // 3) Smooth KPI count-up once when scrolled into view
+    const figuresList = document.querySelector(".figures");
+    if (figuresList && "IntersectionObserver" in window && !prefersReduced) {
+      const animateCount = (el, target, prefix, suffix) => {
+        const start = performance.now();
+        const dur = 760;
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * eased);
+          el.innerHTML = `${prefix}${val}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const fio = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            fio.disconnect();
+            const nums = Array.from(figuresList.querySelectorAll(".figure-num"));
+            nums.forEach((numEl) => {
+              const html = numEl.innerHTML.trim();
+              if (/^80\/80$/.test(html)) {
+                animateCount(numEl, 80, "", "/80");
+              } else if (/^74<small>/.test(html)) {
+                const suffix = html.slice(2);
+                animateCount(numEl, 74, "", suffix);
+              } else if (/^5<small>/.test(html)) {
+                const suffix = html.slice(1);
+                animateCount(numEl, 5, "", suffix);
+              }
+            });
+          });
+        },
+        { threshold: 0.25 }
+      );
+      fio.observe(figuresList);
+    }
+  }
+
   function initScrollReveal() {
     const targets = Array.from(
-      document.querySelectorAll(".track-card, .demo-card, .metric-card, .gallery-tile, .plan, .row-item")
+      document.querySelectorAll(
+        ".track-card, .demo-card, .metric-card, .plan, .row-item, .section-head"
+      )
     );
     if (!targets.length || !("IntersectionObserver" in window)) return;
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let armed = false;
-    function armReveal() {
-      if (armed) return;
-      armed = true;
-      const vh = window.innerHeight || 900;
-      const belowFold = targets.filter((el) => el.getBoundingClientRect().top > vh + 40);
-      if (!belowFold.length) return;
+    const vh = window.innerHeight || 900;
+    const belowFold = targets.filter((el) => el.getBoundingClientRect().top > vh - 20);
+    if (!belowFold.length) return;
 
-      document.documentElement.classList.add("js-reveal-ready");
-      belowFold.forEach((el, idx) => {
-        el.setAttribute("data-reveal", "");
-        el.style.transitionDelay = `${(idx % 4) * 45}ms`;
-      });
+    document.documentElement.classList.add("js-reveal-ready");
+    belowFold.forEach((el, idx) => {
+      el.setAttribute("data-reveal", "");
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+    });
 
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-revealed");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
-      );
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.04, rootMargin: "0px 0px 60px 0px" }
+    );
 
-      belowFold.forEach((el) => io.observe(el));
-    }
-
-    window.addEventListener("scroll", armReveal, { once: true, passive: true });
+    belowFold.forEach((el) => io.observe(el));
   }
 
   /* Init */
   bindConfig();
+  initScrollProgress();
+  initKineticInteractions();
   initStudioShowcase();
   initGalleryAndLightbox();
   initScrollReveal();
