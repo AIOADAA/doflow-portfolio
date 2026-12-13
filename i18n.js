@@ -39,8 +39,8 @@
     "fig.2.lbl": "v2.1.0 benchmark (F1 1.000 · 6.41ms)",
     "fig.3.val": "74<small> PASS</small>",
     "fig.3.lbl": "v2.1.0 tests (+ 15 subtests)",
-    "fig.4.val": "7",
-    "fig.4.lbl": "Live products & zero-server web tools",
+    "fig.4.val": "8",
+    "fig.4.lbl": "Live products, free tools & security specs",
 
     "tracks.eyebrow": "QUICK ROUTE · JUMP STRAIGHT TO WHAT YOU NEED",
     "tracks.sub": "Skip the jargon and open the exact tool or technical spec for your role.",

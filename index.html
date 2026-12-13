@@ -85,6 +85,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환" aria-pressed="false" title="라이트 / 다크 모드 전환">
+          <span class="theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
         <div class="lang-toggle" role="group" aria-label="언어 전환">
           <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="true">KR</button>
           <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
@@ -208,10 +212,10 @@
         <div class="studio-gallery-wrap" id="gallery">
           <div class="studio-gallery-head">
             <div class="studio-filter-group" role="tablist" aria-label="작업 분야 필터">
-              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>7</span></button>
+              <button type="button" class="studio-filter is-active" data-gallery-filter="all" aria-selected="true">전체 <span>8</span></button>
               <button type="button" class="studio-filter" data-gallery-filter="product" aria-selected="false">판매 제품 <span>2</span></button>
               <button type="button" class="studio-filter" data-gallery-filter="tool" aria-selected="false">무료 업무 도구 <span>3</span></button>
-              <button type="button" class="studio-filter" data-gallery-filter="sec" aria-selected="false">보안 · 오픈소스 <span>2</span></button>
+              <button type="button" class="studio-filter" data-gallery-filter="sec" aria-selected="false">보안 · 아키텍처 <span>3</span></button>
             </div>
             <p class="mono studio-gallery-hint">이미지 클릭 시 확대 · 버튼으로 바로 실행</p>
           </div>
@@ -286,6 +290,16 @@
                 <a href="./workbench/" class="gallery-open-link">워크벤치 열기 &rarr;</a>
               </div>
             </article>
+
+            <article class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/security_arch.png" data-lightbox-title="DoFlow v4.1 화이트박스 보안 아키텍처" data-lightbox-caption="비루트 UID 10001 · Read-Only 컨테이너 하드닝 · Fail-Closed 게이트웨이 · 시크릿 가드" data-lightbox-href="./security/">
+              <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="화이트박스 보안 아키텍처 화면 크게 보기"><img src="./assets/showcase/security_arch.png" alt="DoFlow v4.1 화이트박스 보안 아키텍처" loading="lazy" /></button>
+              <div class="gallery-meta">
+                <em class="mono">SECURITY · SPEC</em>
+                <strong>화이트박스 보안 아키텍처</strong>
+                <p class="gallery-desc">비루트·Read-Only 격리 설계 &amp; 80/80 벤치마크 리포트</p>
+                <a href="./security/" class="gallery-open-link">설계 문서 보기 &rarr;</a>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -304,8 +318,8 @@
             <span class="figure-label" data-i18n="fig.3.lbl">v2.1.0 테스트 (+ 15 subtests 통과)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.4.val">7<small>개</small></span>
-            <span class="figure-label" data-i18n="fig.4.lbl">바로 검증할 수 있는 제품·무료 도구</span>
+            <span class="figure-num" data-i18n-html="fig.4.val">8<small>개</small></span>
+            <span class="figure-label" data-i18n="fig.4.lbl">바로 검증할 수 있는 제품·도구·보안 설계</span>
           </li>
         </ul>
       </div>

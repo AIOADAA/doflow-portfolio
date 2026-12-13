@@ -760,9 +760,10 @@
               } else if (/^74<small>/.test(html)) {
                 const suffix = html.slice(2);
                 animateCount(numEl, 74, "", suffix);
-              } else if (/^7<small>/.test(html)) {
+              } else if (/^[5-9]<small>/.test(html)) {
+                const targetNum = Number(html[0]);
                 const suffix = html.slice(1);
-                animateCount(numEl, 7, "", suffix);
+                animateCount(numEl, targetNum, "", suffix);
               }
             });
           });
@@ -773,10 +774,38 @@
     }
   }
 
+  function initThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const apply = (mode) => {
+      const dark = mode === "dark";
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      if (btn) {
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+      }
+    };
+    let initial = "light";
+    try {
+      const saved = localStorage.getItem("doflow-theme");
+      if (saved === "dark" || saved === "light") initial = saved;
+    } catch (_) {}
+    apply(initial);
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        apply(next);
+        try {
+          localStorage.setItem("doflow-theme", next);
+        } catch (_) {}
+      });
+    }
+  }
+
   function initScrollReveal() {
     const targets = Array.from(
       document.querySelectorAll(
-        ".track-card, .eng-card, .demo-entry, .case-panel, .principle-row, .principles li, .process li, .plan, .row-item, .contact-grid, .section-head"
+        ".track-card, .eng-card, .deep-dive-drawer, .plan, .row-step, .contact-copy, .inquiry-box, .section-head"
       )
     );
     if (!targets.length || !("IntersectionObserver" in window)) return;
@@ -789,7 +818,7 @@
     document.documentElement.classList.add("js-reveal-ready");
     belowFold.forEach((el, idx) => {
       el.setAttribute("data-reveal", "");
-      el.style.transitionDelay = `${(idx % 3) * 60}ms`;
+      el.style.transitionDelay = `${(idx % 4) * 70}ms`;
     });
 
     const io = new IntersectionObserver(
@@ -801,7 +830,7 @@
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -15px 0px" }
     );
 
     belowFold.forEach((el) => io.observe(el));
@@ -809,6 +838,7 @@
 
   /* Init */
   bindConfig();
+  initThemeToggle();
   initScrollProgress();
   initKineticInteractions();
   initStudioShowcase();

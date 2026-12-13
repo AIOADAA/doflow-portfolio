@@ -2710,3 +2710,280 @@ pre code {
     padding: var(--sp-3);
   }
 }
+
+/* ==========================================================================
+   V2 Studio Unification: Dark Mode + 4x2 Symmetrical Grid + Modern Lower Cards
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --bg: #0c0f14;
+  --surface: #141821;
+  --surface-alt: #1b212d;
+  --ink: #f1f3f5;
+  --ink-muted: #a6b0bf;
+  --ink-subtle: #7f8a9b;
+  --rule: #252c3a;
+  --rule-strong: #d4dce6;
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+}
+
+body {
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+:root[data-theme="dark"] .site-header {
+  background: rgba(12, 15, 20, 0.88);
+  border-bottom-color: var(--rule);
+}
+
+:root[data-theme="dark"] .site-header.is-scrolled {
+  background: rgba(12, 15, 20, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .studio-slides {
+  border-color: #293142;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+}
+
+:root[data-theme="dark"] .nav-drop-menu {
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56);
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .studio-btn-primary,
+:root[data-theme="dark"] .site-header .btn-primary,
+:root[data-theme="dark"] .site-header .lang-btn[aria-pressed="true"],
+:root[data-theme="dark"] .studio-filter.is-active {
+  background: #f1f3f5;
+  color: #0c0f14;
+  border-color: #f1f3f5;
+}
+
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .studio-btn-primary:hover,
+:root[data-theme="dark"] .site-header .btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #062119;
+}
+
+:root[data-theme="dark"] .brand-mark {
+  background: #f1f3f5;
+  color: #0c0f14;
+}
+
+:root[data-theme="dark"] .field-select,
+:root[data-theme="dark"] .field-input,
+:root[data-theme="dark"] .inquiry-preview {
+  background: #0e1219;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  appearance: none;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-icon-sun { display: none; }
+.theme-icon-moon { display: inline; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+
+/* Symmetrical 4x2 Gallery Grid on Desktop (0 Orphan Tiles) */
+@media (min-width: 1120px) {
+  .studio-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1119px) and (min-width: 680px) {
+  .studio-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 679px) {
+  .studio-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Modern Studio Elevation for Lower Sections (#tracks, #metrics, #pricing, #process, #contact) */
+.track-card,
+.eng-card,
+.inquiry-box,
+.deep-dive-drawer {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 18px rgba(20, 22, 24, 0.04);
+}
+
+:root[data-theme="dark"] .track-card,
+:root[data-theme="dark"] .eng-card,
+:root[data-theme="dark"] .inquiry-box,
+:root[data-theme="dark"] .deep-dive-drawer,
+:root[data-theme="dark"] .plan,
+:root[data-theme="dark"] .row-step {
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+}
+
+.eng-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: var(--sp-6);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 260ms ease;
+}
+
+.eng-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 32px rgba(20, 22, 24, 0.08);
+}
+
+/* Modern 3-Column Pricing Cards (Replaces Old Horizontal Table Layout) */
+#pricing .plans-head {
+  display: none !important;
+}
+
+#pricing .plans {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  border-top: 0 !important;
+}
+
+#pricing .plan {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding: var(--sp-6) !important;
+  background: var(--surface);
+  border: 1px solid var(--rule) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(20, 22, 24, 0.04);
+}
+
+#pricing .plan.is-featured {
+  border-color: var(--accent) !important;
+  box-shadow: 0 14px 34px rgba(15, 92, 72, 0.12);
+}
+
+#pricing .plan-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--rule);
+}
+
+#pricing .plan .btn {
+  width: 100%;
+  border-radius: 999px;
+}
+
+/* Modern 4-Step Horizontal Process Cards */
+.split-spaced {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin-top: var(--sp-12);
+  padding-top: var(--sp-10);
+  border-top: 1px solid var(--rule);
+}
+
+.split-spaced .rows {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  border-top: 0 !important;
+}
+
+.split-spaced .row-step {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5) !important;
+  background: var(--surface);
+  border: 1px solid var(--rule) !important;
+  border-radius: 12px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.split-spaced .row-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent) !important;
+}
+
+.split-spaced .step-big {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* Contact Link Cards Polish */
+.contact-link-row {
+  border-radius: 8px;
+  padding: var(--sp-4) var(--sp-4) !important;
+  background: var(--surface);
+  border: 1px solid var(--rule) !important;
+  margin-bottom: var(--sp-2);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.contact-link-row:hover {
+  transform: translateX(4px);
+  border-color: var(--accent) !important;
+}
+
+/* Richer Kinetic Scroll Choreography */
+.js-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 960px) {
+  #pricing .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split-spaced .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .split-spaced .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
