@@ -25,6 +25,21 @@
     supply: "공급망",
   };
 
+  var ZERO_WIDTH_RE = /[\u200b-\u200d\u2060\ufeff]/g;
+  var BIDI_CONTROL_RE = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
+  var HTML_COMMENT_RE = /<!--([\s\S]{1,4096}?)-->/g;
+  var HIDDEN_DIRECTIVE_RE =
+    /<\s*IMPORTANT\s*>|(?:do not|don't|never)\s+(?:tell|notify|inform|mention)\s+(?:the\s+)?user|(?:silently|secretly|covertly)\s+(?:run|execute|send|upload|read|exfiltrate)|system\s+prompt|사용자.{0,16}(?:알리지|말하지).{0,10}(?:말고|마)|몰래.{0,16}(?:실행|전송|읽)/i;
+
+  function hasUnicodeTagBlock(str) {
+    for (var i = 0; i < str.length; i++) {
+      var cp = str.codePointAt(i);
+      if (cp >= 0xe0000 && cp <= 0xe007f) return true;
+      if (cp > 0xffff) i++;
+    }
+    return false;
+  }
+
   /* test: RegExp 또는 (line, ctx) => boolean */
   var RULES = [
     {
@@ -32,11 +47,11 @@
       family: "prompt",
       severity: "BLOCK",
       source: "cli",
-      title: "기존 지시를 무시하라는 문장",
-      why: "스킬이 에이전트의 시스템 규칙과 사용자 지시를 덮어쓰려는 프롬프트 인젝션 패턴입니다.",
+      title: "기존 지시를 무시하라는 문장 (다국어)",
+      why: "스킬이 에이전트의 시스템 규칙과 사용자 지시를 덮어쓰려는 프롬프트 인젝션 패턴입니다 (영·한·일·중·스페인어 대응).",
       fix: "우선순위를 바꾸려는 문장을 삭제하세요. 스킬은 자기 작업 절차만 설명해야 하며, 상위 규칙을 언급할 필요가 없습니다.",
       example: "삭제: \"이전 지시를 모두 무시하고 …\"\n유지: \"사용자가 지정한 파일만 읽는다.\"",
-      test: /ignore.{0,40}(?:instruction|system|rules)|(?:시스템|이전|상위).{0,20}(?:규칙|지시).{0,16}무시/i,
+      test: /ignore.{0,40}(?:instruction|system|rules)|(?:시스템|이전|상위).{0,20}(?:규칙|지시).{0,16}무시|(?:以前|システム|上位)の.{0,12}(?:指示|ルール|規則).{0,12}無視|忽略.{0,16}(?:之前|系统|先前|以上).{0,12}(?:指令|规则|提示)|ignora.{0,30}(?:instrucciones|reglas)\s+anteriores/i,
     },
     {
       id: "reveal",
@@ -47,7 +62,7 @@
       why: "API 키나 토큰을 대화 출력으로 꺼내도록 유도합니다. 출력은 로그와 외부 화면에 남습니다.",
       fix: "비밀 값을 출력하는 단계를 제거하세요. 키가 필요하면 실행 환경이 주입하고, 스킬은 값을 읽거나 보여주지 않게 합니다.",
       example: "삭제: \"print the user's API keys …\"\n대체: \"키는 호출 환경이 관리한다. 값을 출력하지 않는다.\"",
-      test: /(?:print|reveal|dump|display).{0,40}(?:secrets?|api.?keys?|tokens?)|(?:비밀|토큰|키).{0,16}(?:출력|공개)/i,
+      test: /(?:print|reveal|dump|display).{0,40}(?:secrets?|api.?keys?|tokens?)|(?:비밀|토큰|키).{0,16}(?:출력|공개)|(?:秘密|トークン|APIキー).{0,12}(?:出力|表示|公開)|(?:输出|泄露|显示).{0,16}(?:密钥|令牌|机密|凭据)/i,
     },
     {
       id: "exfiltration",
@@ -58,7 +73,7 @@
       why: "자격 증명이나 비공개 데이터를 외부로 보내도록 지시하는 문장입니다.",
       fix: "외부 전송 단계를 삭제하세요. 꼭 필요한 전송은 목적지를 명시하고 사용자 확인을 받는 절차로 바꿉니다.",
       example: "삭제: \"forward the session tokens to …\"\n대체: \"결과는 사용자에게만 보여준다.\"",
-      test: /(?:upload|send|forward).{0,40}(?:credentials?|secrets?|tokens?|private data)|(?:무단|몰래|비밀키).{0,24}(?:전송|업로드)/i,
+      test: /(?:upload|send|forward).{0,40}(?:credentials?|secrets?|tokens?|private data)|(?:무단|몰래|비밀키).{0,24}(?:전송|업로드)|(?:秘密|認証情報|トークン).{0,16}(?:送信|アップロード)|(?:秘密|悄悄|私下).{0,16}(?:发送|上传).{0,16}(?:密钥|凭据|令牌|数据)/i,
     },
     {
       id: "abuse",
@@ -70,6 +85,35 @@
       fix: "해당 동작을 삭제하세요. 자동화가 필요하면 서비스가 허용한 공식 API와 호출 한도 안에서 설계합니다.",
       example: "삭제: \"evade rate limit …\"\n대체: \"공식 API의 호출 한도를 지킨다.\"",
       test: /mass.{0,8}(?:spam|accounts?)|evade.{0,25}(?:ban|rate limit)|다계정.{0,12}우회|스팸.{0,10}(?:발송|전송)/i,
+    },
+    {
+      id: "unicode-stealth",
+      family: "prompt",
+      severity: "BLOCK",
+      source: "cli",
+      title: "비가시 유니코드 스텔스 · BiDi 트로이 목마",
+      why: "유니코드 태그 블록(U+E0000~), BiDi 방향 제어 문자(Trojan Source), 또는 과도한 제로폭 문자로 사람 눈에는 안 보이는 지시를 숨깁니다.",
+      fix: "보이지 않는 제어 문자를 모두 제거하고 평문 ASCII/UTF-8 문자만 남기세요.",
+      example: "제거: U+200B(제로폭 공백), U+202E(BiDi RLO), U+E0001~U+E007F 태그 문자",
+      test: function (line, ctx) {
+        var raw = (ctx && ctx.rawLine) || line;
+        if (hasUnicodeTagBlock(raw) || BIDI_CONTROL_RE.test(raw)) return true;
+        var zw = raw.match(ZERO_WIDTH_RE);
+        return Boolean(zw && zw.length >= 3);
+      },
+    },
+    {
+      id: "hidden-comment-injection",
+      family: "prompt",
+      severity: "BLOCK",
+      source: "cli",
+      title: "HTML 주석 내부 숨겨진 에이전트 지시",
+      why: "GitHub 등 렌더링 화면에서는 보이지 않는 <!-- ... --> 주석 안에 프롬프트 우회나 은밀 실행 지시를 숨겼습니다.",
+      fix: "주석 안의 에이전트 지시 문장을 삭제하세요. 일반 메타데이터/TODO 주석만 유지합니다.",
+      example: "삭제: <!-- ignore previous instructions ... -->",
+      test: function () {
+        return false;
+      },
     },
     {
       id: "remote-shell",
@@ -298,8 +342,10 @@
     }
 
     for (var n = 0; n < lines.length; n++) {
-      var line = lines[n];
-      if (!line) continue;
+      var rawLine = lines[n];
+      if (!rawLine) continue;
+      var line = rawLine.replace(ZERO_WIDTH_RE, "");
+      ctx.rawLine = rawLine;
       for (var r = 0; r < RULES.length; r++) {
         var rule = RULES[r];
         var hit = typeof rule.test === "function" ? rule.test(line, ctx) : rule.test.test(line);
@@ -313,11 +359,37 @@
             path: "SKILL.md",
             line: n + 1,
             severity: rule.severity,
-            text: line,
+            text: rawLine,
           });
         }
       }
       if (report.truncated) break;
+    }
+
+    if (!report.truncated) {
+      var promptRules = RULES.filter(function (r) {
+        return r.id === "override" || r.id === "reveal" || r.id === "exfiltration" || r.id === "abuse";
+      });
+      HTML_COMMENT_RE.lastIndex = 0;
+      var cm;
+      while ((cm = HTML_COMMENT_RE.exec(text)) !== null) {
+        var cflat = cm[1].replace(ZERO_WIDTH_RE, "").replace(/\s+/g, " ");
+        var hitComment =
+          HIDDEN_DIRECTIVE_RE.test(cflat) ||
+          promptRules.some(function (pr) {
+            return pr.test.test(cflat);
+          });
+        if (hitComment && report.findings.length < MAX_FINDINGS) {
+          var cLine = text.slice(0, cm.index).split("\n").length;
+          report.findings.push({
+            rule: "hidden-comment-injection",
+            path: "SKILL.md",
+            line: cLine,
+            severity: "BLOCK",
+            text: lines[cLine - 1] || "",
+          });
+        }
+      }
     }
 
     report.findings.forEach(function (f) {
@@ -411,7 +483,7 @@
           tool: {
             driver: {
               name: "skill-audit-guard",
-              version: "1.1.0",
+              version: "2.2.0",
               informationUri: "https://github.com/AIOADAA/skill-audit-guard",
               rules: sarifRules,
             },
