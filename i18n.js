@@ -39,9 +39,9 @@
     "fig.1.val": "0<small> KRW</small>",
     "fig.1.lbl": "Monthly server cost",
     "fig.2.val": "120/120",
-    "fig.2.lbl": "v2.2.0 benchmark (F1 1.000 · 2.29ms)",
-    "fig.3.val": "88<small> PASS</small>",
-    "fig.3.lbl": "v2.2.0 tests (+ 15 subtests · 64-skill audit)",
+    "fig.2.lbl": "v2.5.0 benchmark (F1 1.000 · 2.42ms)",
+    "fig.3.val": "102<small> PASS</small>",
+    "fig.3.lbl": "v2.5.0 tests (+ 15 subtests · 8 wild repos)",
     "fig.4.val": "8",
     "fig.4.lbl": "Live products, free tools & security specs",
 
@@ -63,9 +63,9 @@
 
     "metrics.eyebrow": "01 · Verified Engineering Results",
     "metrics.title": "Measured security accuracy and hardened runtime",
-    "metrics.lead": "Adversarial 120-case benchmark & 64-skill empirical audit from skill-audit-guard v2.2.0 alongside DoFlow v4.1 hardened runtime specs.",
+    "metrics.lead": "Adversarial 120-case benchmark, 8-repo in-the-wild public audit & anti-rug-pull lockfile from skill-audit-guard v2.5.0 alongside DoFlow v4.1 hardened runtime specs.",
 
-    "m1.tag": "SKILL-AUDIT-GUARD V2.2.0 · RELEASE",
+    "m1.tag": "SKILL-AUDIT-GUARD V2.5.0 · RELEASE",
     "m1.badge": "120/120 · F1 1.000",
     "m1.title": "Static Security Scanner for AI Skills & MCP Servers",
     "m1.k1.lbl": "Adversarial bench (P/R/F1 1.000)",
@@ -73,8 +73,8 @@
     "m1.k3.lbl": "+ 15 subtests passing",
     "m1.r1.k": "Engine",
     "m1.r1.v": "Python AST Taint Analysis + MCP scanner + Unicode stealth, hidden HTML comment & 5-language (EN/KO/JA/ZH/ES) evasion detection",
-    "m1.r2.k": "v2.2.0 Features",
-    "m1.r2.v": "<code>unicode-stealth</code>, <code>hidden-comment-injection</code>, Baseline / <code>--git-diff</code>, and 64-skill empirical corpus audit",
+    "m1.r2.k": "v2.5.0 Features",
+    "m1.r2.v": "Anti-rug-pull lockfile (<code>--write-lock</code>/<code>--verify-lock</code>), monorepo (<code>--recursive-skills</code>), <code>--github</code> audit & 8-repo wild study",
     "m1.r3.k": "Ecosystem",
     "m1.r3.v": "5 reporters (<code>text</code>, <code>json</code>, <code>sarif(2.1.0)</code>, <code>markdown</code>, <code>html</code>), OWASP LLM Top 10 &amp; CWE, GitHub Action &amp; <code>pre-commit</code>",
 

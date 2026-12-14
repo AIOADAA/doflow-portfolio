@@ -241,25 +241,29 @@ Unit Test Suite  : 88 PASS + 15 subtests  |  Ruff 0 err</code></pre>
             </p>
           </div>
 
-          <div class="yaml-panel" aria-label="64개 실전 스킬 감사 결과">
+          <div class="yaml-panel" aria-label="64개 실전 스킬 및 야생 8레포 감사 결과">
             <div class="yaml-head">
-              <span class="mono">CORPUS_AUDIT_64 // EMPIRICAL</span>
-              <span class="mono yaml-tag">MEDIAN 7.22ms · MAX 20.68ms</span>
+              <span class="mono">CORPUS_64 &amp; IN-THE-WILD_8 // V2.5.0</span>
+              <span class="mono yaml-tag">63/64 INTERNAL PASS · 8 PUBLIC REPOS</span>
             </div>
-            <pre class="code-viewer mono" tabindex="0"><code>Total internal skills audited : 64 SKILL.md bundles
-  PASS  (clean)               : 43 (67.2%)
-  WARN  (license-review)      : 20 (31.3% - missing root SPDX)
-  BLOCK (private-files)       :  1 ( 1.6% - docs reference FP)
-  Stealth / Injection hits    :  0 false positives
+            <pre class="code-viewer mono" tabindex="0"><code>Internal monorepo (--recursive-skills, 64 skills):
+  PASS  : 63 (98.4%)   WARN : 1 (CC-BY-4.0)   BLOCK : 0
 
-Triage note (omni-media-reader):
-  Flagged `private-files` due to documentation mentioning
-  credential/cookie paths — confirmed benign doc reference,
-  validating why reasoned `skill-audit-ignore` &amp; baselines
-  are essential in production CI gates.</code></pre>
+In-the-Wild Public GitHub Audit (--github, 0 allowlist):
+  vercel-labs/agent-skills          :  13 findings (64 files)
+  AIOADAA/skill-audit-guard (self)  : 103 findings (test fixtures)
+  obra/superpowers                  : 156 findings (64 files)
+  modelcontextprotocol/python-sdk   : 168 findings (64 files)
+  anthropics/skills                 : 226 findings (64 files)
+  modelcontextprotocol/servers      : 512 cap      (64 files)
+
+Key research finding:
+  Static rules catch stealth &amp; rug-pull drift in ~2.4ms,
+  while monorepo scoping + lockfiles (--verify-lock) +
+  hybrid LLM triage are needed for wild FP reduction.</code></pre>
             <p class="yaml-note">
-              상세 리포트: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/CORPUS_AUDIT_64.md" target="_blank" rel="noopener noreferrer"><code>docs/CORPUS_AUDIT_64.md</code></a> ·
-              OWASP LLM &amp; CWE 매핑: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/RULES.md" target="_blank" rel="noopener noreferrer"><code>docs/RULES.md</code></a>
+              야생 8레포 실증 리포트: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/INTHEWILD_PUBLIC_AUDIT_2026.md" target="_blank" rel="noopener noreferrer"><code>docs/INTHEWILD_PUBLIC_AUDIT_2026.md</code></a> ·
+              64스킬 감사: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/CORPUS_AUDIT_64.md" target="_blank" rel="noopener noreferrer"><code>docs/CORPUS_AUDIT_64.md</code></a>
             </p>
           </div>
         </div>

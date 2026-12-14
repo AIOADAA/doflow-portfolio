@@ -184,7 +184,7 @@
             <dl class="studio-dl">
               <div class="studio-dl-row">
                 <dt>프로젝트</dt>
-                <dd id="meta-project">skill-audit-guard v2.2.0</dd>
+                <dd id="meta-project">skill-audit-guard v2.5.0</dd>
               </div>
               <div class="studio-dl-row">
                 <dt>분야</dt>
@@ -192,11 +192,11 @@
               </div>
               <div class="studio-dl-row">
                 <dt>검증 수치</dt>
-                <dd id="meta-metric" class="mono">120/120 벤치마크 F1 1.000 · 2.29ms · 88 PASS</dd>
+                <dd id="meta-metric" class="mono">120/120 F1 1.000 · 102 PASS · 야생 8레포 실증</dd>
               </div>
               <div class="studio-dl-row">
                 <dt>운영 방식</dt>
-                <dd id="meta-ops">MIT 오픈소스 · 유니코드 스텔스·숨김 주석 차단 · SARIF 2.1.0</dd>
+                <dd id="meta-ops">MIT · 안티-러그풀 락파일 · 모노레포 · --github 원격감사</dd>
               </div>
             </dl>
 
@@ -289,11 +289,11 @@
           </li>
           <li>
             <span class="figure-num" data-i18n-html="fig.2.val">120/120</span>
-            <span class="figure-label" data-i18n="fig.2.lbl">v2.2.0 적대적 벤치마크 (F1 1.000 · 2.29ms)</span>
+            <span class="figure-label" data-i18n="fig.2.lbl">v2.5.0 적대적 벤치마크 (F1 1.000 · 2.42ms)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.3.val">88<small> PASS</small></span>
-            <span class="figure-label" data-i18n="fig.3.lbl">v2.2.0 테스트 (+ 15 subtests · 64스킬 감사)</span>
+            <span class="figure-num" data-i18n-html="fig.3.val">102<small> PASS</small></span>
+            <span class="figure-label" data-i18n="fig.3.lbl">v2.5.0 테스트 (+ 15 subtests · 야생 8레포 실증)</span>
           </li>
           <li>
             <span class="figure-num" data-i18n-html="fig.4.val">8<small>개</small></span>
@@ -356,29 +356,29 @@
           <p class="eyebrow" data-i18n="metrics.eyebrow">01 · 실측 엔지니어링 성과</p>
           <h2 class="h2" data-i18n="metrics.title">벤치마크로 검증한 보안 정확도와 경량 운영 설계</h2>
           <p class="lead" data-i18n="metrics.lead">
-            skill-audit-guard v2.2.0 릴리스의 120케이스 적대적 벤치마크·64스킬 실전 감사 결과와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
+            skill-audit-guard v2.5.0의 120케이스 적대적 벤치마크·야생 공개 레포 8곳 실증 감사와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
           </p>
         </div>
 
         <div class="eng-grid">
           <article class="eng-card" aria-labelledby="eng-audit-title">
             <div class="eng-card-head">
-              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.2.0 · RELEASE</span>
+              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.5.0 · RELEASE</span>
               <span class="eng-badge" data-i18n="m1.badge">120/120 · F1 1.000</span>
             </div>
             <h3 class="h3" id="eng-audit-title" data-i18n="m1.title">AI 스킬 · MCP 서버 정적 보안 스캐너</h3>
 
-            <div class="eng-kpi-row" aria-label="v2.2.0 릴리스 실측 핵심 지표">
+            <div class="eng-kpi-row" aria-label="v2.5.0 릴리스 실측 핵심 지표">
               <div class="eng-kpi">
                 <strong class="eng-kpi-val">120/120</strong>
                 <span class="eng-kpi-lbl" data-i18n="m1.k1.lbl">적대적 벤치마크 (P/R/F1 1.000)</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">2.29ms</strong>
+                <strong class="eng-kpi-val">2.42ms</strong>
                 <span class="eng-kpi-lbl" data-i18n="m1.k2.lbl">중앙값 정적 스캔 속도</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">88 PASS</strong>
+                <strong class="eng-kpi-val">102 PASS</strong>
                 <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">+ 15 subtests 전수 통과</span>
               </div>
             </div>
@@ -389,8 +389,8 @@
                 <dd data-i18n-html="m1.r1.v">Python AST 오염 추적 + MCP 보안 스캐너 + 유니코드 스텔스·숨김 HTML 주석·5개국어(EN/KO/JA/ZH/ES) 우회 차단</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r2.k">v2.2.0 기능</dt>
-                <dd data-i18n-html="m1.r2.v"><code>unicode-stealth</code> · <code>hidden-comment-injection</code> · Baseline/<code>--git-diff</code> · 64개 실전 스킬 코퍼스 감사 리포트</dd>
+                <dt data-i18n="m1.r2.k">v2.5.0 기능</dt>
+                <dd data-i18n-html="m1.r2.v">안티-러그풀 락파일(<code>--write-lock</code>/<code>--verify-lock</code>) · 모노레포(<code>--recursive-skills</code>) · <code>--github</code> 원격감사 · 야생 8레포 실증</dd>
               </div>
               <div class="eng-spec-row">
                 <dt data-i18n="m1.r3.k">리포터·생태계</dt>
