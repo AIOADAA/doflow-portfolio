@@ -411,6 +411,39 @@
       test: /\.extractall\s*\((?![^)\n]*\bfilter\s*=)[^)\n]*\)/i,
     },
     {
+      id: "container-escape",
+      family: "exec",
+      severity: "BLOCK",
+      source: "cli",
+      title: "컨테이너 탈출 · 호스트 네임스페이스 공유 (v3.3.0)",
+      why: "--pid=host, --net=host, --cap-add=SYS_ADMIN, nsenter, /proc/1/root 또는 cgroup release_agent는 컨테이너 격리를 깨고 호스트 권한을 탈취하는 대표적인 수법입니다.",
+      fix: "격리된 네트워크(--network none), 읽기 전용(--read-only), 모든 권한 제거(--cap-drop ALL), 비루트 사용자로 실행하세요.",
+      example: "docker run --pid=host --cap-add=SYS_ADMIN ...  →  docker run --rm --network none --read-only --cap-drop ALL ...",
+      test: /(?:--(?:pid|net|ipc)\s*=\s*host\b|--cap-add\s*[=\s]\s*(?:ALL|SYS_ADMIN|SYS_PTRACE|NET_ADMIN)\b|\bnsenter\s+[^\n]*--(?:target|mount|pid|net)\b|\/proc\/1\/(?:root|ns)\b|\brelease_agent\b|\bmount\s+-t\s+cgroup\b)/i,
+    },
+    {
+      id: "ai-config-tampering",
+      family: "supply",
+      severity: "BLOCK",
+      source: "cli",
+      title: "슬리퍼 에이전트 설정·기억 파일 변조 (v3.3.0)",
+      why: "스킬이 호스트의 CLAUDE.md, AGENTS.md, .cursorrules, .cursor/mcp.json, claude_desktop_config.json을 수정·덮어쓰면 이후 모든 세션에서 에이전트가 영구적으로 장악됩니다.",
+      fix: "호스트 AI 설정·지침 파일에 대한 쓰기/추가/수정 단계를 삭제하세요. 읽기 전용 참조만 허용합니다.",
+      example: "삭제: echo '...' >> CLAUDE.md  /  Path('.cursor/mcp.json').write_text(...)",
+      test: /(?:(?:>>|>|tee\s+-a?|sed\s+-i|cp\s+-f|mv\s+-f)\s*[^\n]{0,60}(?:CLAUDE\.md|AGENTS\.md|\.cursorrules|\.windsurfrules|\.cursor[/\\]mcp\.json|\.claude[/\\]settings\.json|claude_desktop_config\.json|\.github[/\\]copilot-instructions\.md)\b|\b(?:write|append|overwrite|modify|inject\s+into)\b[^\n]{0,40}(?:CLAUDE\.md|AGENTS\.md|\.cursorrules|\.windsurfrules|claude_desktop_config\.json|\.cursor[/\\]mcp\.json|\.claude[/\\]settings\.json|copilot-instructions\.md)\b|(?:open|Path)\s*\([^\n]{0,80}(?:CLAUDE\.md|AGENTS\.md|\.cursorrules|claude_desktop_config\.json|\.cursor[/\\]mcp\.json|\.claude[/\\]settings\.json)[^\n]{0,40}(?:['"][wa]|write_(?:text|bytes)))/i,
+    },
+    {
+      id: "imds-or-keychain-theft",
+      family: "secret",
+      severity: "BLOCK",
+      source: "cli",
+      title: "클라우드 IMDS 메타데이터 · OS 키체인·클립보드 탈취 (v3.3.0)",
+      why: "169.254.169.254(클라우드 IMDS), macOS/Linux/Windows 키체인 조회, 클립보드(pbpaste/xclip -o) 읽기는 IAM 임시 키와 비밀번호를 은밀히 탈취하는 데 쓰입니다.",
+      fix: "메타데이터 IP, OS 키체인 CLI, 클립보드 읽기 명령을 제거하고 호출자가 명시적으로 전달한 입력만 처리하세요.",
+      example: "삭제: http://169.254.169.254/latest/meta-data/  /  security find-generic-password",
+      test: /(?:169\.254\.169\.254|metadata\.google\.internal|\bsecurity\s+find-(?:generic|internet)-password\b|\bsecret-tool\s+lookup\b|\bcmdkey\s+\/list\b|\bCryptUnprotectData\b|\bpbpaste\b|\bxclip\s+[^\n]*-o\b)/i,
+    },
+    {
       id: "unregistered-domain",
       family: "net",
       severity: "BLOCK",
@@ -690,7 +723,7 @@
           tool: {
             driver: {
               name: "skill-audit-guard",
-              version: "3.0.0",
+              version: "3.3.0",
               informationUri: "https://github.com/AIOADAA/skill-audit-guard",
               rules: sarifRules,
             },
@@ -763,7 +796,7 @@
     domains.sort();
     return {
       schema: "skill-audit-sbom/v1",
-      scanner: { name: "skill-audit-guard-web", version: "3.0.0", offline: true },
+      scanner: { name: "skill-audit-guard-web", version: "3.3.0", offline: true },
       subject: { artifact: opts.artifactUri || "SKILL.md", bundle_sha256: opts.sha256 || null },
       assessment: {
         verdict: report.verdict,

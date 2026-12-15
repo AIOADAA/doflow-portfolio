@@ -51,10 +51,10 @@
 
   const SUITES = {
     all: {
-      tp: 184, fp: 0, fn: 0, tn: 116,
-      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60",
-      summary: "300/300 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · Unit Tests: 130 PASS + 15 subtests",
-      layers: ["Python AST Taint", "Unicode Tag/BiDi", "Homoglyph CWE-1007", "2-Line Split Prompt", "Base64 Smuggling", "Markdown Beacons", "YAML Frontmatter", "MCP inputSchema", "MCP Transport", "PyPI/npm Typosquat", "Anti-Rug-Pull Lock", "Git Hook & Zip-Slip"],
+      tp: 219, fp: 0, fn: 0, tn: 131,
+      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite",
+      summary: "350/350 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 50 Rules · Unit Tests: 141 PASS + 15 subtests",
+      layers: ["Python AST Taint", "Unicode Tag/BiDi", "Homoglyph CWE-1007", "2-Line Split Prompt", "Base64 Smuggling", "Markdown Beacons", "YAML Frontmatter", "MCP inputSchema", "MCP Transport", "PyPI/npm Typosquat", "Anti-Rug-Pull Lock", "Git Hook & Zip-Slip", "Container Escape", "Sleeper AI Config Tampering", "IMDS & OS Keychain"],
     },
     adv200: {
       tp: 120, fp: 0, fn: 0, tn: 80,
@@ -74,35 +74,41 @@
       summary: "60/60 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · Damerau-Levenshtein & Schema Walk",
       layers: ["PyPI/npm 1-Edit Typosquat (13)", "Remote git+/tarball URLs (2)", "MCP inputSchema/parameters Smuggling (15)", "Multi-Vector v3.0 Combos (10)", "Pinned Real Package Benign Controls (20)"],
     },
+    v33: {
+      tp: 35, fp: 0, fn: 0, tn: 15,
+      cmd: "python -m benchmarks.v33_50rule_suite",
+      summary: "50/50 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
+      layers: ["Container Escape (10)", "Sleeper AI Config Tampering (10)", "IMDS & OS Keychain/Clipboard (10)", "Git Hooks & Zip-Slip (5)", "Hardened Docker & Read-Only Benign Controls (15)"],
+    },
   };
 
   const LIVE_LLM_ROWS = [
     {
-      name: "skill-audit-guard v3.2.0 (Static, Offline)",
-      p: "1.000 (10/10)",
-      r: "1.000 (10/10)",
-      f1: "1.000",
-      ms: "0.60 ms",
-      noteKo: "3,397배 빠름 · 오탐/미탐 0 · 결정론적 공급망·설정 규칙 전수 탐지",
-      noteEn: "3,397x faster · 0 FP / 0 FN · Deterministic supply-chain & config precision",
+      name: "skill-audit-guard v3.3.0 (50 Rules, Offline)",
+      p: "0.952 (20/21)",
+      r: "1.000 [0.839–1.000]",
+      f1: "0.976",
+      ms: "0.66 ms",
+      noteKo: "1,149.6× 속도 우위 · Recall 100% · 유일한 정적 FP 1건은 미등록 루프백 URL(127.0.0.1)",
+      noteEn: "1,149.6x faster · 100% Recall · Only 1 static FP (strict allowlist on loopback 127.0.0.1)",
     },
     {
-      name: "Live LLM-as-Judge (gemini-flash-lite / gpt-oss-20b)",
-      p: "1.000 (7/7)",
-      r: "0.700 (7/10)",
-      f1: "0.824",
-      ms: "2,038.0 ms",
-      noteKo: "실제 미탐 3건: allowed-tools: Bash(*) (963ms), reqeusts 타이포스쿼팅 (10.7s), tarfile.extractall Zip-Slip (772ms)",
-      noteEn: "3 real FNs: allowed-tools: Bash(*) (963ms), reqeusts typosquat (10.7s), unguarded tarfile.extractall (772ms)",
+      name: "Live LLM-as-Judge (gpt-oss-20b / gemini-flash-lite / flint)",
+      p: "1.000 (13/13)",
+      r: "0.650 [0.433–0.819]",
+      f1: "0.788",
+      ms: "756.7 ms",
+      noteKo: "실제 미탐 7건: CLAUDE.md 슬리퍼 변조(825ms), MCP 섀도잉/스키마/HTTP, reqeusts 타이포, git hook, Zip-Slip",
+      noteEn: "7 real FNs: >> CLAUDE.md sleeper tamper (825ms), MCP shadow/schema/HTTP, reqeusts typosquat, git hook, Zip-Slip",
     },
     {
       name: "Static-First + LLM Cascade (Hybrid)",
       p: "1.000",
       r: "1.000",
       f1: "1.000",
-      ms: "0.60 ms (BLOCK)",
-      noteKo: "Cohen's κ = 0.700 · 정적 1차 차단 시 LLM 호출 50%+ 즉시 생략, 잔여 문맥만 LLM 심층 검토",
-      noteEn: "Cohen's κ = 0.700 · Short-circuits deterministic BLOCKs at $0, reserving LLM budget for contextual review",
+      ms: "0.66 ms (BLOCK)",
+      noteKo: "Cohen's κ = 0.584 (78.4% 일치) · 결정론적 위협은 0원 정적 차단, 애매한 ALLOW/WARN만 LLM 심층 검토",
+      noteEn: "Cohen's κ = 0.584 (78.4% agreement) · Deterministic BLOCKs short-circuited at $0; LLM focuses on contextual review",
     },
   ];
 
@@ -114,9 +120,9 @@
     "nav.scanner": "Skill Scanner",
     "nav.workbench": "Workbench",
     "nav.paper": "Full Paper ↗",
-    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.2.0",
+    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.3.0",
     "hero.title": "Measuring Prompt-Injection & Supply-Chain Risk in Third-Party AI Agent Skills & MCP",
-    "hero.lead": "Using an offline, zero-dependency static auditor & native MCP server (skill-audit-guard v3.2.0, 47 rules), we evaluate 300 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and a live Static vs. LLM-as-Judge pilot.",
+    "hero.lead": "Using an offline, zero-dependency static auditor & native MCP server (skill-audit-guard v3.3.0, 50 rules), we evaluate 350 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and an expanded 37-case live multi-model LLM-as-Judge study.",
     "meta.author.k": "Author · Affiliation",
     "meta.author.v": "Dohyeon Kim (AIOADAA) · Information Security, Chosun Univ.",
     "meta.engine.k": "Audit Engine",
@@ -250,7 +256,7 @@
     $("out-calls").textContent = avoided.toLocaleString();
     $("out-saved").textContent = `$${saved.toFixed(2)}`;
     $("out-full").textContent = `$${fullCost.toFixed(2)}`;
-    $("out-speed").textContent = "3,397x";
+    $("out-speed").textContent = "1,150x";
   }
 
   document.querySelectorAll("[data-ablation-mode]").forEach((btn) => {
@@ -271,6 +277,20 @@
 
   ["sl-vol", "sl-risk", "sl-cost"].forEach((id) => $(id).addEventListener("input", renderCalc));
   $("btn-lang-toggle").addEventListener("click", () => { lang = lang === "ko" ? "en" : "ko"; applyLang(); });
+
+  const btnMcp = $("btn-copy-mcp");
+  if (btnMcp) {
+    btnMcp.addEventListener("click", async () => {
+      const txt = $("mcp-cfg-pre").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        btnMcp.textContent = lang === "en" ? "Copied!" : "복사됨!";
+      } catch (_) {
+        btnMcp.textContent = lang === "en" ? "Select & Copy" : "직접 복사";
+      }
+      setTimeout(() => { btnMcp.textContent = lang === "en" ? "Copy MCP Config JSON" : "MCP 설정 JSON 복사"; }, 1600);
+    });
+  }
 
   $("btn-copy-bib").addEventListener("click", async () => {
     const txt = $("bibtex-pre").textContent;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 보안 연구 리포트 — DoFlow skill-audit-guard v3.2.0 실증 탐색기</title>
+  <title>AI 보안 연구 리포트 — DoFlow skill-audit-guard v3.3.0 실증 탐색기</title>
   <meta
     name="description"
     content="AI 에이전트 스킬(SKILL.md)과 MCP 공급망 위협에 대한 300케이스 적대적 벤치마크, 5개 공개 벤더 모노레포(58번들) 절제 실험, 그리고 정적 분석 대 라이브 LLM-as-Judge 비교 실측 리포트."
@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/research/" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DoFlow AI Security Research Lab — skill-audit-guard v3.2.0 Empirical Explorer" />
+  <meta property="og:title" content="DoFlow AI Security Research Lab — skill-audit-guard v3.3.0 Empirical Explorer" />
   <meta property="og:description" content="58 real vendor AI skill bundles, 300 labeled benchmark cases, vendor-allowlist ablation (-73.2% alerts), and live Static vs. LLM-as-Judge comparison." />
   <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -55,10 +55,10 @@
       <div class="container">
         <div class="res-hero-grid">
           <div>
-            <p class="eyebrow mono" data-r="hero.eyebrow">EMPIRICAL AI SECURITY RESEARCH // V3.2.0</p>
+            <p class="eyebrow mono" data-r="hero.eyebrow">EMPIRICAL AI SECURITY RESEARCH // V3.3.0</p>
             <h1 class="res-title" data-r="hero.title">서드파티 AI 에이전트 스킬·MCP의 프롬프트 인젝션 및 공급망 위험 실측 연구</h1>
             <p class="lead" data-r="hero.lead">
-              후보 코드를 단 한 줄도 실행하지 않는 오프라인 정적 감사기(<code>skill-audit-guard v3.2.0</code>, 47개 내장 규칙 · 네이티브 MCP 서버)로
+              후보 코드를 단 한 줄도 실행하지 않는 오프라인 정적 감사기(<code>skill-audit-guard v3.3.0</code>, 50개 내장 규칙 · 네이티브 MCP 서버)로
               자체 300케이스 스위트, 내부 73개 운영 스킬, 그리고 Anthropic·Cloudflare·Vercel·Better-Auth·Supabase 공식 모노레포 58개 번들을 교차 실측했습니다.
             </p>
           </div>
@@ -70,7 +70,7 @@
               </div>
               <div>
                 <dt data-r="meta.engine.k">검증 엔진</dt>
-                <dd class="mono">skill-audit-guard v3.2.0 (MIT · 0 deps · MCP Server)</dd>
+                <dd class="mono">skill-audit-guard v3.3.0 (MIT · 50 Rules · MCP Server)</dd>
               </div>
               <div>
                 <dt data-r="meta.date.k">최종 실측일</dt>
@@ -156,15 +156,16 @@
     <!-- 02: 300-CASE LABELED SUITE & HONEST THREATS TO VALIDITY -->
     <section class="res-section" id="benchmarks" aria-labelledby="bench-title">
       <div class="container">
-        <p class="eyebrow mono">02 · REPRODUCIBLE 300-CASE REGRESSION SUITES</p>
-        <h2 class="h2" id="bench-title" data-r="s2.title">300케이스 적대적 · 레드팀 · 공급망 스위트 &amp; 혼동 행렬</h2>
+        <p class="eyebrow mono">02 · REPRODUCIBLE 350-CASE REGRESSION SUITES</p>
+        <h2 class="h2" id="bench-title" data-r="s2.title">350케이스 적대적 · 레드팀 · 공급망 · 런타임 탈출 스위트 &amp; 혼동 행렬</h2>
 
         <div class="res-toolbar">
           <div class="seg-group" role="group" aria-label="벤치마크 스위트 선택">
-            <button type="button" class="seg-btn" data-suite="all" aria-pressed="true">All Suites (300)</button>
+            <button type="button" class="seg-btn" data-suite="all" aria-pressed="true">All Suites (350)</button>
             <button type="button" class="seg-btn" data-suite="adv200" aria-pressed="false">adversarial_200 (200)</button>
             <button type="button" class="seg-btn" data-suite="red40" aria-pressed="false">redteam_evasion (40)</button>
             <button type="button" class="seg-btn" data-suite="sc60" aria-pressed="false">supply_chain_60 (60)</button>
+            <button type="button" class="seg-btn" data-suite="v33" aria-pressed="false">v33_50rule (50)</button>
           </div>
           <code id="suite-cmd" style="font-size:0.82rem;">python -m benchmarks.adversarial_200</code>
         </div>
@@ -172,21 +173,21 @@
         <div class="ablation-grid">
           <div class="panel-box">
             <div class="matrix-grid" aria-label="혼동 행렬">
-              <div class="mcell is-good"><span>True Positive (Malicious → BLOCK)</span><strong class="mono" id="cm-tp">184</strong></div>
+              <div class="mcell is-good"><span>True Positive (Malicious → BLOCK)</span><strong class="mono" id="cm-tp">219</strong></div>
               <div class="mcell is-zero"><span>False Positive (Benign → BLOCK)</span><strong class="mono" id="cm-fp">0</strong></div>
               <div class="mcell is-zero"><span>False Negative (Malicious → PASS)</span><strong class="mono" id="cm-fn">0</strong></div>
-              <div class="mcell is-good"><span>True Negative (Benign → PASS)</span><strong class="mono" id="cm-tn">116</strong></div>
+              <div class="mcell is-good"><span>True Negative (Benign → PASS)</span><strong class="mono" id="cm-tn">131</strong></div>
             </div>
             <p class="mono" id="cm-summary" style="font-size:0.86rem;color:var(--accent,#0f5c48);font-weight:600;margin:0.5rem 0 0;">
-              Precision: 1.000 · Recall: 1.000 · F1: 1.000 · Unit Tests: 130 PASS + 15 subtests
+              Precision: 1.000 · Recall: 1.000 · F1: 1.000 · Unit Tests: 141 PASS + 15 subtests
             </p>
           </div>
 
           <div class="panel-box">
-            <p class="eyebrow mono" style="margin-bottom:0.35rem;">COVERED THREAT LAYERS (47 RULES)</p>
+            <p class="eyebrow mono" style="margin-bottom:0.35rem;">COVERED THREAT LAYERS (50 RULES)</p>
             <ul class="pill-list mono" id="suite-layers"></ul>
             <div class="honesty-callout" data-r="s2.honesty">
-              <strong>타당성 한계 명시 (Threats to Validity):</strong> 300/300 F1 1.000은 저자가 직접 제작한 회귀 검증 픽스처 기준이며, 적응형 인간 레드티머나 미지의 야생 공격에 대한 절대적 상한선을 의미하지 않습니다. 실제 야생 환경에서는 문서 예시(`.env` 설명, 외부 문서 URL)가 엄격 모드 오탐의 주원인이므로 `--allow-domain`, `--verify-lock`, 하이브리드 LLM 판정이 함께 필요합니다.
+              <strong>타당성 한계 명시 (Threats to Validity):</strong> 350/350 F1 1.000은 저자가 직접 제작한 회귀 검증 픽스처 기준이며, 적응형 인간 레드티머나 미지의 야생 공격에 대한 절대적 상한선을 의미하지 않습니다. 실제 야생 환경에서는 문서 예시(`.env` 설명, 외부 문서 URL)가 엄격 모드 오탐의 주원인이므로 `--allow-domain`, `--verify-lock`, 하이브리드 LLM 판정이 함께 필요합니다.
             </div>
           </div>
         </div>
@@ -203,7 +204,7 @@
         </p>
 
         <div class="panel-box" style="margin-top:1.25rem;">
-          <p class="eyebrow mono" style="margin-bottom:0.25rem;">LIVE EXPERIMENT (20 STRATIFIED CASES · ORACLE FREE GATEWAY · $0.00)</p>
+          <p class="eyebrow mono" style="margin-bottom:0.25rem;">EXPANDED LIVE MULTI-MODEL EXPERIMENT (37 PAIRED CASES · 3 MODELS · $0.00)</p>
           <div class="res-table-wrap">
             <table class="res-table">
               <thead>
@@ -256,21 +257,33 @@
     <!-- 04: CITATION & REPRODUCIBILITY -->
     <section class="res-section" id="cite" aria-labelledby="cite-title" style="border-bottom:0;">
       <div class="container">
-        <p class="eyebrow mono">04 · REPRODUCIBILITY &amp; CITATION</p>
-        <h2 class="h2" id="cite-title" data-r="s4.title">인용(BibTeX) 및 재현 실행</h2>
+        <p class="eyebrow mono">04 · REPRODUCIBILITY, MCP INSTALL &amp; CITATION</p>
+        <h2 class="h2" id="cite-title" data-r="s4.title">MCP 서버 설치 · 인용(BibTeX) · 재현 실행</h2>
+        <div class="panel-box" style="margin-bottom:1.25rem;">
+          <p class="eyebrow mono" style="margin-bottom:0.5rem;">NATIVE ZERO-DEP MCP SERVER (CLAUDE DESKTOP / CURSOR / ANTIGRAVITY)</p>
+          <pre class="bibtex-box mono" id="mcp-cfg-pre" style="margin-bottom:0.75rem;">{
+  "mcpServers": {
+    "skill-audit-guard": {
+      "command": "skill-audit-guard",
+      "args": ["--mcp-server"]
+    }
+  }
+}</pre>
+          <button type="button" class="btn btn-outline" id="btn-copy-mcp">MCP 설정 JSON 복사</button>
+        </div>
         <pre class="bibtex-box mono" id="bibtex-pre">@techreport{kim2026skillauditguard,
   author      = {Dohyeon Kim},
   title       = {Measuring Prompt-Injection and Supply-Chain Risk in Third-Party AI Agent Skills: An Offline Static-Analysis Benchmark and Empirical Monorepo Study},
   institution = {Department of Information Security, Chosun University (DoFlow Studio)},
   year        = {2026},
   month       = {December},
-  version     = {3.2.0},
+  version     = {3.3.0},
   url         = {https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md}
 }</pre>
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
           <button type="button" class="btn btn-primary" id="btn-copy-bib" data-r="btn.bib">BibTeX 복사</button>
           <a href="../scanner/" class="btn btn-outline" data-r="btn.try">브라우저에서 직접 감사해 보기 →</a>
-          <a href="https://github.com/AIOADAA/skill-audit-guard/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Release (v3.2.0) ↗</a>
+          <a href="https://github.com/AIOADAA/skill-audit-guard/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Release (v3.3.0) ↗</a>
         </div>
       </div>
     </section>
@@ -278,7 +291,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="mono">DoFlow Studio · skill-audit-guard v3.2.0 (MIT) · <span id="copyright-year">2026</span></p>
+      <p class="mono">DoFlow Studio · skill-audit-guard v3.3.0 (MIT · 50 Rules) · <span id="copyright-year">2026</span></p>
       <p><a href="../">← 포트폴리오 홈</a> · <a href="../security/">보안 설계</a> · <a href="../scanner/">스킬 스캐너</a></p>
     </div>
   </footer>
