@@ -104,16 +104,16 @@
       ko: {
         threatTitle: "외부 에이전트 스킬 · MCP 공급망 악성 코드",
         threatDesc: "커뮤니티에서 가져온 SKILL.md나 MCP 서버에 원격 셸 실행, 유사문자 스푸핑, Base64 밀반입, 비암호화 전송, 사후 변조(러그풀)가 포함될 위험.",
-        controlTitle: "격리 staging 폴더 + skill-audit-guard v2.9.0 정적 게이트",
-        controlDesc: "모든 외부 스킬·MCP 서버는 staging 격리 단계에서 Python AST 오염 추적, 43개 내장 규칙, SHA-256 안티-러그풀 락파일, SBOM/SARIF 감사를 통과(PASS)하기 전까지 본체 창고에 설치하지 않습니다.",
-        proof: "통제 검증: v2.9.0 240/240 (F1 1.000 · 122 PASS + 15 subtests · 야생 5모노레포 실증)",
+        controlTitle: "격리 staging 폴더 + skill-audit-guard v3.0.0 정적 게이트",
+        controlDesc: "모든 외부 스킬·MCP 서버는 staging 격리 단계에서 Python AST 오염 추적, 45개 내장 규칙(타이포스쿼팅·MCP inputSchema 포함), SHA-256 안티-러그풀 락파일, SBOM/SARIF 감사를 통과(PASS)하기 전까지 본체 창고에 설치하지 않습니다.",
+        proof: "통제 검증: v3.0.0 300/300 (F1 1.000 · 126 PASS + 15 subtests · 야생 5모노레포 실증)",
       },
       en: {
         threatTitle: "Malicious Supply Chain in External Agent Skills & MCP",
         threatDesc: "Risk of third-party SKILL.md files or MCP servers containing curl-to-shell pipes, homoglyph spoofing, Base64 smuggling, unencrypted transport, or post-approval rug-pull drift.",
-        controlTitle: "Isolated Staging Folder + skill-audit-guard v2.9.0 Static Gate",
-        controlDesc: "External skills and MCP servers remain quarantined in staging until Python AST Taint Analysis, 43 built-in rules, SHA-256 anti-rug-pull lockfiles, and SBOM/SARIF audits return PASS.",
-        proof: "Verification: v2.9.0 240/240 (F1 1.000 · 122 PASS + 15 subtests · 5 live vendor monorepos)",
+        controlTitle: "Isolated Staging Folder + skill-audit-guard v3.0.0 Static Gate",
+        controlDesc: "External skills and MCP servers remain quarantined in staging until Python AST Taint Analysis, 45 built-in rules (incl. dependency typosquatting & MCP inputSchema smuggling), SHA-256 lockfiles, and SBOM/SARIF audits return PASS.",
+        proof: "Verification: v3.0.0 300/300 (F1 1.000 · 126 PASS + 15 subtests · 5 live vendor monorepos)",
       },
     },
   ];

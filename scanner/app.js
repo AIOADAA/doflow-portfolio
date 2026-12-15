@@ -35,6 +35,9 @@
     btnClear: $("btn-clear"),
     btnCopy: $("btn-copy-json"),
     btnSarif: $("btn-download-sarif"),
+    btnSbom: $("btn-download-sbom"),
+    btnBadge: $("btn-copy-badge"),
+    badgePreview: $("sc-badge-preview"),
     dropzone: $("dropzone"),
     fileInput: $("file-skill"),
     fileStatus: $("file-status"),
@@ -300,6 +303,9 @@
     renderBars(report);
     syncScroll();
     renderScore(report);
+    if (els.badgePreview && typeof Scanner.toBadgeSvg === "function") {
+      els.badgePreview.innerHTML = report.empty ? "" : Scanner.toBadgeSvg(report);
+    }
     renderFindings(report);
     renderRecs(report);
 
@@ -433,6 +439,42 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  /* SBOM JSON 다운로드 (v3.0.0) */
+  if (els.btnSbom && typeof Scanner.toSbom === "function") {
+    els.btnSbom.addEventListener("click", () => {
+      if (!state.report || state.report.empty) return;
+      const sbomObj = Scanner.toSbom(state.report, {
+        artifactUri: state.filename || "SKILL.md",
+        sha256: state.hash,
+      });
+      const blob = new Blob([JSON.stringify(sbomObj, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const baseName = (state.filename || "SKILL.md").replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/\.[^.]+$/, "") || "skill";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${baseName}.skill-audit-sbom.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  /* SVG 보안 등급 배지 복사 (v3.0.0) */
+  if (els.btnBadge && typeof Scanner.toBadgeSvg === "function") {
+    els.btnBadge.addEventListener("click", async () => {
+      if (!state.report || state.report.empty) return;
+      const svg = Scanner.toBadgeSvg(state.report);
+      const ok = await copyText(svg);
+      els.btnBadge.textContent = ok ? "SVG 복사됨" : "복사 실패";
+      setTimeout(() => {
+        els.btnBadge.textContent = "SVG 배지 복사";
+      }, 1600);
     });
   }
 

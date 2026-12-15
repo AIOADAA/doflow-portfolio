@@ -668,7 +668,7 @@
           tool: {
             driver: {
               name: "skill-audit-guard",
-              version: "2.2.0",
+              version: "3.0.0",
               informationUri: "https://github.com/AIOADAA/skill-audit-guard",
               rules: sarifRules,
             },
@@ -714,6 +714,67 @@
     return list;
   }
 
+  function securityGrade(report) {
+    if (!report || report.empty) return { grade: "—", color: "#64748b", verdict: "EMPTY" };
+    if (report.verdict === "PASS") {
+      return { grade: report.smokePassed ? "A+" : "A-", color: "#0f766e", verdict: "PASS" };
+    }
+    if (report.verdict === "WARN") {
+      return { grade: report.score <= 30 ? "B" : "C", color: "#b45309", verdict: "WARN" };
+    }
+    return { grade: "F", color: "#b91c1c", verdict: "BLOCK" };
+  }
+
+  function toSbom(report, options) {
+    var opts = options || {};
+    var g = securityGrade(report);
+    var rules = [];
+    var domains = [];
+    var famMap = { prompt: "prompt_integrity", secret: "secret_access", exec: "shell_execution", net: "network_egress", supply: "supply_chain_governance" };
+    report.findings.forEach(function (f) {
+      if (rules.indexOf(f.rule) === -1) rules.push(f.rule);
+      var meta = ruleById(f.rule);
+      var dom = meta && famMap[meta.family] ? famMap[meta.family] : "supply_chain_governance";
+      if (domains.indexOf(dom) === -1) domains.push(dom);
+    });
+    rules.sort();
+    domains.sort();
+    return {
+      schema: "skill-audit-sbom/v1",
+      scanner: { name: "skill-audit-guard-web", version: "3.0.0", offline: true },
+      subject: { artifact: opts.artifactUri || "SKILL.md", bundle_sha256: opts.sha256 || null },
+      assessment: {
+        verdict: report.verdict,
+        grade: g.grade,
+        score: report.score,
+        smoke_passed: report.smokePassed,
+        counts: { BLOCK: report.counts.BLOCK, WARN: report.counts.WARN },
+      },
+      rules_triggered: rules,
+      capabilities_observed: domains,
+    };
+  }
+
+  function toBadgeSvg(report) {
+    var g = securityGrade(report);
+    var left = "skill-audit-guard";
+    var right = g.grade + " \u00b7 " + g.verdict;
+    var leftW = 114;
+    var rightW = Math.max(76, 14 + right.length * 7);
+    var totalW = leftW + rightW;
+    var title = left + ": " + right + " (score " + (report ? report.score : 0) + "/100)";
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + totalW + '" height="20" role="img" aria-label="' + title + '">' +
+      "<title>" + title + "</title>" +
+      '<clipPath id="r"><rect width="' + totalW + '" height="20" rx="3" fill="#fff"/></clipPath>' +
+      '<g clip-path="url(#r)"><rect width="' + leftW + '" height="20" fill="#1f2937"/><rect x="' + leftW + '" width="' + rightW + '" height="20" fill="' + g.color + '"/></g>' +
+      '<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">' +
+      '<text x="' + Math.floor(leftW / 2) + '" y="14">' + left + "</text>" +
+      '<text x="' + Math.floor(leftW + rightW / 2) + '" y="14" font-weight="600">' + right + "</text>" +
+      "</g></svg>"
+    );
+  }
+
   return {
     RULES: RULES,
     FAMILY: FAMILY,
@@ -721,6 +782,9 @@
     scan: scan,
     toCliJson: toCliJson,
     toSarif: toSarif,
+    toSbom: toSbom,
+    toBadgeSvg: toBadgeSvg,
+    securityGrade: securityGrade,
     buildRecommendations: buildRecommendations,
     parseAllowedHosts: parseAllowedHosts,
     ruleById: ruleById,
