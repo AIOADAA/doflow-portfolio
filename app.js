@@ -432,9 +432,9 @@
      ------------------------------------------------------------------------ */
   const SHOWCASE_META = [
     {
-      project: "skill-audit-guard v2.6.0",
+      project: "skill-audit-guard v2.7.0",
       category: "AI 에이전트 스킬 · MCP 정적 보안 감사",
-      metric: "160/160 F1 1.000 · 110 PASS · 5모노레포(58스킬) 실증",
+      metric: "200/200 F1 1.000 · 114 PASS · 5모노레포(58스킬) 실증",
       ops: "MIT · 안티-러그풀 락파일 · 모노레포 · --github 원격감사",
       href: "./scanner/",
       cta: "보안 스캐너 체험 ↗",
@@ -757,8 +757,8 @@
               const html = numEl.innerHTML.trim();
               if (/^120\/120$/.test(html)) {
                 animateCount(numEl, 120, "", "/120");
-              } else if (/^110<small>/.test(html)) {
-                animateCount(numEl, 110, "", "<small> PASS</small>");
+              } else if (/^114<small>/.test(html)) {
+                animateCount(numEl, 114, "", "<small> PASS</small>");
               } else if (/^88<small>/.test(html)) {
                 animateCount(numEl, 88, "", "<small> PASS</small>");
               } else if (/^80\/80$/.test(html)) {

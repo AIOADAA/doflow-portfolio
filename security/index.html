@@ -212,27 +212,27 @@ networks:
           <p class="eyebrow">03 · EMPIRICAL EVALUATION (SKILL-AUDIT-GUARD V2.2.0)</p>
           <h2 class="h2">120-Case 적대적 벤치마크 &amp; 64개 실전 스킬 감사</h2>
           <p class="lead">
-            자체 구축 160케이스 적대적 라벨 스위트(<code>benchmarks/adversarial_160.py</code>)와 5개 공개 벤더 스킬 모노레포(58번들 · 755파일) 실증 감사 결과입니다.
+            자체 구축 200케이스 적대적 라벨 스위트(<code>benchmarks/adversarial_200.py</code>)와 5개 공개 벤더 스킬 모노레포(58번들 · 755파일) 실증 감사 결과입니다.
             모든 검사는 후보 코드 실행 없이 오프라인 정적 분석으로 수행되며, 보고서에 원본 시크릿 문자열을 남기지 않습니다.
           </p>
         </div>
 
         <div class="hardening-grid">
-          <div class="yaml-panel" aria-label="160케이스 벤치마크 결과">
+          <div class="yaml-panel" aria-label="200케이스 벤치마크 결과">
             <div class="yaml-head">
-              <span class="mono">ADVERSARIAL_160 // V2.6.0</span>
-              <span class="mono yaml-tag">160/160 · F1 1.000 · 2.26ms</span>
+              <span class="mono">ADVERSARIAL_200 // V2.7.0</span>
+              <span class="mono yaml-tag">200/200 · F1 1.000 · 2.43ms</span>
             </div>
             <pre class="code-viewer mono" tabindex="0"><code>legacy + AST + MCP + stealth (v2.2)     : 120/120 matched
-encoded-payload-smuggling (Base64/PS)   :  10/10  matched
-markdown-link-exfil (zero-click beacon) :  10/10  matched
-supply-chain MCP &amp; rug-pull lock drift  :  10/10  matched
-hard-negative benign controls           :  10/10  matched
+Base64 smuggling + Markdown exfil + lock:  40/40  matched
+YAML frontmatter wildcard/cmd injection :  10/10  matched
+MCP insecure remote HTTP/WS &amp; 0.0.0.0   :  10/10  matched
+polyglot evasion combos &amp; hard benign   :  20/20  matched
 -------------------------------------------------------
-Confusion Matrix : TP=90  FP=0  TN=70  FN=0
+Confusion Matrix : TP=120  FP=0  TN=80  FN=0
 Precision / Recall / F1 : 1.000 / 1.000 / 1.000
-Latency          : median 2.26 ms  |  max 11.65 ms
-Unit Test Suite  : 110 PASS + 15 subtests  |  40 Rules</code></pre>
+Latency          : median 2.43 ms
+Unit Test Suite  : 114 PASS + 15 subtests  |  42 Rules</code></pre>
             <p class="yaml-note">
               자체 제작 벤치마크 수치이며 외부 야생 일반화 성능을 과장하지 않습니다.
               전체 재현 코드와 기술 보고서는 <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md" target="_blank" rel="noopener noreferrer"><code>docs/TECHNICAL_REPORT_2026.md</code></a>에 공개되어 있습니다.

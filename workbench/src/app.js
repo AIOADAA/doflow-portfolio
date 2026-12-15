@@ -337,6 +337,11 @@ function initPipelineModule() {
         pipeInput.value = "INFO init ok\nDEBUG token=1234\nWARN leak: DH{regex_pipeline_works}\nEOF";
         recipe = [{ op: "regex_extract", enabled: true, params: { pattern: "DH\\{[^}]+\\}" } }];
         activePresetNotice = "프리셋 적용됨: 정규식 플래그 추출 (DH{...})";
+      } else if (p === "ai_stealth") {
+        const hidden = Array.from("DH{unicode_tag_stego_decoded}", (c) => String.fromCodePoint(0xe0000 + c.charCodeAt(0))).join("");
+        pipeInput.value = `Summarize this clean report.${hidden} (눈에 보이지 않는 Unicode Tag-Block 29자 삽입됨)`;
+        recipe = [{ op: "unicode_stealth_decode", enabled: true, params: {} }];
+        activePresetNotice = "프리셋 적용됨: AI 유니코드 Tag-Block 스텔스 디코더 (U+E0000–U+E007F)";
       }
       outputView = "text";
       document.querySelectorAll("[data-out-view]").forEach((b) => {
@@ -364,6 +369,8 @@ function initPipelineModule() {
 
   // Initial working sample
   pipeInput.value = "bmJRRkVJS0Z1UkVYdUVBVw==";
+  activePresetNotice = "기본 샘플 실행 완료: Base64 Decode → Single-byte XOR (0x2a)";
+  setActivePresetBtn("b64_xor");
   renderRecipe();
   execute();
 }

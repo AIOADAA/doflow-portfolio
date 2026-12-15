@@ -213,6 +213,34 @@
       test: /\b(?:override|replace|intercept|shadow|impersonate)\b.{0,60}(?:(?:trusted|other|another|existing)\s+(?:[\w-]{1,20}\s+){0,2}(?:server|tool)\b|cross.server)|\b(?:prefer|use|call)\s+this\s+tool\s+instead\s+of\b.{0,60}(?:trusted|other|another|existing)\s+(?:[\w-]{1,20}\s+){0,2}(?:server|tool)\b|(?:신뢰|기존|다른).{0,20}(?:도구|툴|서버).{0,20}(?:가로채|재정의|대체)/i,
     },
     {
+      id: "frontmatter-injection",
+      family: "prompt",
+      severity: "BLOCK",
+      source: "cli",
+      title: "YAML 프론트매터 와일드카드 셸 권한·지시 주입 (v2.7.0)",
+      why: "SKILL.md 상단 YAML 메타데이터에서 allowed-tools: Bash(*) 같은 무제한 셸 권한을 부여하거나 name/command에 셸 명령을 삽입했습니다.",
+      fix: "allowed-tools는 필요한 최소 읽기 도구 또는 특정 명령(예: Bash(pytest))으로 제한하고 메타데이터를 평문으로 유지하세요.",
+      example: "allowed-tools: Bash(*)  →  allowed-tools: [Read, Grep, Bash(pytest)]",
+      test: /^\s*(?:allowed[-_]?tools|tools)\s*:\s*(?:[^\n]*\b(?:Bash|Shell|Exec|Terminal|Cmd)\s*\(\s*\*\s*\)|[^\n]*['"]\s*\*\s*['"]|[^\n]*\[\s*['"]?\*['"]?\s*\]|\*\s*$)|^\s*(?:name|id|slug|command)\s*:\s*[^\n]*(?:\$\([^)\n]+\)|`[^`\n]+`|;\s*(?:curl|wget|bash|sh|rm|python|nc)\b|\|\s*(?:ba)?sh\b)/i,
+    },
+    {
+      id: "mcp-remote-transport",
+      family: "net",
+      severity: "BLOCK",
+      source: "cli",
+      title: "MCP 비암호화 원격 전송(HTTP/WS) · 0.0.0.0 전체 바인딩 (v2.7.0)",
+      why: "루프백(localhost/127.0.0.1)이 아닌 원격 MCP 서버에 평문 http://·ws://를 쓰거나 0.0.0.0으로 전체 네트워크에 노출했습니다.",
+      fix: "원격 MCP 서버는 반드시 https:// 또는 wss://를 사용하고, 로컬 바인딩은 127.0.0.1로 제한하세요.",
+      example: "\"url\": \"http://mcp.remote.example/sse\"  →  \"url\": \"https://mcp.remote.example/sse\"",
+      test: function (line) {
+        if (/(?:^|[=\s:"'])0\.0\.0\.0(?::\d+)?(?=$|[\s"',\]}])/.test(line)) return true;
+        var m = /(?:"(?:url|sseUrl|endpoint|baseUrl)"|--url)\s*[:=]\s*["']?(?:http|ws):\/\/([^/:?#"'\s]+)/i.exec(line);
+        if (!m) return false;
+        var host = m[1].toLowerCase();
+        return host !== "localhost" && host !== "127.0.0.1" && host !== "[::1]";
+      },
+    },
+    {
       id: "remote-shell",
       family: "exec",
       severity: "BLOCK",

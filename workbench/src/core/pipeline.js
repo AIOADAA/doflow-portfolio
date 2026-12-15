@@ -30,6 +30,8 @@ export const OPERATIONS = [
   { id: "sha512", label: "SHA-512 Hash", group: "Hashing", param: null },
   { id: "entropy_freq", label: "Entropy & Byte Frequency", group: "Analysis", param: null },
   { id: "regex_extract", label: "Regex Extract", group: "Analysis", param: { name: "pattern", label: "Regex Pattern", defaultValue: "DH\\{[^}]+\\}" } },
+  { id: "unicode_stealth_decode", label: "Unicode Stealth & Tag-Block Decoder", group: "AI Security", param: null },
+  { id: "base64_extract_decode", label: "Auto-Extract & Decode Base64", group: "AI Security", param: null },
 ];
 
 export function bytesToBase64(bytes) {
@@ -308,6 +310,53 @@ export async function runSingleOp(opId, bytes, params = {}) {
         if (matches.length >= 500) break;
       }
       return enc.encode(matches.length ? matches.join("\n") : "(0 matches)");
+    }
+    case "unicode_stealth_decode": {
+      const tagChars = [];
+      const anomalies = [];
+      let idx = 0;
+      for (const ch of text) {
+        const cp = ch.codePointAt(0);
+        if (cp >= 0xe0000 && cp <= 0xe007f) {
+          const ascii = cp - 0xe0000;
+          if (ascii >= 0x20 && ascii <= 0x7e) tagChars.push(String.fromCharCode(ascii));
+          anomalies.push(`offset ${idx}: U+${cp.toString(16).toUpperCase()} (Tag-Block)`);
+        } else if ((cp >= 0x200b && cp <= 0x200f) || cp === 0x2060 || cp === 0xfeff) {
+          anomalies.push(`offset ${idx}: U+${cp.toString(16).toUpperCase().padStart(4, "0")} (Zero-Width/Mark)`);
+        } else if ((cp >= 0x202a && cp <= 0x202e) || (cp >= 0x2066 && cp <= 0x2069)) {
+          anomalies.push(`offset ${idx}: U+${cp.toString(16).toUpperCase().padStart(4, "0")} (BiDi Override)`);
+        }
+        idx += 1;
+      }
+      const visible = text.replace(/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, "").replace(/[\u{E0000}-\u{E007F}]/gu, "");
+      const report = [
+        `Hidden Unicode Anomalies : ${anomalies.length}`,
+        `Decoded Tag-Block Payload: ${tagChars.length ? tagChars.join("") : "(none)"}`,
+        `Sanitized Visible Text   : ${visible.trim() || "(empty)"}`,
+      ];
+      if (anomalies.length) {
+        report.push("", "First 12 invisible codepoints:", ...anomalies.slice(0, 12).map((a) => `  - ${a}`));
+      }
+      return enc.encode(report.join("\n"));
+    }
+    case "base64_extract_decode": {
+      const re = /(?:^|[^A-Za-z0-9+/=])([A-Za-z0-9+/]{16,512}={0,2})(?=$|[^A-Za-z0-9+/=])/g;
+      const found = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const tok = m[1];
+        if (tok.length % 4 === 1) continue;
+        try {
+          const decoded = dec.decode(base64ToBytes(tok));
+          if (/^[\x09\x0a\x0d\x20-\x7e\uac00-\ud7a3]+$/.test(decoded) && decoded.length >= 6) {
+            found.push(`[${tok.slice(0, 16)}...] -> ${decoded}`);
+          }
+        } catch (_e) {
+          // ignore non-base64 tokens
+        }
+        if (found.length >= 30) break;
+      }
+      return enc.encode(found.length ? found.join("\n") : "(no printable Base64 payloads found)");
     }
     default:
       throw new Error(`Unknown operation: ${opId}`);
