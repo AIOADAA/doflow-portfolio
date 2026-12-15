@@ -34,6 +34,7 @@
     btnScan: $("btn-scan"),
     btnClear: $("btn-clear"),
     btnCopy: $("btn-copy-json"),
+    btnFixPlan: $("btn-copy-fixplan"),
     btnSarif: $("btn-download-sarif"),
     btnSbom: $("btn-download-sbom"),
     btnBadge: $("btn-copy-badge"),
@@ -462,6 +463,19 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  /* 수정 플랜 Markdown 복사 (v3.4.0) */
+  if (els.btnFixPlan && typeof Scanner.toFixPlan === "function") {
+    els.btnFixPlan.addEventListener("click", async () => {
+      if (!state.report || state.report.empty) return;
+      const md = Scanner.toFixPlan(state.report, { artifactUri: state.filename || "SKILL.md" });
+      const ok = await copyText(md);
+      els.btnFixPlan.textContent = ok ? "수정 플랜 복사됨" : "복사 실패";
+      setTimeout(() => {
+        els.btnFixPlan.textContent = "수정 플랜 복사";
+      }, 1600);
     });
   }
 

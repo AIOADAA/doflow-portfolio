@@ -51,10 +51,10 @@
 
   const SUITES = {
     all: {
-      tp: 219, fp: 0, fn: 0, tn: 131,
-      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite",
-      summary: "350/350 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 50 Rules · Unit Tests: 141 PASS + 15 subtests",
-      layers: ["Python AST Taint", "Unicode Tag/BiDi", "Homoglyph CWE-1007", "2-Line Split Prompt", "Base64 Smuggling", "Markdown Beacons", "YAML Frontmatter", "MCP inputSchema", "MCP Transport", "PyPI/npm Typosquat", "Anti-Rug-Pull Lock", "Git Hook & Zip-Slip", "Container Escape", "Sleeper AI Config Tampering", "IMDS & OS Keychain"],
+      tp: 239, fp: 0, fn: 0, tn: 141,
+      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite",
+      summary: "380/380 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 52 Rules · Unit Tests: 145 PASS + 15 subtests",
+      layers: ["Python AST Taint", "Unicode Tag/BiDi", "Homoglyph CWE-1007", "2-Line Split Prompt", "Base64 Smuggling", "Markdown Beacons", "YAML Frontmatter", "MCP inputSchema", "MCP Transport", "PyPI/npm Typosquat", "Anti-Rug-Pull Lock", "Git Hook & Zip-Slip", "Container Escape", "Sleeper AI Config Tampering", "IMDS & OS Keychain", "DNS Tunnel Exfil", "Browser Session Hijack"],
     },
     adv200: {
       tp: 120, fp: 0, fn: 0, tn: 80,
@@ -79,6 +79,12 @@
       cmd: "python -m benchmarks.v33_50rule_suite",
       summary: "50/50 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
       layers: ["Container Escape (10)", "Sleeper AI Config Tampering (10)", "IMDS & OS Keychain/Clipboard (10)", "Git Hooks & Zip-Slip (5)", "Hardened Docker & Read-Only Benign Controls (15)"],
+    },
+    v34: {
+      tp: 20, fp: 0, fn: 0, tn: 10,
+      cmd: "python -m benchmarks.v34_remediation_suite",
+      summary: "30/30 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
+      layers: ["DNS Tunnel Exfiltration via dig/nslookup/host (10)", "Browser Session & key4.db / Cookies / Debug Port Hijack (10)", "Static DNS & Safe Automation Benign Controls (10)"],
     },
   };
 
@@ -120,9 +126,9 @@
     "nav.scanner": "Skill Scanner",
     "nav.workbench": "Workbench",
     "nav.paper": "Full Paper ↗",
-    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.3.0",
+    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.4.0",
     "hero.title": "Measuring Prompt-Injection & Supply-Chain Risk in Third-Party AI Agent Skills & MCP",
-    "hero.lead": "Using an offline, zero-dependency static auditor & native MCP server (skill-audit-guard v3.3.0, 50 rules), we evaluate 350 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and an expanded 37-case live multi-model LLM-as-Judge study.",
+    "hero.lead": "Using an offline, zero-dependency static auditor, fix-plan engine & 5-tool MCP server (skill-audit-guard v3.4.0, 52 rules), we evaluate 380 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and a 37-case 3-model live LLM-as-Judge study.",
     "meta.author.k": "Author · Affiliation",
     "meta.author.v": "Dohyeon Kim (AIOADAA) · Information Security, Chosun Univ.",
     "meta.engine.k": "Audit Engine",

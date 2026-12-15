@@ -432,10 +432,10 @@
      ------------------------------------------------------------------------ */
   const SHOWCASE_META = [
     {
-      project: "skill-audit-guard v3.3.0",
+      project: "skill-audit-guard v3.4.0",
       category: "AI 에이전트 스킬 · MCP 정적 보안 감사",
-      metric: "350/350 F1 1.000 · 141 PASS · 50규칙 · Native MCP Server",
-      ops: "MIT · --mcp-server · 50규칙 · 3-Model LLM 실증",
+      metric: "380/380 F1 1.000 · 145 PASS · 52규칙 · Fix-Plan · MCP",
+      ops: "MIT · --format fix-plan · --install-mcp · 52규칙",
       href: "./scanner/",
       cta: "보안 스캐너 체험 ↗",
     },

