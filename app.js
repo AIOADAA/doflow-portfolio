@@ -432,10 +432,10 @@
      ------------------------------------------------------------------------ */
   const SHOWCASE_META = [
     {
-      project: "skill-audit-guard v3.4.0",
-      category: "AI 에이전트 스킬 · MCP 정적 보안 감사",
-      metric: "380/380 F1 1.000 · 145 PASS · 52규칙 · Fix-Plan · MCP",
-      ops: "MIT · --format fix-plan · --install-mcp · 52규칙",
+      project: "skill-audit-guard v4.0.0",
+      category: "AI 에이전트 스킬 · MCP 심층 보안 감사",
+      metric: "500/500 F1 1.000 · 149 PASS · 60규칙 · 11모노레포(244번들)",
+      ops: "MIT · CycloneDX 1.5 · 5심층분석기 · MCP 비주얼 인스펙터",
       href: "./scanner/",
       cta: "보안 스캐너 체험 ↗",
     },

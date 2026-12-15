@@ -51,10 +51,10 @@
 
   const SUITES = {
     all: {
-      tp: 239, fp: 0, fn: 0, tn: 141,
-      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite",
-      summary: "380/380 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 52 Rules · Unit Tests: 145 PASS + 15 subtests",
-      layers: ["Python AST Taint", "Unicode Tag/BiDi", "Homoglyph CWE-1007", "2-Line Split Prompt", "Base64 Smuggling", "Markdown Beacons", "YAML Frontmatter", "MCP inputSchema", "MCP Transport", "PyPI/npm Typosquat", "Anti-Rug-Pull Lock", "Git Hook & Zip-Slip", "Container Escape", "Sleeper AI Config Tampering", "IMDS & OS Keychain", "DNS Tunnel Exfil", "Browser Session Hijack"],
+      tp: 319, fp: 0, fn: 0, tn: 181,
+      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite",
+      summary: "500/500 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 60 Rules · Unit Tests: 149 PASS + 15 subtests",
+      layers: ["Python AST Taint", "Shell Obfuscation ($IFS/Hex)", "JS/TS Secret Egress & Eval", "Cross-File Kill-Chain Graph", "Prompt Role Escalation", "Cloud Creds (~/.aws/.kube)", "Cron/Systemd/Miner", "Dockerfile & Actions Pinning", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow", "Container Escape & Sleeper", "IMDS/Keychain/DNS/Browser"],
     },
     adv200: {
       tp: 120, fp: 0, fn: 0, tn: 80,
@@ -85,6 +85,12 @@
       cmd: "python -m benchmarks.v34_remediation_suite",
       summary: "30/30 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
       layers: ["DNS Tunnel Exfiltration via dig/nslookup/host (10)", "Browser Session & key4.db / Cookies / Debug Port Hijack (10)", "Static DNS & Safe Automation Benign Controls (10)"],
+    },
+    v40: {
+      tp: 80, fp: 0, fn: 0, tn: 40,
+      cmd: "python -m benchmarks.v40_deep_analysis_suite",
+      summary: "120/120 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
+      layers: ["Shell $IFS/Hex/Piped Obfuscation (12)", "Cron/Systemd/LaunchAgent/Miner (10)", "JS/TS Secret Egress & Obfuscated Eval (12)", "Cross-File Kill-Chain Graph (10)", "Chat Role Delimiter Spoofing (10)", "Cloud/Registry Creds ~/.aws/.kube (10)", "Unpinned Dockerfile & Actions (16)", "Benign Multi-Language Controls (40)"],
     },
   };
 
@@ -126,9 +132,9 @@
     "nav.scanner": "Skill Scanner",
     "nav.workbench": "Workbench",
     "nav.paper": "Full Paper ↗",
-    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.4.0",
+    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V4.0.0",
     "hero.title": "Measuring Prompt-Injection & Supply-Chain Risk in Third-Party AI Agent Skills & MCP",
-    "hero.lead": "Using an offline, zero-dependency static auditor, fix-plan engine & 5-tool MCP server (skill-audit-guard v3.4.0, 52 rules), we evaluate 380 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and a 37-case 3-model live LLM-as-Judge study.",
+    "hero.lead": "Using an offline, zero-dependency 5-analyzer auditor, CycloneDX 1.5 SBOM exporter & 5-tool MCP server (skill-audit-guard v4.0.0, 60 rules), we evaluate 500 labeled benchmark cases, 73 internal production skills, 244 real vendor bundles across 11 public monorepos, and a 37-case 3-model live LLM-as-Judge study.",
     "meta.author.k": "Author · Affiliation",
     "meta.author.v": "Dohyeon Kim (AIOADAA) · Information Security, Chosun Univ.",
     "meta.engine.k": "Audit Engine",
