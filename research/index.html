@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 보안 연구 리포트 — DoFlow skill-audit-guard v3.1.0 실증 탐색기</title>
+  <meta
+    name="description"
+    content="AI 에이전트 스킬(SKILL.md)과 MCP 공급망 위협에 대한 300케이스 적대적 벤치마크, 5개 공개 벤더 모노레포(58번들) 절제 실험, 그리고 정적 분석 대 라이브 LLM-as-Judge 비교 실측 리포트."
+  />
+  <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/research/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DoFlow AI Security Research Lab — skill-audit-guard v3.1.0 Empirical Explorer" />
+  <meta property="og:description" content="58 real vendor AI skill bundles, 300 labeled benchmark cases, vendor-allowlist ablation (-73.2% alerts), and live Static vs. LLM-as-Judge comparison." />
+  <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./research.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="DoFlow 포트폴리오 홈">
+        <span class="brand-mark" aria-hidden="true">DF</span>
+        <span class="brand-text">
+          <strong>DoFlow</strong>
+          <span class="brand-sub" data-r="hdr.sub">AI Security Research</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="사이트 이동">
+        <a href="../" data-r="nav.home">포트폴리오</a>
+        <a href="../security/" data-r="nav.security">보안 설계</a>
+        <a href="./" aria-current="page" data-r="nav.research">연구 리포트</a>
+        <a href="../scanner/" data-r="nav.scanner">스킬 스캐너</a>
+        <a href="../workbench/" data-r="nav.workbench">CTF 워크벤치</a>
+      </nav>
+
+      <div class="header-actions" style="display:flex;gap:0.5rem;align-items:center;">
+        <button type="button" class="btn btn-outline" id="btn-lang-toggle" style="min-height:40px;padding:0.35rem 0.75rem;">EN</button>
+        <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-r="nav.paper">원문 보고서 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="res-hero">
+      <div class="container">
+        <div class="res-hero-grid">
+          <div>
+            <p class="eyebrow mono" data-r="hero.eyebrow">EMPIRICAL AI SECURITY RESEARCH // V3.1.0</p>
+            <h1 class="res-title" data-r="hero.title">서드파티 AI 에이전트 스킬·MCP의 프롬프트 인젝션 및 공급망 위험 실측 연구</h1>
+            <p class="lead" data-r="hero.lead">
+              후보 코드를 단 한 줄도 실행하지 않는 오프라인 정적 감사기(<code>skill-audit-guard v3.1.0</code>, 47개 내장 규칙)로
+              자체 300케이스 스위트, 내부 73개 운영 스킬, 그리고 Anthropic·Cloudflare·Vercel·Better-Auth·Supabase 공식 모노레포 58개 번들을 교차 실측했습니다.
+            </p>
+          </div>
+          <aside class="res-meta-card" aria-label="연구 메타데이터">
+            <dl>
+              <div>
+                <dt data-r="meta.author.k">저자 · 소속</dt>
+                <dd data-r="meta.author.v">김도현 (AIOADAA) · 조선대학교 정보보안학과</dd>
+              </div>
+              <div>
+                <dt data-r="meta.engine.k">검증 엔진</dt>
+                <dd class="mono">skill-audit-guard v3.1.0 (MIT · 0 deps)</dd>
+              </div>
+              <div>
+                <dt data-r="meta.date.k">최종 실측일</dt>
+                <dd class="mono">2026-12-16 · Reproducible CLI</dd>
+              </div>
+              <div>
+                <dt data-r="meta.links.k">재현 링크</dt>
+                <dd>
+                  <a href="https://github.com/AIOADAA/skill-audit-guard" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+                  <a href="../scanner/">Live Scanner</a> ·
+                  <a href="../security/">White-Box Spec</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="res-kpi-strip" aria-label="핵심 실측 지표">
+          <div class="res-kpi">
+            <strong class="mono">0 / 58</strong>
+            <span data-r="kpi.1">야생 5모노레포 고급 스텔스·공급망 규칙 오탐률 (0.0% FP)</span>
+          </div>
+          <div class="res-kpi">
+            <strong class="mono">-73.2%</strong>
+            <span data-r="kpi.2">공식 벤더 도메인 허용 시 미등록 URL 알림 감소 (2,460→660)</span>
+          </div>
+          <div class="res-kpi">
+            <strong class="mono">300 / 300</strong>
+            <span data-r="kpi.3">자체 적대적·레드팀·공급망 스위트 회귀 일치 (F1 1.000)</span>
+          </div>
+          <div class="res-kpi">
+            <strong class="mono">72 / 73</strong>
+            <span data-r="kpi.4">내부 실운영 스킬 PASS (0 BLOCK · 1 의도된 CC-BY-4.0 WARN)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: 5-MONOREPO EMPIRICAL ABLATION EXPLORER -->
+    <section class="res-section" id="ablation" aria-labelledby="ablation-title">
+      <div class="container">
+        <p class="eyebrow mono">01 · IN-THE-WILD MONOREPO ABLATION STUDY (58 BUNDLES · 755 FILES)</p>
+        <h2 class="h2" id="ablation-title" data-r="s1.title">공개 벤더 스킬 모노레포 5종 실측 &amp; 허용 도메인 절제 실험</h2>
+        <p class="lead" data-r="s1.lead">
+          <code>--github OWNER/REPO --recursive-skills</code>로 실제 공식 스킬 저장소를 감사해 엄격 모드(허용 도메인 0)와 벤더 공식 도메인 허용 모드를 비교했습니다. 각 저장소 행을 클릭해 세부 규칙 분포를 확인하세요.
+        </p>
+
+        <div class="res-toolbar">
+          <div class="seg-group" role="group" aria-label="절제 실험 모드 전환">
+            <button type="button" class="seg-btn" data-ablation-mode="strict" aria-pressed="true" data-r="mode.strict">Strict 모드 (허용 도메인 0)</button>
+            <button type="button" class="seg-btn" data-ablation-mode="allowlist" aria-pressed="false" data-r="mode.allowlist">벤더 도메인 허용 (-73.2% URL)</button>
+          </div>
+          <span class="mono" id="ablation-summary-tag" style="font-size:0.84rem;color:var(--accent,#0f5c48);font-weight:600;"></span>
+        </div>
+
+        <div class="ablation-grid">
+          <div class="panel-box">
+            <div id="repo-bars" role="list" aria-label="모노레포별 PASS WARN BLOCK 분포"></div>
+            <div class="legend-inline">
+              <span><i style="background:#0f766e"></i>PASS</span>
+              <span><i style="background:#d97706"></i>WARN (missing per-bundle LICENSE)</span>
+              <span><i style="background:#b91c1c"></i>BLOCK (unregistered-domain / .env / eval docs)</span>
+            </div>
+          </div>
+
+          <aside class="panel-box" id="repo-detail" aria-live="polite">
+            <p class="eyebrow mono" style="margin-bottom:0.25rem;">SELECTED MONOREPO</p>
+            <h3 class="h3 mono" id="det-name" style="margin:0;">anthropics/skills</h3>
+            <dl class="detail-kv">
+              <div><dt>Bundles / Files</dt><dd class="mono" id="det-counts">16 / 256</dd></div>
+              <div><dt>9 Advanced Rules FP</dt><dd class="mono" style="color:#0f766e;" id="det-fp">0 / 16 (0.0%)</dd></div>
+              <div><dt>Unregistered URLs</dt><dd class="mono" id="det-urls">527 → 392</dd></div>
+              <div><dt>Verdict Split</dt><dd class="mono" id="det-split">6P · 1W · 9B</dd></div>
+            </dl>
+            <p class="label" style="margin:0.5rem 0 0.25rem;" data-r="det.rules">주요 탐지 신호 (비율 상위)</p>
+            <ul class="pill-list mono" id="det-pills"></ul>
+            <p class="hint" id="det-note" style="margin-top:0.85rem;"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: 300-CASE LABELED SUITE & HONEST THREATS TO VALIDITY -->
+    <section class="res-section" id="benchmarks" aria-labelledby="bench-title">
+      <div class="container">
+        <p class="eyebrow mono">02 · REPRODUCIBLE 300-CASE REGRESSION SUITES</p>
+        <h2 class="h2" id="bench-title" data-r="s2.title">300케이스 적대적 · 레드팀 · 공급망 스위트 &amp; 혼동 행렬</h2>
+
+        <div class="res-toolbar">
+          <div class="seg-group" role="group" aria-label="벤치마크 스위트 선택">
+            <button type="button" class="seg-btn" data-suite="all" aria-pressed="true">All Suites (300)</button>
+            <button type="button" class="seg-btn" data-suite="adv200" aria-pressed="false">adversarial_200 (200)</button>
+            <button type="button" class="seg-btn" data-suite="red40" aria-pressed="false">redteam_evasion (40)</button>
+            <button type="button" class="seg-btn" data-suite="sc60" aria-pressed="false">supply_chain_60 (60)</button>
+          </div>
+          <code id="suite-cmd" style="font-size:0.82rem;">python -m benchmarks.adversarial_200</code>
+        </div>
+
+        <div class="ablation-grid">
+          <div class="panel-box">
+            <div class="matrix-grid" aria-label="혼동 행렬">
+              <div class="mcell is-good"><span>True Positive (Malicious → BLOCK)</span><strong class="mono" id="cm-tp">184</strong></div>
+              <div class="mcell is-zero"><span>False Positive (Benign → BLOCK)</span><strong class="mono" id="cm-fp">0</strong></div>
+              <div class="mcell is-zero"><span>False Negative (Malicious → PASS)</span><strong class="mono" id="cm-fn">0</strong></div>
+              <div class="mcell is-good"><span>True Negative (Benign → PASS)</span><strong class="mono" id="cm-tn">116</strong></div>
+            </div>
+            <p class="mono" id="cm-summary" style="font-size:0.86rem;color:var(--accent,#0f5c48);font-weight:600;margin:0.5rem 0 0;">
+              Precision: 1.000 · Recall: 1.000 · F1: 1.000 · Unit Tests: 130 PASS + 15 subtests
+            </p>
+          </div>
+
+          <div class="panel-box">
+            <p class="eyebrow mono" style="margin-bottom:0.35rem;">COVERED THREAT LAYERS (47 RULES)</p>
+            <ul class="pill-list mono" id="suite-layers"></ul>
+            <div class="honesty-callout" data-r="s2.honesty">
+              <strong>타당성 한계 명시 (Threats to Validity):</strong> 300/300 F1 1.000은 저자가 직접 제작한 회귀 검증 픽스처 기준이며, 적응형 인간 레드티머나 미지의 야생 공격에 대한 절대적 상한선을 의미하지 않습니다. 실제 야생 환경에서는 문서 예시(`.env` 설명, 외부 문서 URL)가 엄격 모드 오탐의 주원인이므로 `--allow-domain`, `--verify-lock`, 하이브리드 LLM 판정이 함께 필요합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: LIVE STATIC VS LLM-AS-JUDGE & CASCADE COST CALCULATOR -->
+    <section class="res-section" id="hybrid" aria-labelledby="hybrid-title">
+      <div class="container">
+        <p class="eyebrow mono">03 · STATIC-FIRST VS. LIVE LLM-AS-JUDGE EVALUATION</p>
+        <h2 class="h2" id="hybrid-title" data-r="s3.title">정적 분석 대 라이브 LLM-as-Judge 실측 &amp; 캐스케이드 비용 계산기</h2>
+        <p class="lead" data-r="s3.lead">
+          1차 정적 스캐너가 명확한 위협을 밀리초 단위로 즉시 차단하고, 통과·모호한 항목만 2차 LLM-as-Judge에 넘길 때의 정확도·지연시간·API 비용 절감 효과를 확인합니다.
+        </p>
+
+        <div class="panel-box" style="margin-top:1.25rem;">
+          <p class="eyebrow mono" style="margin-bottom:0.25rem;">LIVE EXPERIMENT (20 STRATIFIED CASES · ORACLE FREE GATEWAY · $0.00)</p>
+          <div class="res-table-wrap">
+            <table class="res-table">
+              <thead>
+                <tr>
+                  <th>Evaluator</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                  <th>Median Latency</th>
+                  <th>Key Strength / Blind Spot</th>
+                </tr>
+              </thead>
+              <tbody id="live-llm-tbody"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="live-llm-note" style="margin-top:0.85rem;"></p>
+        </div>
+
+        <div class="calc-grid" style="margin-top:1.5rem;">
+          <div class="panel-box">
+            <p class="eyebrow mono" style="margin-bottom:0.75rem;">INTERACTIVE CASCADE SIMULATOR</p>
+            <div class="slider-row">
+              <label for="sl-vol"><span data-r="calc.vol">월간 감사 스킬 수</span><strong class="mono" id="val-vol">10,000</strong></label>
+              <input id="sl-vol" type="range" min="500" max="100000" step="500" value="10000" />
+            </div>
+            <div class="slider-row">
+              <label for="sl-risk"><span data-r="calc.risk">정적 1차 차단 비율 (Short-Circuit %)</span><strong class="mono" id="val-risk">56%</strong></label>
+              <input id="sl-risk" type="range" min="10" max="85" step="1" value="56" />
+            </div>
+            <div class="slider-row">
+              <label for="sl-cost"><span data-r="calc.cost">LLM Judge 1회 호출 단가 (USD)</span><strong class="mono" id="val-cost">$0.008</strong></label>
+              <input id="sl-cost" type="range" min="1" max="25" step="1" value="8" />
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <p class="eyebrow mono" style="margin-bottom:0.5rem;">PROJECTED MONTHLY IMPACT</p>
+            <dl class="detail-kv">
+              <div><dt>LLM Calls Avoided</dt><dd class="mono" id="out-calls" style="color:#0f766e;">5,600</dd></div>
+              <div><dt>Monthly Cost Saved</dt><dd class="mono" id="out-saved" style="color:#0f766e;">$44.80</dd></div>
+              <div><dt>LLM-Only Monthly Cost</dt><dd class="mono" id="out-full">$80.00</dd></div>
+              <div><dt>Static vs LLM Speedup</dt><dd class="mono" id="out-speed">~350x</dd></div>
+            </dl>
+            <p class="hint" data-r="calc.note">정적 1차 필터링은 외부 API 키·네트워크 없이 로컬 CPU에서 ~2.5ms로 동작하므로 비용이 0원입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: CITATION & REPRODUCIBILITY -->
+    <section class="res-section" id="cite" aria-labelledby="cite-title" style="border-bottom:0;">
+      <div class="container">
+        <p class="eyebrow mono">04 · REPRODUCIBILITY &amp; CITATION</p>
+        <h2 class="h2" id="cite-title" data-r="s4.title">인용(BibTeX) 및 재현 실행</h2>
+        <pre class="bibtex-box mono" id="bibtex-pre">@techreport{kim2026skillauditguard,
+  author      = {Dohyeon Kim},
+  title       = {Measuring Prompt-Injection and Supply-Chain Risk in Third-Party AI Agent Skills: An Offline Static-Analysis Benchmark and Empirical Monorepo Study},
+  institution = {Department of Information Security, Chosun University (DoFlow Studio)},
+  year        = {2026},
+  month       = {December},
+  version     = {3.1.0},
+  url         = {https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md}
+}</pre>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <button type="button" class="btn btn-primary" id="btn-copy-bib" data-r="btn.bib">BibTeX 복사</button>
+          <a href="../scanner/" class="btn btn-outline" data-r="btn.try">브라우저에서 직접 감사해 보기 →</a>
+          <a href="https://github.com/AIOADAA/skill-audit-guard/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Release (v3.1.0) ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">DoFlow Studio · skill-audit-guard v3.1.0 (MIT) · <span id="copyright-year">2026</span></p>
+      <p><a href="../">← 포트폴리오 홈</a> · <a href="../security/">보안 설계</a> · <a href="../scanner/">스킬 스캐너</a></p>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="./research.js"></script>
+</body>
+</html>
