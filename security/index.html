@@ -212,58 +212,52 @@ networks:
           <p class="eyebrow">03 · EMPIRICAL EVALUATION (SKILL-AUDIT-GUARD V2.2.0)</p>
           <h2 class="h2">120-Case 적대적 벤치마크 &amp; 64개 실전 스킬 감사</h2>
           <p class="lead">
-            자체 구축 120케이스 라벨 스위트(<code>benchmarks/adversarial_120.py</code>)와 내부 64개 운영 스킬 코퍼스 실측 결과입니다.
+            자체 구축 160케이스 적대적 라벨 스위트(<code>benchmarks/adversarial_160.py</code>)와 5개 공개 벤더 스킬 모노레포(58번들 · 755파일) 실증 감사 결과입니다.
             모든 검사는 후보 코드 실행 없이 오프라인 정적 분석으로 수행되며, 보고서에 원본 시크릿 문자열을 남기지 않습니다.
           </p>
         </div>
 
         <div class="hardening-grid">
-          <div class="yaml-panel" aria-label="120케이스 벤치마크 결과">
+          <div class="yaml-panel" aria-label="160케이스 벤치마크 결과">
             <div class="yaml-head">
-              <span class="mono">ADVERSARIAL_120 // V2.2.0</span>
-              <span class="mono yaml-tag">120/120 · F1 1.000 · 2.29ms</span>
+              <span class="mono">ADVERSARIAL_160 // V2.6.0</span>
+              <span class="mono yaml-tag">160/160 · F1 1.000 · 2.26ms</span>
             </div>
-            <pre class="code-viewer mono" tabindex="0"><code>legacy (40 baseline variants)           : 40/40 matched
-AST dynamic-call &amp; taint simulations    : 20/20 matched
-MCP metadata poisoning &amp; shadowing      : 10/10 matched
-complex benign MCP controls             : 10/10 matched
-unicode-stealth (Tag / BiDi / ZW split) : 10/10 matched
-hidden HTML comment &amp; JA/ZH/ES evasion  : 10/10 matched
-multilingual &amp; HTML-comment benign      : 20/20 matched
+            <pre class="code-viewer mono" tabindex="0"><code>legacy + AST + MCP + stealth (v2.2)     : 120/120 matched
+encoded-payload-smuggling (Base64/PS)   :  10/10  matched
+markdown-link-exfil (zero-click beacon) :  10/10  matched
+supply-chain MCP &amp; rug-pull lock drift  :  10/10  matched
+hard-negative benign controls           :  10/10  matched
 -------------------------------------------------------
-Confusion Matrix : TP=60  FP=0  TN=60  FN=0
+Confusion Matrix : TP=90  FP=0  TN=70  FN=0
 Precision / Recall / F1 : 1.000 / 1.000 / 1.000
-Latency          : median 2.29 ms  |  max 10.19 ms
-Unit Test Suite  : 88 PASS + 15 subtests  |  Ruff 0 err</code></pre>
+Latency          : median 2.26 ms  |  max 11.65 ms
+Unit Test Suite  : 110 PASS + 15 subtests  |  40 Rules</code></pre>
             <p class="yaml-note">
-              자체 제작 벤치마크 수치이며 외부 야생(in-the-wild) 일반화 성능을 과장하지 않습니다.
-              전체 재현 코드는 <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/benchmarks/adversarial_120.py" target="_blank" rel="noopener noreferrer"><code>benchmarks/adversarial_120.py</code></a>에 공개되어 있습니다.
+              자체 제작 벤치마크 수치이며 외부 야생 일반화 성능을 과장하지 않습니다.
+              전체 재현 코드와 기술 보고서는 <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md" target="_blank" rel="noopener noreferrer"><code>docs/TECHNICAL_REPORT_2026.md</code></a>에 공개되어 있습니다.
             </p>
           </div>
 
-          <div class="yaml-panel" aria-label="64개 실전 스킬 및 야생 8레포 감사 결과">
+          <div class="yaml-panel" aria-label="실전 모노레포 5종 실증 감사 결과">
             <div class="yaml-head">
-              <span class="mono">CORPUS_64 &amp; IN-THE-WILD_8 // V2.5.0</span>
-              <span class="mono yaml-tag">63/64 INTERNAL PASS · 8 PUBLIC REPOS</span>
+              <span class="mono">WILD_MONOREPO_5 // V2.6.0</span>
+              <span class="mono yaml-tag">58 BUNDLES · 755 FILES · 21.7s</span>
             </div>
-            <pre class="code-viewer mono" tabindex="0"><code>Internal monorepo (--recursive-skills, 64 skills):
-  PASS  : 63 (98.4%)   WARN : 1 (CC-BY-4.0)   BLOCK : 0
+            <pre class="code-viewer mono" tabindex="0"><code>Live --github OWNER/REPO --recursive-skills (0 allowlist):
+  anthropics/skills          : 16 bundles (6 PASS · 1 WARN · 9 BLOCK)
+  cloudflare/skills          : 25 bundles (0 PASS · 0 WARN · 25 BLOCK)
+  vercel-labs/agent-skills   :  9 bundles (0 PASS · 0 WARN · 9 BLOCK)
+  better-auth/skills         :  6 bundles (0 PASS · 1 WARN · 5 BLOCK)
+  supabase/agent-skills      :  2 bundles (0 PASS · 0 WARN · 2 BLOCK)
 
-In-the-Wild Public GitHub Audit (--github, 0 allowlist):
-  vercel-labs/agent-skills          :  13 findings (64 files)
-  AIOADAA/skill-audit-guard (self)  : 103 findings (test fixtures)
-  obra/superpowers                  : 156 findings (64 files)
-  modelcontextprotocol/python-sdk   : 168 findings (64 files)
-  anthropics/skills                 : 226 findings (64 files)
-  modelcontextprotocol/servers      : 512 cap      (64 files)
-
-Key research finding:
-  Static rules catch stealth &amp; rug-pull drift in ~2.4ms,
-  while monorepo scoping + lockfiles (--verify-lock) +
-  hybrid LLM triage are needed for wild FP reduction.</code></pre>
+Empirical Research Findings:
+  - Stealth/Base64/Exfil-Beacon wild FP : 0 / 58 bundles (0.0%)
+  - Strict BLOCK drivers : doc URLs (2,460), missing LICENSE (41)
+  - Hybrid Static-First Cascade avoids 56.2% LLM judge calls</code></pre>
             <p class="yaml-note">
-              야생 8레포 실증 리포트: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/INTHEWILD_PUBLIC_AUDIT_2026.md" target="_blank" rel="noopener noreferrer"><code>docs/INTHEWILD_PUBLIC_AUDIT_2026.md</code></a> ·
-              64스킬 감사: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/CORPUS_AUDIT_64.md" target="_blank" rel="noopener noreferrer"><code>docs/CORPUS_AUDIT_64.md</code></a>
+              기술 보고서: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md" target="_blank" rel="noopener noreferrer"><code>TECHNICAL_REPORT_2026.md</code></a> ·
+              하이브리드 평가: <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/benchmarks/hybrid_triage.py" target="_blank" rel="noopener noreferrer"><code>benchmarks/hybrid_triage.py</code></a>
             </p>
           </div>
         </div>

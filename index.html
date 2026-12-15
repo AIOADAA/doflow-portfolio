@@ -184,7 +184,7 @@
             <dl class="studio-dl">
               <div class="studio-dl-row">
                 <dt>프로젝트</dt>
-                <dd id="meta-project">skill-audit-guard v2.5.0</dd>
+                <dd id="meta-project">skill-audit-guard v2.6.0</dd>
               </div>
               <div class="studio-dl-row">
                 <dt>분야</dt>
@@ -192,7 +192,7 @@
               </div>
               <div class="studio-dl-row">
                 <dt>검증 수치</dt>
-                <dd id="meta-metric" class="mono">120/120 F1 1.000 · 102 PASS · 야생 8레포 실증</dd>
+                <dd id="meta-metric" class="mono">160/160 F1 1.000 · 110 PASS · 5모노레포(58스킬) 실증</dd>
               </div>
               <div class="studio-dl-row">
                 <dt>운영 방식</dt>
@@ -288,12 +288,12 @@
             <span class="figure-label" data-i18n="fig.1.lbl">월 서버 유지비</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.2.val">120/120</span>
-            <span class="figure-label" data-i18n="fig.2.lbl">v2.5.0 적대적 벤치마크 (F1 1.000 · 2.42ms)</span>
+            <span class="figure-num" data-i18n-html="fig.2.val">160/160</span>
+            <span class="figure-label" data-i18n="fig.2.lbl">v2.6.0 적대적 벤치마크 (F1 1.000 · 2.26ms)</span>
           </li>
           <li>
-            <span class="figure-num" data-i18n-html="fig.3.val">102<small> PASS</small></span>
-            <span class="figure-label" data-i18n="fig.3.lbl">v2.5.0 테스트 (+ 15 subtests · 야생 8레포 실증)</span>
+            <span class="figure-num" data-i18n-html="fig.3.val">110<small> PASS</small></span>
+            <span class="figure-label" data-i18n="fig.3.lbl">v2.6.0 테스트 (+ 15 subtests · 5모노레포 실증)</span>
           </li>
           <li>
             <span class="figure-num" data-i18n-html="fig.4.val">8<small>개</small></span>
@@ -356,41 +356,41 @@
           <p class="eyebrow" data-i18n="metrics.eyebrow">01 · 실측 엔지니어링 성과</p>
           <h2 class="h2" data-i18n="metrics.title">벤치마크로 검증한 보안 정확도와 경량 운영 설계</h2>
           <p class="lead" data-i18n="metrics.lead">
-            skill-audit-guard v2.5.0의 120케이스 적대적 벤치마크·야생 공개 레포 8곳 실증 감사와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
+            skill-audit-guard v2.6.0의 160케이스 적대적 벤치마크·5개 공개 모노레포(58번들) 실증 연구와 DoFlow v4.1 실운영 보안 아키텍처 명세입니다.
           </p>
         </div>
 
         <div class="eng-grid">
           <article class="eng-card" aria-labelledby="eng-audit-title">
             <div class="eng-card-head">
-              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.5.0 · RELEASE</span>
-              <span class="eng-badge" data-i18n="m1.badge">120/120 · F1 1.000</span>
+              <span class="eng-tag" data-i18n="m1.tag">SKILL-AUDIT-GUARD V2.6.0 · RELEASE</span>
+              <span class="eng-badge" data-i18n="m1.badge">160/160 · F1 1.000</span>
             </div>
             <h3 class="h3" id="eng-audit-title" data-i18n="m1.title">AI 스킬 · MCP 서버 정적 보안 스캐너</h3>
 
-            <div class="eng-kpi-row" aria-label="v2.5.0 릴리스 실측 핵심 지표">
+            <div class="eng-kpi-row" aria-label="v2.6.0 릴리스 실측 핵심 지표">
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">120/120</strong>
+                <strong class="eng-kpi-val">160/160</strong>
                 <span class="eng-kpi-lbl" data-i18n="m1.k1.lbl">적대적 벤치마크 (P/R/F1 1.000)</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">2.42ms</strong>
+                <strong class="eng-kpi-val">2.26ms</strong>
                 <span class="eng-kpi-lbl" data-i18n="m1.k2.lbl">중앙값 정적 스캔 속도</span>
               </div>
               <div class="eng-kpi">
-                <strong class="eng-kpi-val">102 PASS</strong>
-                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">+ 15 subtests 전수 통과</span>
+                <strong class="eng-kpi-val">110 PASS</strong>
+                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">+ 15 subtests · 40개 내장 규칙</span>
               </div>
             </div>
 
             <dl class="eng-spec-list">
               <div class="eng-spec-row">
                 <dt data-i18n="m1.r1.k">분석 엔진</dt>
-                <dd data-i18n-html="m1.r1.v">Python AST 오염 추적 + MCP 보안 스캐너 + 유니코드 스텔스·숨김 HTML 주석·5개국어(EN/KO/JA/ZH/ES) 우회 차단</dd>
+                <dd data-i18n-html="m1.r1.v">Python AST 오염 추적 + MCP 보안 + Base64 오프라인 디코딩 밀반입·마크다운 비콘 유출·유니코드 스텔스·5개국어 우회 차단</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r2.k">v2.5.0 기능</dt>
-                <dd data-i18n-html="m1.r2.v">안티-러그풀 락파일(<code>--write-lock</code>/<code>--verify-lock</code>) · 모노레포(<code>--recursive-skills</code>) · <code>--github</code> 원격감사 · 야생 8레포 실증</dd>
+                <dt data-i18n="m1.r2.k">v2.6.0 기능</dt>
+                <dd data-i18n-html="m1.r2.v">커스텀 정책(<code>--rules</code>) · <code>--github --recursive-skills</code> 8병렬 감사 · 안티-러그풀(<code>--verify-lock</code>) · Static vs LLM 하이브리드 하네스</dd>
               </div>
               <div class="eng-spec-row">
                 <dt data-i18n="m1.r3.k">리포터·생태계</dt>
