@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 보안 연구 리포트 — DoFlow skill-audit-guard v3.1.0 실증 탐색기</title>
+  <title>AI 보안 연구 리포트 — DoFlow skill-audit-guard v3.2.0 실증 탐색기</title>
   <meta
     name="description"
     content="AI 에이전트 스킬(SKILL.md)과 MCP 공급망 위협에 대한 300케이스 적대적 벤치마크, 5개 공개 벤더 모노레포(58번들) 절제 실험, 그리고 정적 분석 대 라이브 LLM-as-Judge 비교 실측 리포트."
@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/research/" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DoFlow AI Security Research Lab — skill-audit-guard v3.1.0 Empirical Explorer" />
+  <meta property="og:title" content="DoFlow AI Security Research Lab — skill-audit-guard v3.2.0 Empirical Explorer" />
   <meta property="og:description" content="58 real vendor AI skill bundles, 300 labeled benchmark cases, vendor-allowlist ablation (-73.2% alerts), and live Static vs. LLM-as-Judge comparison." />
   <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -55,10 +55,10 @@
       <div class="container">
         <div class="res-hero-grid">
           <div>
-            <p class="eyebrow mono" data-r="hero.eyebrow">EMPIRICAL AI SECURITY RESEARCH // V3.1.0</p>
+            <p class="eyebrow mono" data-r="hero.eyebrow">EMPIRICAL AI SECURITY RESEARCH // V3.2.0</p>
             <h1 class="res-title" data-r="hero.title">서드파티 AI 에이전트 스킬·MCP의 프롬프트 인젝션 및 공급망 위험 실측 연구</h1>
             <p class="lead" data-r="hero.lead">
-              후보 코드를 단 한 줄도 실행하지 않는 오프라인 정적 감사기(<code>skill-audit-guard v3.1.0</code>, 47개 내장 규칙)로
+              후보 코드를 단 한 줄도 실행하지 않는 오프라인 정적 감사기(<code>skill-audit-guard v3.2.0</code>, 47개 내장 규칙 · 네이티브 MCP 서버)로
               자체 300케이스 스위트, 내부 73개 운영 스킬, 그리고 Anthropic·Cloudflare·Vercel·Better-Auth·Supabase 공식 모노레포 58개 번들을 교차 실측했습니다.
             </p>
           </div>
@@ -70,7 +70,7 @@
               </div>
               <div>
                 <dt data-r="meta.engine.k">검증 엔진</dt>
-                <dd class="mono">skill-audit-guard v3.1.0 (MIT · 0 deps)</dd>
+                <dd class="mono">skill-audit-guard v3.2.0 (MIT · 0 deps · MCP Server)</dd>
               </div>
               <div>
                 <dt data-r="meta.date.k">최종 실측일</dt>
@@ -264,13 +264,13 @@
   institution = {Department of Information Security, Chosun University (DoFlow Studio)},
   year        = {2026},
   month       = {December},
-  version     = {3.1.0},
+  version     = {3.2.0},
   url         = {https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md}
 }</pre>
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
           <button type="button" class="btn btn-primary" id="btn-copy-bib" data-r="btn.bib">BibTeX 복사</button>
           <a href="../scanner/" class="btn btn-outline" data-r="btn.try">브라우저에서 직접 감사해 보기 →</a>
-          <a href="https://github.com/AIOADAA/skill-audit-guard/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Release (v3.1.0) ↗</a>
+          <a href="https://github.com/AIOADAA/skill-audit-guard/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Release (v3.2.0) ↗</a>
         </div>
       </div>
     </section>
@@ -278,7 +278,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="mono">DoFlow Studio · skill-audit-guard v3.1.0 (MIT) · <span id="copyright-year">2026</span></p>
+      <p class="mono">DoFlow Studio · skill-audit-guard v3.2.0 (MIT) · <span id="copyright-year">2026</span></p>
       <p><a href="../">← 포트폴리오 홈</a> · <a href="../security/">보안 설계</a> · <a href="../scanner/">스킬 스캐너</a></p>
     </div>
   </footer>

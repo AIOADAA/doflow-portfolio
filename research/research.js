@@ -78,7 +78,7 @@
 
   const LIVE_LLM_ROWS = [
     {
-      name: "skill-audit-guard v3.1.0 (Static, Offline)",
+      name: "skill-audit-guard v3.2.0 (Static, Offline)",
       p: "1.000 (10/10)",
       r: "1.000 (10/10)",
       f1: "1.000",
@@ -114,9 +114,9 @@
     "nav.scanner": "Skill Scanner",
     "nav.workbench": "Workbench",
     "nav.paper": "Full Paper ↗",
-    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.1.0",
+    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V3.2.0",
     "hero.title": "Measuring Prompt-Injection & Supply-Chain Risk in Third-Party AI Agent Skills & MCP",
-    "hero.lead": "Using an offline, zero-dependency static auditor (skill-audit-guard v3.1.0, 47 rules), we evaluate 300 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and a live Static vs. LLM-as-Judge pilot.",
+    "hero.lead": "Using an offline, zero-dependency static auditor & native MCP server (skill-audit-guard v3.2.0, 47 rules), we evaluate 300 labeled benchmark cases, 73 internal production skills, 58 real vendor bundles across 5 public monorepos, and a live Static vs. LLM-as-Judge pilot.",
     "meta.author.k": "Author · Affiliation",
     "meta.author.v": "Dohyeon Kim (AIOADAA) · Information Security, Chosun Univ.",
     "meta.engine.k": "Audit Engine",
