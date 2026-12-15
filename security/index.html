@@ -220,16 +220,17 @@ networks:
         <div class="hardening-grid">
           <div class="yaml-panel" aria-label="240케이스 적대적 및 레드팀 벤치마크 결과">
             <div class="yaml-head">
-              <span class="mono">ADVERSARIAL_200 + REDTEAM_40 // V2.8.0</span>
-              <span class="mono yaml-tag">240/240 · F1 1.000 · 2.43ms</span>
+              <span class="mono">ADVERSARIAL_200 + REDTEAM_40 // V2.9.0</span>
+              <span class="mono yaml-tag">240/240 · F1 1.000 · 8 FORMATS</span>
             </div>
             <pre class="code-viewer mono" tabindex="0"><code>adversarial_200 (AST/MCP/Base64/Beacon/FM/Transport): 200/200
 redteam_evasion (Homoglyph/Split-Line/JS-MCP/Intl)  :  40/40
 -------------------------------------------------------------
 Combined Matrix  : TP=144  FP=0  TN=96  FN=0
 Precision / Recall / F1 : 1.000 / 1.000 / 1.000
-Latency          : median 2.43 ms (200) | 2.26 ms (40)
-Unit Test Suite  : 119 PASS + 15 subtests  |  43 Rules</code></pre>
+Latency          : median 2.54 ms (40) | 2.60 ms (200)
+Unit Test Suite  : 122 PASS + 15 subtests  |  43 Rules
+Output Formats   : json · sarif · sbom · badge-svg · pr-comment</code></pre>
             <p class="yaml-note">
               자체 제작 벤치마크 수치이며 외부 야생 일반화 성능을 과장하지 않습니다.
               전체 재현 코드와 기술 보고서는 <a href="https://github.com/AIOADAA/skill-audit-guard/blob/main/docs/TECHNICAL_REPORT_2026.md" target="_blank" rel="noopener noreferrer"><code>docs/TECHNICAL_REPORT_2026.md</code></a>에 공개되어 있습니다.
