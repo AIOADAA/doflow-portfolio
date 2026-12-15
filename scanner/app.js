@@ -38,6 +38,11 @@
     dropzone: $("dropzone"),
     fileInput: $("file-skill"),
     fileStatus: $("file-status"),
+    ghInput: $("gh-repo-input"),
+    ghBtn: $("btn-gh-fetch"),
+    ghStatus: $("gh-status"),
+    ghPickerRow: $("gh-picker-row"),
+    ghSelect: $("gh-file-select"),
   };
   const tabs = Array.from(document.querySelectorAll("[data-sample]"));
 
@@ -476,6 +481,115 @@
     els.dropzone.addEventListener("drop", (e) => {
       const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       loadLocalFile(file);
+    });
+  }
+
+  /* 공개 GitHub 저장소/URL 직접 불러오기 & 브라우저 정적 감사 (백엔드 서버 0) */
+  let ghContext = { repo: "", branch: "main", files: [] };
+
+  async function fetchGhRawFile(repo, branch, path) {
+    const rawUrl = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(branch)}/${path
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/")}`;
+    if (els.ghStatus) els.ghStatus.textContent = `불러오는 중: ${repo}/${path} ...`;
+    const resp = await fetch(rawUrl);
+    if (!resp.ok) throw new Error(`GitHub 파일 조회 실패 (HTTP ${resp.status})`);
+    const text = await resp.text();
+    if (text.length > Scanner.MAX_BYTES) throw new Error("512 KiB 파일 상한 초과");
+    markCustom();
+    state.filename = path.split("/").pop() || "SKILL.md";
+    els.src.value = text;
+    els.src.scrollTop = 0;
+    if (els.ghStatus) {
+      els.ghStatus.textContent = `감사 완료: ${repo}@${branch} → ${path} (${fmtBytes(text.length)})`;
+    }
+    els.note.textContent = `GitHub 공개 저장소(${repo} / ${path})를 브라우저에서 직접 읽어 정적 검사했습니다.`;
+    render();
+  }
+
+  async function handleGitHubFetch() {
+    if (!els.ghInput) return;
+    const raw = els.ghInput.value.trim();
+    if (!raw) {
+      if (els.ghStatus) els.ghStatus.textContent = "예: anthropics/skills 또는 GitHub SKILL.md URL을 입력하세요.";
+      return;
+    }
+    if (els.ghBtn) els.ghBtn.disabled = true;
+    if (els.ghPickerRow) els.ghPickerRow.hidden = true;
+    try {
+      const blobMatch = /^https?:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/([^/]+)\/(.+)$/.exec(raw);
+      if (blobMatch) {
+        ghContext = { repo: blobMatch[1], branch: blobMatch[2], files: [blobMatch[3]] };
+        await fetchGhRawFile(blobMatch[1], blobMatch[2], blobMatch[3]);
+        return;
+      }
+      const repoMatch = /^(?:https?:\/\/github\.com\/)?([\w.-]+\/[\w.-]+?)(?:\.git|\/)?$/.exec(raw);
+      if (!repoMatch) {
+        throw new Error("형식 오류: owner/repo 또는 github.com/.../blob/... URL을 입력하세요.");
+      }
+      const repo = repoMatch[1];
+      if (els.ghStatus) els.ghStatus.textContent = `저장소 트리 조회 중: ${repo} ...`;
+      const infoResp = await fetch(`https://api.github.com/repos/${repo}`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!infoResp.ok) throw new Error(`GitHub 저장소 조회 실패 (HTTP ${infoResp.status})`);
+      const info = await infoResp.json();
+      const branch = info.default_branch || "main";
+      const treeResp = await fetch(
+        `https://api.github.com/repos/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`,
+        { headers: { Accept: "application/vnd.github+json" } }
+      );
+      if (!treeResp.ok) throw new Error(`GitHub 파일 목록 조회 실패 (HTTP ${treeResp.status})`);
+      const tree = await treeResp.json();
+      const candidates = (tree.tree || [])
+        .filter((it) => it.type === "blob" && (it.size || 0) <= Scanner.MAX_BYTES)
+        .map((it) => it.path)
+        .filter((p) => /(?:^|\/)(?:skill\.md|mcp\.json|claude_desktop_config\.json)$/i.test(p))
+        .slice(0, 64);
+      if (!candidates.length) {
+        throw new Error(`${repo}에서 SKILL.md 또는 mcp.json 파일을 찾지 못했습니다.`);
+      }
+      ghContext = { repo, branch, files: candidates };
+      if (candidates.length > 1 && els.ghSelect && els.ghPickerRow) {
+        els.ghSelect.replaceChildren(
+          ...candidates.map((p) => {
+            const opt = document.createElement("option");
+            opt.value = p;
+            opt.textContent = p;
+            return opt;
+          })
+        );
+        els.ghPickerRow.hidden = false;
+      }
+      await fetchGhRawFile(repo, branch, candidates[0]);
+    } catch (err) {
+      if (els.ghStatus) {
+        els.ghStatus.textContent = `오류: ${err && err.message ? err.message : String(err)}`;
+      }
+    } finally {
+      if (els.ghBtn) els.ghBtn.disabled = false;
+    }
+  }
+
+  if (els.ghBtn) {
+    els.ghBtn.addEventListener("click", handleGitHubFetch);
+  }
+  if (els.ghInput) {
+    els.ghInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleGitHubFetch();
+      }
+    });
+  }
+  if (els.ghSelect) {
+    els.ghSelect.addEventListener("change", () => {
+      if (ghContext.repo && els.ghSelect.value) {
+        fetchGhRawFile(ghContext.repo, ghContext.branch, els.ghSelect.value).catch((err) => {
+          if (els.ghStatus) els.ghStatus.textContent = `오류: ${err.message || err}`;
+        });
+      }
     });
   }
 

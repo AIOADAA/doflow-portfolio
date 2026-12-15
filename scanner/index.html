@@ -68,7 +68,7 @@
         <dl class="facts" aria-label="스캐너 개요">
           <div class="facts-row">
             <dt class="label">규칙</dt>
-            <dd><span id="rule-count">21</span>종. CLI 핵심 규칙 19종(v2.7.0 프론트매터·Base64·비콘·MCP 포함) + 웹 보조 2종</dd>
+            <dd><span id="rule-count">24</span>종. CLI 핵심 규칙 22종(v2.8.0 유사문자·프론트매터·Base64·비콘·MCP) + 웹 보조 2종</dd>
           </div>
           <div class="facts-row">
             <dt class="label">판정</dt>
@@ -126,6 +126,28 @@
                 class="sr-only"
                 accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json"
               />
+            </div>
+
+            <div class="gh-fetch-box" aria-label="GitHub 공개 저장소 원격 불러오기">
+              <div class="gh-fetch-row">
+                <label class="sr-only" for="gh-repo-input">GitHub 저장소 또는 파일 URL</label>
+                <input
+                  id="gh-repo-input"
+                  class="field-input gh-input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="GitHub owner/repo 또는 SKILL.md URL (예: anthropics/skills)"
+                />
+                <button type="button" class="btn btn-outline gh-btn" id="btn-gh-fetch">GitHub 감사</button>
+              </div>
+              <div class="gh-picker-row" id="gh-picker-row" hidden>
+                <label class="label" for="gh-file-select">발견된 스킬 선택</label>
+                <select id="gh-file-select" class="field-input gh-select"></select>
+              </div>
+              <p class="dropzone-status" id="gh-status" aria-live="polite">
+                공개 GitHub 저장소(<code>owner/repo</code>)를 입력하면 브라우저가 직접 <code>SKILL.md</code>·<code>mcp.json</code>을 읽어 검사합니다 (백엔드 서버 0).
+              </p>
             </div>
 
             <div class="editor-head">

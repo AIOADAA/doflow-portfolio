@@ -801,6 +801,45 @@
   flex-shrink: 0;
 }
 
+.gh-fetch-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface, transparent);
+}
+
+.gh-fetch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.gh-input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.gh-btn {
+  flex-shrink: 0;
+}
+
+.gh-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.gh-select {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
 .score-actions {
   display: flex;
   flex-wrap: wrap;

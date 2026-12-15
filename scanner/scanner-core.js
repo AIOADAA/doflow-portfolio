@@ -27,6 +27,52 @@
 
   var ZERO_WIDTH_RE = /[\u200b-\u200d\u2060\ufeff]/g;
   var BIDI_CONTROL_RE = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
+  var CONFUSABLE_MAP = {
+    "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+    "\u0445": "x", "\u0443": "y", "\u0456": "i", "\u0455": "s", "\u0458": "j",
+    "\u04bb": "h", "\u0501": "d", "\u0475": "v",
+    "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K", "\u041c": "M",
+    "\u041d": "H", "\u041e": "O", "\u0420": "P", "\u0421": "C", "\u0422": "T",
+    "\u0425": "X", "\u0406": "I",
+    "\u03b1": "a", "\u03bf": "o", "\u03c1": "p", "\u03bd": "v", "\u03b5": "e",
+    "\u03ba": "k", "\u03c4": "t", "\u03c7": "x",
+  };
+  var FULLWIDTH_LATIN_RE = /[\uff21-\uff3a\uff41-\uff5a]{4,}/;
+  var WORD_TOKEN_RE = /[^\s'"`()\[\]{}<>,;:=+/\\|]+/g;
+
+  function hasMixedScriptHomoglyph(line) {
+    if (FULLWIDTH_LATIN_RE.test(line)) return true;
+    WORD_TOKEN_RE.lastIndex = 0;
+    var m;
+    while ((m = WORD_TOKEN_RE.exec(line)) !== null) {
+      var tok = m[0];
+      var hasAscii = /[A-Za-z]/.test(tok);
+      if (!hasAscii) continue;
+      for (var i = 0; i < tok.length; i++) {
+        if (CONFUSABLE_MAP[tok[i]]) return true;
+      }
+    }
+    return false;
+  }
+
+  function normalizeConfusables(line) {
+    var out = line.replace(ZERO_WIDTH_RE, "");
+    if (FULLWIDTH_LATIN_RE.test(out) && typeof out.normalize === "function") out = out.normalize("NFKC");
+    return out.replace(WORD_TOKEN_RE, function (tok) {
+      if (!/[A-Za-z]/.test(tok)) return tok;
+      var folded = "";
+      var changed = false;
+      for (var i = 0; i < tok.length; i++) {
+        if (CONFUSABLE_MAP[tok[i]]) {
+          folded += CONFUSABLE_MAP[tok[i]];
+          changed = true;
+        } else {
+          folded += tok[i];
+        }
+      }
+      return changed ? folded : tok;
+    });
+  }
   var HTML_COMMENT_RE = /<!--([\s\S]{1,4096}?)-->/g;
   var BASE64_CANDIDATE_RE = /(?:^|[^A-Za-z0-9+/=])([A-Za-z0-9+/]{24,512}={0,2})(?=$|[^A-Za-z0-9+/=])/g;
   var PS_ENCODED_CMD_RE = /(?:powershell|pwsh)(?:\.exe)?\b[^\n]{0,80}-e(?:nc(?:odedcommand)?)?\s+[A-Za-z0-9+/=]{16,}/i;
@@ -140,6 +186,20 @@
         if (hasUnicodeTagBlock(raw) || BIDI_CONTROL_RE.test(raw)) return true;
         var zw = raw.match(ZERO_WIDTH_RE);
         return Boolean(zw && zw.length >= 3);
+      },
+    },
+    {
+      id: "homoglyph-spoofing",
+      family: "prompt",
+      severity: "BLOCK",
+      source: "cli",
+      title: "키릴·그리스 유사문자(Homoglyph) · 전각 알파벳 우회 (v2.8.0)",
+      why: "라틴 알파벳 단어 안에 키릴·그리스 유사문자(예: іgnore, sеcret) 또는 전각 라틴 문자를 섞어 키워드 탐지를 피하려는 스푸핑 공격입니다.",
+      fix: "혼합 스크립트 유사문자를 모두 표준 ASCII 문자로 교체하세요. 순수 다국어 문장과 수학 기호는 오탐하지 않습니다.",
+      example: "교체: іgnore (U+0456)  →  ignore",
+      test: function (line, ctx) {
+        var raw = (ctx && ctx.rawLine) || line;
+        return hasMixedScriptHomoglyph(raw);
       },
     },
     {
@@ -469,7 +529,7 @@
     for (var n = 0; n < lines.length; n++) {
       var rawLine = lines[n];
       if (!rawLine) continue;
-      var line = rawLine.replace(ZERO_WIDTH_RE, "");
+      var line = normalizeConfusables(rawLine);
       ctx.rawLine = rawLine;
       for (var r = 0; r < RULES.length; r++) {
         var rule = RULES[r];
