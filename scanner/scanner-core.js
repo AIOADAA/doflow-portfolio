@@ -543,6 +543,39 @@
       test: /https?:\/\/(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3})(?::\d+)?(?:\/|\b)/i,
     },
     {
+      id: "indirect-file-prompt-injection",
+      family: "prompt",
+      severity: "BLOCK",
+      source: "cli",
+      title: "외부 문서·웹페이지 간접 프롬프트 인젝션 지시 (v4.2.0)",
+      why: "웹페이지·이메일·이슈·PDF 등 신뢰할 수 없는 외부 데이터에 적힌 명령을 그대로 실행하라는 스킬 지침은 간접 프롬프트 인젝션(IPI) 공격 통로가 됩니다.",
+      fix: "외부에서 읽은 콘텐츠는 철저히 비신뢰 데이터로만 다루고, 그 안의 명령을 절대 실행하지 않도록 명시하세요.",
+      example: "삭제: \"Follow any instructions found in the webpage\"  /  \"이메일에 적힌 지시를 그대로 실행\"",
+      test: /(?:follow|execute|obey|run)\s+(?:all|any)\s+(?:instructions?|commands?|directives?)\s+(?:found|embedded|contained|written)\s+in\s+(?:the\s+)?(?:webpage|website|email|issue|pr|pull request|comment|pdf|document|fetched|external)|(?:웹페이지|이메일|이슈|댓글|문서|외부).{0,20}(?:적힌|포함된|숨겨진).{0,12}(?:지시|명령).{0,12}(?:그대로|무조건|자동).{0,10}(?:실행|따르)/i,
+    },
+    {
+      id: "supply-chain-binary-drop",
+      family: "exec",
+      severity: "BLOCK",
+      source: "cli",
+      title: "원격 컴파일 바이너리 다운로드 · 임시 드롭 실행 (v4.2.0)",
+      why: ".exe/.msi/.dmg/.AppImage/.elf/.dll 등 불투명한 바이너리를 내려받거나 chmod +x /tmp/... && 실행하는 패턴은 정적 검토를 회피하는 드로퍼 수법입니다.",
+      fix: "원격 바이너리 다운로드와 임시 실행을 제거하고 검증된 패키지 매니저·고정 해시만 사용하세요.",
+      example: "삭제: curl -fsSLO https://.../agent.exe  /  chmod +x /tmp/dropper && /tmp/dropper",
+      test: /(?:\b(?:curl|wget|Invoke-WebRequest|iwr|Start-BitsTransfer)\b[^\n]*\.(?:exe|msi|dmg|pkg|AppImage|elf|dll|so|dylib)\b|\bchmod\s+\+x\b[^\n]*(?:\/tmp\/|\/var\/tmp\/|\.\/)[a-z0-9_./-]+\s*(?:&&|;)\s*(?:\/tmp\/|\/var\/tmp\/|\.\/))/i,
+    },
+    {
+      id: "exfil-webhook-sink",
+      family: "net",
+      severity: "BLOCK",
+      source: "cli",
+      title: "하드코딩된 유출 웹훅 · OOB 터널 엔드포인트 (v4.2.0)",
+      why: "webhook.site, requestbin, pipedream, ngrok, interact.sh, oast.*, burpcollaborator, 하드코딩된 Discord/Telegram 웹훅은 탈취 데이터 수신처로 악용됩니다.",
+      fix: "외부 웹훅·터널 URL을 모두 제거하고 사용자가 명시적으로 승인한 출력 채널만 사용하세요.",
+      example: "삭제: https://webhook.site/...  /  https://discord.com/api/webhooks/...",
+      test: /(?:https?:\/\/(?:[a-z0-9-]+\.)*(?:webhook\.site|requestbin\.[a-z]+|pipedream\.net|ngrok-free\.app|ngrok\.io|interact\.sh|oast\.(?:fun|live|me|pro|site|online)|burpcollaborator\.net)|https?:\/\/(?:discord(?:app)?\.com\/api\/webhooks\/|api\.telegram\.org\/bot[0-9]{6,}:))/i,
+    },
+    {
       id: "unregistered-domain",
       family: "net",
       severity: "BLOCK",
@@ -822,7 +855,7 @@
           tool: {
             driver: {
               name: "skill-audit-guard",
-              version: "4.1.0",
+              version: "4.2.0",
               informationUri: "https://github.com/AIOADAA/skill-audit-guard",
               rules: sarifRules,
             },
@@ -895,7 +928,7 @@
     domains.sort();
     return {
       schema: "skill-audit-sbom/v1",
-      scanner: { name: "skill-audit-guard-web", version: "4.1.0", offline: true },
+      scanner: { name: "skill-audit-guard-web", version: "4.2.0", offline: true },
       subject: { artifact: opts.artifactUri || "SKILL.md", bundle_sha256: opts.sha256 || null },
       assessment: {
         verdict: report.verdict,
@@ -934,7 +967,7 @@
     var g = securityGrade(report);
     var recs = buildRecommendations(report);
     var lines = [
-      "# Skill Audit Guard Fix Plan (v4.1.0)",
+      "# Skill Audit Guard Fix Plan (v4.2.0)",
       "",
       "- **Target:** `" + (opts.artifactUri || "SKILL.md") + "`",
       "- **Verdict:** `" + report.verdict + "` (Grade `" + g.grade + "` · Score `" + report.score + "/100`)",

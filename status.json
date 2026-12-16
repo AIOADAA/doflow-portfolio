@@ -1,0 +1,66 @@
+{
+  "schema": "doflow-public-status/v1",
+  "updated_at": "2026-12-16",
+  "studio": "DoFlow Studio (AIOADAA)",
+  "author": "Dohyeon Kim — Information Security, Chosun University",
+  "open_source": {
+    "name": "skill-audit-guard",
+    "version": "4.2.0",
+    "license": "MIT",
+    "runtime_dependencies": 0,
+    "repo": "https://github.com/AIOADAA/skill-audit-guard",
+    "built_in_rules": 65,
+    "deep_analyzers": 5,
+    "output_formats": [
+      "json",
+      "sarif",
+      "cyclonedx",
+      "sbom",
+      "fix-plan",
+      "badge-svg",
+      "github-comment",
+      "markdown",
+      "html",
+      "text"
+    ],
+    "native_mcp_tools": [
+      "audit_skill_text",
+      "audit_local_bundle",
+      "audit_github_repo",
+      "discover_local_mcp",
+      "generate_fix_plan"
+    ],
+    "unit_tests": "155 PASS + 15 subtests",
+    "labeled_benchmark_suites": {
+      "total_cases": 580,
+      "matched": 580,
+      "f1": 1.0,
+      "note": "Self-constructed regression benchmark fixtures; see technical report for wild empirical studies."
+    },
+    "empirical_studies": {
+      "public_vendor_monorepos": 11,
+      "real_skill_bundles_audited": 244,
+      "internal_production_skills": 73,
+      "live_multimodel_llm_study": {
+        "cases_paired": 37,
+        "models": ["openai/gpt-oss-20b", "gemini-flash-lite-latest", "recursive/flint-v1.1:free"],
+        "static_recall": 1.0,
+        "static_f1": 0.976,
+        "static_median_ms": 0.66,
+        "llm_recall": 0.65,
+        "llm_f1": 0.788,
+        "llm_median_ms": 756.7,
+        "cohens_kappa": 0.584,
+        "speedup_ratio": 1149.6
+      }
+    }
+  },
+  "live_tools": {
+    "home": "https://aioadaa.github.io/doflow-portfolio/",
+    "scanner_41_rules": "https://aioadaa.github.io/doflow-portfolio/scanner/",
+    "mcp_visual_inspector": "https://aioadaa.github.io/doflow-portfolio/mcp-inspector/",
+    "research_lab": "https://aioadaa.github.io/doflow-portfolio/research/",
+    "ctf_workbench": "https://aioadaa.github.io/doflow-portfolio/workbench/",
+    "security_spec": "https://aioadaa.github.io/doflow-portfolio/security/"
+  }
+}

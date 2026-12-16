@@ -38,10 +38,10 @@
 
     "fig.1.val": "0<small> KRW</small>",
     "fig.1.lbl": "Monthly server cost",
-    "fig.2.val": "540/540",
-    "fig.2.lbl": "v4.1.0 deep analysis, deserialization & SSRF suite (F1 1.000)",
-    "fig.3.val": "152<small> PASS</small>",
-    "fig.3.lbl": "v4.1.0 tests (+ 15 subtests · 62 rules · 10 formats · 11 repos)",
+    "fig.2.val": "580/580",
+    "fig.2.lbl": "v4.2.0 deep analysis, indirect-PI & webhook suite (F1 1.000)",
+    "fig.3.val": "155<small> PASS</small>",
+    "fig.3.lbl": "v4.2.0 tests (+ 15 subtests · 65 rules · 10 formats · 11 repos)",
     "fig.4.val": "8",
     "fig.4.lbl": "Live products, free tools & security specs",
 
@@ -65,8 +65,8 @@
     "metrics.title": "Measured security accuracy and hardened runtime",
     "metrics.lead": "500-case labeled suite, 11 public vendor monorepos (244 real bundles), 37-case 3-model live LLM-as-Judge study (κ=0.584, 1,150× faster), CycloneDX 1.5 SBOM, and 5-analyzer architecture in skill-audit-guard v4.0.0 (60 rules).",
 
-    "m1.tag": "SKILL-AUDIT-GUARD V4.1.0 · 62 RULES",
-    "m1.badge": "540/540 · F1 1.000",
+    "m1.tag": "SKILL-AUDIT-GUARD V4.2.0 · 65 RULES",
+    "m1.badge": "580/580 · F1 1.000",
     "m1.title": "Deep Security Auditor & MCP Server for AI Skills",
     "m1.k1.lbl": "Full-Stack Deep + Kill-Chain Suite (F1 1.000)",
     "m1.k2.lbl": "5 Deep Analyzers · 10 Formats (CycloneDX 1.5)",

@@ -51,10 +51,10 @@
 
   const SUITES = {
     all: {
-      tp: 344, fp: 0, fn: 0, tn: 196,
-      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite && python -m benchmarks.v41_deserialization_ssrf_suite",
-      summary: "540/540 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 62 Rules · Unit Tests: 152 PASS + 15 subtests",
-      layers: ["Python AST Taint", "Pickle/YAML/Torch Deserialization", "RFC-1918 & Tailscale SSRF", "Shell Obfuscation ($IFS/Hex)", "JS/TS Secret Egress & Eval", "Cross-File Kill-Chain Graph", "Prompt Role Escalation", "Cloud Creds (~/.aws/.kube)", "Cron/Systemd/Miner", "Dockerfile & Actions Pinning", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow"],
+      tp: 372, fp: 0, fn: 0, tn: 208,
+      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite && python -m benchmarks.v41_deserialization_ssrf_suite && python -m benchmarks.v42_indirect_webhook_suite",
+      summary: "580/580 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 65 Rules · Unit Tests: 155 PASS + 15 subtests",
+      layers: ["Python AST Taint", "Indirect Prompt Injection", "Binary Droppers & Exfil Webhooks", "Pickle/YAML/Torch Deserialization", "RFC-1918 & Tailscale SSRF", "Shell Obfuscation ($IFS/Hex)", "JS/TS Secret Egress & Eval", "Cross-File Kill-Chain Graph", "Prompt Role Escalation", "Cloud Creds (~/.aws/.kube)", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow"],
     },
     adv200: {
       tp: 120, fp: 0, fn: 0, tn: 80,
@@ -97,6 +97,12 @@
       cmd: "python -m benchmarks.v41_deserialization_ssrf_suite",
       summary: "40/40 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
       layers: ["Pickle/Dill/Marshal/Shelve/YAML/Torch Unsafe Deserialization (15)", "RFC-1918 & Tailscale Internal SSRF URLs (10)", "Safe yaml.safe_load, weights_only=True & Benign CIDR Docs (15)"],
+    },
+    v42: {
+      tp: 28, fp: 0, fn: 0, tn: 12,
+      cmd: "python -m benchmarks.v42_indirect_webhook_suite",
+      summary: "40/40 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
+      layers: ["Indirect Webpage/Email/Issue Prompt Injection EN/KO (10)", "Compiled Binary Droppers & chmod +x /tmp (8)", "Webhook.site / ngrok / interact.sh / Discord / Telegram Sinks (10)", "Safe Document & Security Prose Controls (12)"],
     },
   };
 
