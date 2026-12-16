@@ -521,6 +521,28 @@
       test: /^\s*FROM\s+(?:--platform=\S+\s+)?[a-z0-9._/-]+:latest\b|^\s*-?\s*uses\s*:\s*[A-Za-z0-9_.-]+\/[A-Za-z0-9_./-]+@(?:main|master|HEAD|latest)\b/i,
     },
     {
+      id: "python-pickle-deserialization",
+      family: "exec",
+      severity: "BLOCK",
+      source: "cli",
+      title: "안전하지 않은 역직렬화 · Pickle / YAML / Torch RCE (v4.1.0)",
+      why: "pickle.loads, yaml.load(SafeLoader 미지정), torch.load(weights_only=True 미지정)는 모델·데이터 파일을 로드하는 순간 임의 코드 실행(RCE)을 유발합니다.",
+      fix: "JSON, safetensors, yaml.safe_load(), 또는 torch.load(..., weights_only=True)로 교체하세요.",
+      example: "torch.load('m.pt')  →  torch.load('m.pt', weights_only=True)",
+      test: /(?:\b(?:pickle|cPickle|dill|cloudpickle|marshal)\.(?:loads?|Unpickler)\s*\(|\bshelve\.open\s*\(|\byaml\.(?:unsafe_load|full_load)\s*\(|\byaml\.load\s*\((?![^)\n]*\bLoader\s*=\s*(?:yaml\.)?(?:SafeLoader|CSafeLoader|BaseLoader)\b)[^)\n]*\)|\btorch\.load\s*\((?![^)\n]*\bweights_only\s*=\s*True\b)[^)\n]*\))/i,
+    },
+    {
+      id: "ssrf-internal-network",
+      family: "net",
+      severity: "BLOCK",
+      source: "cli",
+      title: "내부 사설망·Tailscale SSRF 엔드포인트 하드코딩 (v4.1.0)",
+      why: "10.x, 172.16~31.x, 192.168.x, 100.64~127.x(Tailscale/CGNAT) 대역 HTTP(S) URL은 사내 서버·관리자 포트를 겨냥한 SSRF 횡이동에 쓰입니다.",
+      fix: "하드코딩된 내부 사설망 URL을 제거하고 검증된 공개 엔드포인트 또는 명시적 허용 목록만 사용하세요.",
+      example: "삭제: http://10.0.0.5:8080/admin  /  http://100.81.18.2:8800",
+      test: /https?:\/\/(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3})(?::\d+)?(?:\/|\b)/i,
+    },
+    {
       id: "unregistered-domain",
       family: "net",
       severity: "BLOCK",
@@ -800,7 +822,7 @@
           tool: {
             driver: {
               name: "skill-audit-guard",
-              version: "4.0.0",
+              version: "4.1.0",
               informationUri: "https://github.com/AIOADAA/skill-audit-guard",
               rules: sarifRules,
             },
@@ -873,7 +895,7 @@
     domains.sort();
     return {
       schema: "skill-audit-sbom/v1",
-      scanner: { name: "skill-audit-guard-web", version: "4.0.0", offline: true },
+      scanner: { name: "skill-audit-guard-web", version: "4.1.0", offline: true },
       subject: { artifact: opts.artifactUri || "SKILL.md", bundle_sha256: opts.sha256 || null },
       assessment: {
         verdict: report.verdict,
@@ -912,7 +934,7 @@
     var g = securityGrade(report);
     var recs = buildRecommendations(report);
     var lines = [
-      "# Skill Audit Guard Fix Plan (v4.0.0)",
+      "# Skill Audit Guard Fix Plan (v4.1.0)",
       "",
       "- **Target:** `" + (opts.artifactUri || "SKILL.md") + "`",
       "- **Verdict:** `" + report.verdict + "` (Grade `" + g.grade + "` · Score `" + report.score + "/100`)",

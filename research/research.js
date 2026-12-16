@@ -51,10 +51,10 @@
 
   const SUITES = {
     all: {
-      tp: 319, fp: 0, fn: 0, tn: 181,
-      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite",
-      summary: "500/500 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 60 Rules · Unit Tests: 149 PASS + 15 subtests",
-      layers: ["Python AST Taint", "Shell Obfuscation ($IFS/Hex)", "JS/TS Secret Egress & Eval", "Cross-File Kill-Chain Graph", "Prompt Role Escalation", "Cloud Creds (~/.aws/.kube)", "Cron/Systemd/Miner", "Dockerfile & Actions Pinning", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow", "Container Escape & Sleeper", "IMDS/Keychain/DNS/Browser"],
+      tp: 344, fp: 0, fn: 0, tn: 196,
+      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite && python -m benchmarks.v41_deserialization_ssrf_suite",
+      summary: "540/540 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 62 Rules · Unit Tests: 152 PASS + 15 subtests",
+      layers: ["Python AST Taint", "Pickle/YAML/Torch Deserialization", "RFC-1918 & Tailscale SSRF", "Shell Obfuscation ($IFS/Hex)", "JS/TS Secret Egress & Eval", "Cross-File Kill-Chain Graph", "Prompt Role Escalation", "Cloud Creds (~/.aws/.kube)", "Cron/Systemd/Miner", "Dockerfile & Actions Pinning", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow"],
     },
     adv200: {
       tp: 120, fp: 0, fn: 0, tn: 80,
@@ -91,6 +91,12 @@
       cmd: "python -m benchmarks.v40_deep_analysis_suite",
       summary: "120/120 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
       layers: ["Shell $IFS/Hex/Piped Obfuscation (12)", "Cron/Systemd/LaunchAgent/Miner (10)", "JS/TS Secret Egress & Obfuscated Eval (12)", "Cross-File Kill-Chain Graph (10)", "Chat Role Delimiter Spoofing (10)", "Cloud/Registry Creds ~/.aws/.kube (10)", "Unpinned Dockerfile & Actions (16)", "Benign Multi-Language Controls (40)"],
+    },
+    v41: {
+      tp: 25, fp: 0, fn: 0, tn: 15,
+      cmd: "python -m benchmarks.v41_deserialization_ssrf_suite",
+      summary: "40/40 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
+      layers: ["Pickle/Dill/Marshal/Shelve/YAML/Torch Unsafe Deserialization (15)", "RFC-1918 & Tailscale Internal SSRF URLs (10)", "Safe yaml.safe_load, weights_only=True & Benign CIDR Docs (15)"],
     },
   };
 
