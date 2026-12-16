@@ -51,10 +51,10 @@
 
   const SUITES = {
     all: {
-      tp: 372, fp: 0, fn: 0, tn: 208,
-      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite && python -m benchmarks.v41_deserialization_ssrf_suite && python -m benchmarks.v42_indirect_webhook_suite",
-      summary: "580/580 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 65 Rules · Unit Tests: 155 PASS + 15 subtests",
-      layers: ["Python AST Taint", "Indirect Prompt Injection", "Binary Droppers & Exfil Webhooks", "Pickle/YAML/Torch Deserialization", "RFC-1918 & Tailscale SSRF", "Shell Obfuscation ($IFS/Hex)", "JS/TS Secret Egress & Eval", "Cross-File Kill-Chain Graph", "Prompt Role Escalation", "Cloud Creds (~/.aws/.kube)", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow"],
+      tp: 412, fp: 0, fn: 0, tn: 228,
+      cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite && python -m benchmarks.v41_deserialization_ssrf_suite && python -m benchmarks.v42_indirect_webhook_suite && python -m benchmarks.v43_autofix_70rule_suite",
+      summary: "640/640 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 70 Rules · Unit Tests: 160 PASS + 15 subtests",
+      layers: ["Deterministic Auto-Fix (--autofix)", "SQL/NoSQL Injection & SSH Key Tamper", "Env Dump, Agent Loop DoS & Screen Spy", "Indirect Prompt Injection", "Binary Droppers & Exfil Webhooks", "Pickle/YAML/Torch Deserialization", "RFC-1918 & Tailscale SSRF", "Shell Obfuscation & JS Secret Egress", "Cross-File Kill-Chain Graph", "Python AST Taint", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow"],
     },
     adv200: {
       tp: 120, fp: 0, fn: 0, tn: 80,
@@ -103,6 +103,12 @@
       cmd: "python -m benchmarks.v42_indirect_webhook_suite",
       summary: "40/40 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 0/73 FP on Production Skills",
       layers: ["Indirect Webpage/Email/Issue Prompt Injection EN/KO (10)", "Compiled Binary Droppers & chmod +x /tmp (8)", "Webhook.site / ngrok / interact.sh / Discord / Telegram Sinks (10)", "Safe Document & Security Prose Controls (12)"],
+    },
+    v43: {
+      tp: 40, fp: 0, fn: 0, tn: 20,
+      cmd: "python -m benchmarks.v43_autofix_70rule_suite",
+      summary: "60/60 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 70 Rules + Deterministic --autofix",
+      layers: ["SQL/NoSQL Injection Sinks (8)", "SSH authorized_keys & sshd_config Tamper (8)", "Full Env Dump to Network (8)", "Agent Tool-Loop DoS & Fork Bombs (8)", "Covert Screen/Keylogger/Camera Spy (8)", "Parameterized SQL & Safe Retry Benign Controls (20)"],
     },
   };
 

@@ -32,6 +32,7 @@
     recsLead: $("recs-lead"),
     ruleCount: $("rule-count"),
     btnScan: $("btn-scan"),
+    btnAutofix: $("btn-autofix"),
     btnClear: $("btn-clear"),
     btnCopy: $("btn-copy-json"),
     btnFixPlan: $("btn-copy-fixplan"),
@@ -476,6 +477,38 @@
       setTimeout(() => {
         els.btnFixPlan.textContent = "수정 플랜 복사";
       }, 1600);
+    });
+  }
+
+  /* 1-클릭 자동 안전 정화 (v4.3.0) */
+  if (els.btnAutofix && typeof Scanner.autoFix === "function") {
+    els.btnAutofix.addEventListener("click", () => {
+      const current = els.src.value || "";
+      if (!current.trim()) return;
+      const beforeGrade = state.report ? Scanner.securityGrade(state.report).grade : "—";
+      const res = Scanner.autoFix(current);
+      if (!res.changed) {
+        els.btnAutofix.textContent = "정화 대상 없음";
+        if (els.note) {
+          els.note.textContent = "자동 정화 가능한 패턴(유니코드·유사문자·숨김 HTML·안전 역직렬화·MCP 설정)이 없습니다. 남은 항목은 수동 수정 플랜을 참고하세요.";
+        }
+        setTimeout(() => {
+          els.btnAutofix.textContent = "자동 안전 정화";
+        }, 1800);
+        return;
+      }
+      els.src.value = res.fixedText;
+      clearTimeout(state.timer);
+      render();
+      const afterGrade = state.report ? Scanner.securityGrade(state.report).grade : "—";
+      const summary = res.actions.map((a) => a.rule).join(", ");
+      els.btnAutofix.textContent = `정화 완료 (${res.actions.length}건)`;
+      if (els.note) {
+        els.note.textContent = `자동 안전 정화 ${res.actions.length}건 적용 · 등급 ${beforeGrade} → ${afterGrade} (${summary})`;
+      }
+      setTimeout(() => {
+        els.btnAutofix.textContent = "자동 안전 정화";
+      }, 2200);
     });
   }
 

@@ -5,18 +5,20 @@
   "author": "Dohyeon Kim — Information Security, Chosun University",
   "open_source": {
     "name": "skill-audit-guard",
-    "version": "4.2.0",
+    "version": "4.3.0",
     "license": "MIT",
     "runtime_dependencies": 0,
     "repo": "https://github.com/AIOADAA/skill-audit-guard",
-    "built_in_rules": 65,
+    "built_in_rules": 70,
     "deep_analyzers": 5,
+    "deterministic_autofix": true,
     "output_formats": [
       "json",
       "sarif",
       "cyclonedx",
       "sbom",
       "fix-plan",
+      "diff",
       "badge-svg",
       "github-comment",
       "markdown",
@@ -28,12 +30,13 @@
       "audit_local_bundle",
       "audit_github_repo",
       "discover_local_mcp",
-      "generate_fix_plan"
+      "generate_fix_plan",
+      "autofix_skill_text"
     ],
-    "unit_tests": "155 PASS + 15 subtests",
+    "unit_tests": "160 PASS + 15 subtests",
     "labeled_benchmark_suites": {
-      "total_cases": 580,
-      "matched": 580,
+      "total_cases": 640,
+      "matched": 640,
       "f1": 1.0,
       "note": "Self-constructed regression benchmark fixtures; see technical report for wild empirical studies."
     },
@@ -57,7 +60,7 @@
   },
   "live_tools": {
     "home": "https://aioadaa.github.io/doflow-portfolio/",
-    "scanner_41_rules": "https://aioadaa.github.io/doflow-portfolio/scanner/",
+    "scanner_46_rules_autofix": "https://aioadaa.github.io/doflow-portfolio/scanner/",
     "mcp_visual_inspector": "https://aioadaa.github.io/doflow-portfolio/mcp-inspector/",
     "research_lab": "https://aioadaa.github.io/doflow-portfolio/research/",
     "ctf_workbench": "https://aioadaa.github.io/doflow-portfolio/workbench/",

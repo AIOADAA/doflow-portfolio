@@ -68,7 +68,7 @@
         <dl class="facts" aria-label="스캐너 개요">
           <div class="facts-row">
             <dt class="label">규칙</dt>
-            <dd><span id="rule-count">41</span>종. CLI 핵심 규칙 39종(v4.2.0 간접 인젝션·바이너리 드롭·웹훅 싱크·역직렬화·SSRF·MCP) + 웹 보조 2종</dd>
+            <dd><span id="rule-count">46</span>종. CLI 핵심 규칙 44종(v4.3.0 자동 안전 정화·SQLi·SSH·환경덤프·DoS·화면감시·간접 인젝션·웹훅·MCP) + 웹 보조 2종</dd>
           </div>
           <div class="facts-row">
             <dt class="label">판정</dt>
@@ -180,6 +180,7 @@
             <div class="editor-foot">
               <p class="label" id="editor-meta" aria-live="polite">0줄 · 0 B</p>
               <div class="editor-actions">
+                <button type="button" class="btn btn-outline" id="btn-autofix">자동 안전 정화</button>
                 <button type="button" class="btn btn-outline" id="btn-clear">비우기</button>
                 <button type="button" class="btn btn-primary" id="btn-scan">다시 검사</button>
               </div>

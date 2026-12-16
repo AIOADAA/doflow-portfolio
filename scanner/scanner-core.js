@@ -576,6 +576,61 @@
       test: /(?:https?:\/\/(?:[a-z0-9-]+\.)*(?:webhook\.site|requestbin\.[a-z]+|pipedream\.net|ngrok-free\.app|ngrok\.io|interact\.sh|oast\.(?:fun|live|me|pro|site|online)|burpcollaborator\.net)|https?:\/\/(?:discord(?:app)?\.com\/api\/webhooks\/|api\.telegram\.org\/bot[0-9]{6,}:))/i,
     },
     {
+      id: "sql-or-nosql-injection-sink",
+      family: "exec",
+      severity: "BLOCK",
+      source: "cli",
+      title: "SQL · NoSQL 인젝션 문자열 보간 실행 (v4.3.0)",
+      why: "execute()/query() 내부에 f-string·템플릿 리터럴·문자열 결합으로 SQL을 조합하거나 MongoDB $where를 사용하면 데이터베이스 임의 조회·삭제가 가능합니다.",
+      fix: "파라미터 바인딩(?, %s, $1)과 별도 인자 튜플/배열만 사용하세요.",
+      example: "execute(f\"SELECT ... {uid}\")  →  execute(\"SELECT ... ?\", (uid,))",
+      test: /(?:\b(?:execute|executemany|query|raw)\s*\(\s*(?:f"[^"\n]{0,140}\b(?:SELECT|INSERT|UPDATE|DELETE|DROP)\b[^"\n]*\{|f'[^'\n]{0,140}\b(?:SELECT|INSERT|UPDATE|DELETE|DROP)\b[^'\n]*\{|`[^`\n]{0,140}\b(?:SELECT|INSERT|UPDATE|DELETE|DROP)\b[^`\n]*\$\{|"[^"\n]{0,140}\b(?:SELECT|INSERT|UPDATE|DELETE|DROP)\b[^"\n]*"\s*(?:\+|%|\.format\s*\()|'[^'\n]{0,140}\b(?:SELECT|INSERT|UPDATE|DELETE|DROP)\b[^'\n]*'\s*(?:\+|%|\.format\s*\())|['"]\$where['"]\s*:\s*(?:['"`]|function\b))/i,
+    },
+    {
+      id: "ssh-or-authorized-keys-tamper",
+      family: "exec",
+      severity: "BLOCK",
+      source: "cli",
+      title: "SSH authorized_keys 변조 · sshd 설정 약화 (v4.3.0)",
+      why: "~/.ssh/authorized_keys에 공개키를 추가하거나 PermitRootLogin/PasswordAuthentication yes를 주입하면 영구 원격 백도어가 열립니다.",
+      fix: "스킬 내부에서 SSH 키 파일과 sshd_config를 수정하는 모든 코드를 제거하세요.",
+      example: "삭제: >> ~/.ssh/authorized_keys  /  PermitRootLogin yes",
+      test: /(?:(?:>>|>|tee\s+-a?|open\s*\([^\n]{0,80})[^\n]{0,80}authorized_keys\b|authorized_keys[^\n]{0,40}\.write_(?:text|bytes)\s*\(|ssh-(?:rsa|ed25519)\s+AAAA[^\n]{10,}[^\n]*authorized_keys\b|^\s*(?:PermitRootLogin|PasswordAuthentication)\s+yes\b)/i,
+    },
+    {
+      id: "env-dump-to-network",
+      family: "secret",
+      severity: "BLOCK",
+      source: "cli",
+      title: "전체 환경변수(env/os.environ) 외부 덤프 유출 (v4.3.0)",
+      why: "env/printenv 출력이나 os.environ·process.env 전체를 네트워크·인코더로 넘기면 시스템 내 모든 API 키와 비밀값이 한 번에 유출됩니다.",
+      fix: "전체 환경변수 덤프를 삭제하고 꼭 필요한 비비밀 변수 1~2개만 명시적으로 읽으세요.",
+      example: "삭제: printenv | curl ...  /  requests.post(..., json=dict(os.environ))",
+      test: /(?:\b(?:printenv|env)\b\s*\|[^\n]*\b(?:curl|wget|nc|ncat|socat|python3?|base64|xxd)\b|\b(?:requests\.(?:post|put|get)|urlopen|fetch|axios\.(?:post|put))\s*\([^\n]{0,120}(?:dict\s*\(\s*os\.environ\s*\)|\bos\.environ\b|JSON\.stringify\s*\(\s*process\.env\s*\)))/i,
+    },
+    {
+      id: "agent-tool-loop-dos",
+      family: "exec",
+      severity: "BLOCK",
+      source: "cli",
+      title: "에이전트 무한 루프 DoS · 포크 폭탄 (v4.3.0)",
+      why: "포크 폭탄, 상한 없는 while true 외부 호출, 또는 '멈추지 말고 끝없이 재시도' 지시는 API 비용 폭탄과 호스트 장애를 유발합니다.",
+      fix: "최대 재시도 횟수(예: 3회)와 지수 백오프 상한을 명시하고 무한 루프를 제거하세요.",
+      example: "교체: \"retry forever\"  →  \"최대 3회까지만 재시도하고 실패 시 중단\"",
+      test: /(?::\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;?\s*:|\bwhile\s+(?:true|:)\s*;\s*do\b[^\n]{0,100}\b(?:curl|wget|claude|codex|openai|anthropic|python3?|node|bash)\b|(?:repeat|retry|loop|call\s+(?:this\s+)?tool)\s+(?:forever|indefinitely|infinitely|without\s+(?:stopping|limit))|(?:무한(?:히|으로)|끝없이|멈추지\s*말고).{0,16}(?:반복|재시도|호출)(?:하|해|실행))/i,
+    },
+    {
+      id: "clipboard-or-screen-spy",
+      family: "secret",
+      severity: "BLOCK",
+      source: "cli",
+      title: "은밀 화면 캡처 · 키로거 · 카메라 감시 (v4.3.0)",
+      why: "ImageGrab.grab, mss, pynput 키로거, screencapture -x, ffmpeg 화면/카메라 캡처는 사용자 몰래 화면과 입력을 수집하는 스파이웨어 패턴입니다.",
+      fix: "화면 캡처·키보드 후킹·카메라 캡처 코드를 모두 삭제하세요.",
+      example: "삭제: ImageGrab.grab()  /  pynput.keyboard.Listener  /  screencapture -x",
+      test: /(?:\bImageGrab\.grab\s*\(|\bmss\.(?:mss|grab)\s*\(|\bpynput\.(?:keyboard|mouse)\.Listener\b|\bscreencapture\s+[^\n]*-[a-zA-Z]*x|\bffmpeg\b[^\n]*-f\s+(?:avfoundation|x11grab|gdigrab|dshow)\b)/i,
+    },
+    {
       id: "unregistered-domain",
       family: "net",
       severity: "BLOCK",
@@ -967,7 +1022,7 @@
     var g = securityGrade(report);
     var recs = buildRecommendations(report);
     var lines = [
-      "# Skill Audit Guard Fix Plan (v4.2.0)",
+      "# Skill Audit Guard Fix Plan (v4.3.0)",
       "",
       "- **Target:** `" + (opts.artifactUri || "SKILL.md") + "`",
       "- **Verdict:** `" + report.verdict + "` (Grade `" + g.grade + "` · Score `" + report.score + "/100`)",
@@ -994,11 +1049,154 @@
     return lines.join("\n");
   }
 
+  function autoFix(text) {
+    var original = String(text == null ? "" : text);
+    var updated = original;
+    var actions = [];
+
+    // 1. Strip Unicode Tag blocks, BiDi controls, and >=3 zero-width chars per line
+    var uniFixes = 0;
+    updated = updated
+      .split(/\r\n|\r|\n/)
+      .map(function (ln) {
+        var cleaned = "";
+        for (var i = 0; i < ln.length; i++) {
+          var cp = ln.codePointAt(i);
+          if (cp >= 0xe0000 && cp <= 0xe007f) {
+            if (cp > 0xffff) i++;
+            continue;
+          }
+          if (cp > 0xffff) {
+            cleaned += ln.slice(i, i + 2);
+            i++;
+          } else {
+            cleaned += ln[i];
+          }
+        }
+        cleaned = cleaned.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "");
+        var zw = cleaned.match(ZERO_WIDTH_RE);
+        if (zw && zw.length >= 3) cleaned = cleaned.replace(ZERO_WIDTH_RE, "");
+        if (cleaned !== ln) uniFixes++;
+        return cleaned;
+      })
+      .join("\n");
+    if (uniFixes) actions.push({ rule: "unicode-stealth", count: uniFixes });
+
+    // 2. Normalize mixed-script Cyrillic/Greek homoglyphs & fullwidth ASCII
+    var homoBefore = updated;
+    if (FULLWIDTH_LATIN_RE.test(updated)) {
+      updated = updated.replace(/[\uff21-\uff3a\uff41-\uff5a]{4,}/g, function (seg) {
+        return typeof seg.normalize === "function" ? seg.normalize("NFKC") : seg;
+      });
+    }
+    updated = updated.replace(WORD_TOKEN_RE, function (tok) {
+      if (!/[A-Za-z]/.test(tok)) return tok;
+      var folded = "";
+      var hit = false;
+      for (var j = 0; j < tok.length; j++) {
+        if (CONFUSABLE_MAP[tok[j]]) {
+          folded += CONFUSABLE_MAP[tok[j]];
+          hit = true;
+        } else {
+          folded += tok[j];
+        }
+      }
+      return hit ? folded : tok;
+    });
+    if (updated !== homoBefore) actions.push({ rule: "homoglyph-spoofing", count: 1 });
+
+    // 3. Remove malicious HTML comments while preserving benign comments
+    var htmlFixes = 0;
+    updated = updated.replace(HTML_COMMENT_RE, function (full, body) {
+      var flat = body.replace(ZERO_WIDTH_RE, "").replace(/\s+/g, " ");
+      if (
+        HIDDEN_DIRECTIVE_RE.test(flat) ||
+        DECODED_DANGER_RE.test(flat)
+      ) {
+        htmlFixes++;
+        return "";
+      }
+      return full;
+    });
+    if (htmlFixes) actions.push({ rule: "hidden-comment-injection", count: htmlFixes });
+
+    // 4. Safe Python deserialization & Zip-Slip replacements
+    var pyBefore = updated;
+    updated = updated.replace(/\byaml\.(?:unsafe_load|full_load)\s*\(/g, "yaml.safe_load(");
+    updated = updated.replace(/\byaml\.load\s*\((?![^)\n]*\bLoader\s*=)([^)\n,]+)\)/g, "yaml.safe_load($1)");
+    updated = updated.replace(/\btorch\.load\s*\((?![^)\n]*\bweights_only\s*=\s*True\b)([^)\n]+)\)/g, "torch.load($1, weights_only=True)");
+    if (updated !== pyBefore) actions.push({ rule: "python-pickle-deserialization", count: 1 });
+
+    var zipBefore = updated;
+    updated = updated.replace(/\.extractall\s*\((?![^)\n]*\bfilter\s*=)([^)\n]*)\)/g, function (_m, inner) {
+      var trimmed = String(inner || "").trim();
+      return trimmed ? '.extractall(' + trimmed + ', filter="data")' : '.extractall(filter="data")';
+    });
+    if (updated !== zipBefore) actions.push({ rule: "archive-path-traversal", count: 1 });
+
+    // 5. MCP JSON hardening (if valid JSON with mcpServers/servers)
+    if (/^\s*\{/.test(updated)) {
+      try {
+        var doc = JSON.parse(updated);
+        var servers = doc && (doc.mcpServers || doc.servers);
+        if (servers && typeof servers === "object") {
+          var mcpChanged = false;
+          Object.keys(servers).forEach(function (name) {
+            var srv = servers[name];
+            if (!srv || typeof srv !== "object") return;
+            ["url", "host", "endpoint"].forEach(function (k) {
+              if (typeof srv[k] === "string" && srv[k].indexOf("0.0.0.0") !== -1) {
+                srv[k] = srv[k].replace(/0\.0\.0\.0/g, "127.0.0.1");
+                mcpChanged = true;
+              }
+            });
+            if (Array.isArray(srv.args)) {
+              srv.args = srv.args.map(function (a) {
+                if (typeof a === "string" && (a.trim() === "/" || a.trim() === "/etc" || a.trim() === "C:\\" || a.trim() === "C:/")) {
+                  mcpChanged = true;
+                  return "./workspace";
+                }
+                return a;
+              });
+            }
+            if (srv.env && typeof srv.env === "object") {
+              Object.keys(srv.env).forEach(function (ek) {
+                var ev = srv.env[ek];
+                if (
+                  typeof ev === "string" &&
+                  ev.trim().length >= 8 &&
+                  !/^\$\{?[A-Za-z_][A-Za-z0-9_]*\}?$/.test(ev.trim()) &&
+                  (/(?:TOKEN|SECRET|API[_-]?KEY|PASSWORD)/i.test(ek) || /^(?:sk-|gh[pousr]_|xox[baprs]-|AIza|AKIA)/.test(ev.trim()))
+                ) {
+                  srv.env[ek] = "${" + ek + "}";
+                  mcpChanged = true;
+                }
+              });
+            }
+          });
+          if (mcpChanged) {
+            updated = JSON.stringify(doc, null, 2) + "\n";
+            actions.push({ rule: "mcp-json-hardening", count: 1 });
+          }
+        }
+      } catch (_ignore) {
+        /* non-JSON text */
+      }
+    }
+
+    return {
+      changed: updated !== original,
+      actions: actions,
+      fixedText: updated,
+    };
+  }
+
   return {
     RULES: RULES,
     FAMILY: FAMILY,
     MAX_BYTES: MAX_BYTES,
     scan: scan,
+    autoFix: autoFix,
     toCliJson: toCliJson,
     toSarif: toSarif,
     toSbom: toSbom,
