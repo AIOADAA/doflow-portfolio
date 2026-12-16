@@ -222,12 +222,12 @@
           </div>
 
           <div class="studio-gallery-grid" id="studio-gallery-grid">
-            <article class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/scanner_block.png" data-lightbox-title="skill-audit-guard v2.1.0 웹 스캐너" data-lightbox-caption="80/80 F1 1.000 · 중앙값 6.41ms · 드래그앤드롭 로컬 스캔 · GitHub SARIF 2.1.0 내보내기" data-lightbox-href="./scanner/">
+            <article class="gallery-tile" data-cat="sec" data-lightbox-src="./assets/showcase/scanner_block.png" data-lightbox-title="skill-audit-guard v4.3.0 웹 스캐너" data-lightbox-caption="70규칙 · 640/640 F1 1.000 · 1클릭 자동 정화(--autofix) · 180+15 PASS · SARIF 2.1.0 / CycloneDX 1.5" data-lightbox-href="./scanner/">
               <button type="button" class="gallery-img-wrap gallery-zoom-trigger" aria-label="AI 스킬 보안 스캐너 화면 크게 보기"><img src="./assets/showcase/scanner_block.png" alt="AI 스킬 보안 스캐너" loading="lazy" /></button>
               <div class="gallery-meta">
-                <em class="mono">SECURITY · MIT</em>
+                <em class="mono">SECURITY · MIT · V4.3.0</em>
                 <strong>AI 스킬 정적 보안 스캐너</strong>
-                <p class="gallery-desc">80/80 F1 1.000 · 악성 SKILL.md·MCP 6ms 로컬 차단</p>
+                <p class="gallery-desc">70규칙 · 640/640 F1 1.000 · 악성 SKILL.md·MCP 자동 정화</p>
                 <a href="./scanner/" class="gallery-open-link">웹 스캐너 열기 &rarr;</a>
               </div>
             </article>
@@ -247,7 +247,7 @@
               <div class="gallery-meta">
                 <em class="mono">SECURITY · SPEC</em>
                 <strong>화이트박스 보안 아키텍처</strong>
-                <p class="gallery-desc">비루트·Read-Only 격리 설계 &amp; 80/80 벤치마크 리포트</p>
+                <p class="gallery-desc">비루트·Read-Only 격리 설계 &amp; 이중 계층 보안 아키텍처</p>
                 <a href="./security/" class="gallery-open-link">설계 문서 보기 &rarr;</a>
               </div>
             </article>
@@ -337,13 +337,14 @@
               <span class="track-tag" data-i18n="tb.tag">TRACK B · 개발자 · 채용 담당자</span>
               <h2 class="track-title" data-i18n="tb.title">보안 설계·오픈소스를 보는 개발자·채용 담당자</h2>
               <p class="track-desc" data-i18n="tb.desc">
-                DoFlow v4.1의 비루트·Read-Only 컨테이너 하드닝 문서, skill-audit-guard v2.1.0 웹 스캐너(SARIF 2.1.0),
-                로컬 퍼스트 CTF 보안 워크벤치와 오픈소스 저장소를 바로 검증할 수 있습니다.
+                DoFlow v4.1의 비루트·Read-Only 컨테이너 하드닝 문서, skill-audit-guard v4.3.0 웹 스캐너(자동 정화·SARIF 2.1.0),
+                실행 중 MCP stdio 보안 프록시 시뮬레이터(mcp-runtime-guard v0.1.0), CTF 워크벤치를 바로 검증할 수 있습니다.
               </p>
             </div>
             <div class="track-links">
-              <a href="./security/" class="btn btn-primary" data-i18n="tb.l1">화이트박스 설계</a>
-              <a href="./scanner/" class="btn btn-outline" data-i18n="tb.l2">스킬 스캐너</a>
+              <a href="./scanner/" class="btn btn-primary" data-i18n="tb.l2">스킬 스캐너</a>
+              <a href="./mcp-runtime/" class="btn btn-outline">MCP 런타임 가드</a>
+              <a href="./security/" class="btn btn-outline" data-i18n="tb.l1">화이트박스 설계</a>
               <a href="./workbench/" class="btn btn-outline" data-i18n="tb.l3">CTF 워크벤치</a>
               <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-config-href="github">GitHub</a>
             </div>
@@ -359,7 +360,7 @@
           <p class="eyebrow" data-i18n="metrics.eyebrow">01 · 실측 엔지니어링 성과</p>
           <h2 class="h2" data-i18n="metrics.title">벤치마크로 검증한 보안 정확도와 경량 운영 설계</h2>
           <p class="lead" data-i18n="metrics.lead">
-            skill-audit-guard v4.0.0(60규칙)의 500케이스 스위트·야생 11모노레포(244번들) 실증·3개 라이브 LLM 비교(37케이스, κ=0.584, 1,150× 속도 우위) 결과입니다. <a href="./research/" style="color:var(--accent);font-weight:600;text-decoration:underline;">연구 리포트 →</a> · <a href="./mcp-inspector/" style="color:var(--accent);font-weight:600;text-decoration:underline;">MCP 비주얼 인스펙터 →</a>
+            skill-audit-guard v4.3.0(70규칙 · 640/640 · 180+15 PASS · --autofix)과 mcp-runtime-guard v0.1.0(stdio 프록시 · 55 PASS)의 이중 계층 보안 실증 결과입니다. <a href="./research/" style="color:var(--accent);font-weight:600;text-decoration:underline;">연구 리포트 →</a> · <a href="./mcp-runtime/" style="color:var(--accent);font-weight:600;text-decoration:underline;">MCP 런타임 가드 →</a> · <a href="./mcp-inspector/" style="color:var(--accent);font-weight:600;text-decoration:underline;">MCP 인스펙터 →</a>
           </p>
         </div>
 
@@ -382,7 +383,7 @@
               </div>
               <div class="eng-kpi">
                 <strong class="eng-kpi-val">244 Wild</strong>
-                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">11개 공개 벤더 모노레포 · 160 PASS</span>
+                <span class="eng-kpi-lbl" data-i18n="m1.k3.lbl">11개 공개 벤더 모노레포 · 180+15 PASS</span>
               </div>
             </div>
 
@@ -392,12 +393,12 @@
                 <dd data-i18n-html="m1.r1.v"><code>python_ast.py</code> + <code>mcp_scanner.py</code> + <code>supply_chain.py</code> + <code>shell_and_js.py</code>($IFS·파이프 난독화·JS 유출·Cron) + <code>bundle_graph.py</code>(다중 파일 킬체인)</dd>
               </div>
               <div class="eng-spec-row">
-                <dt data-i18n="m1.r2.k">v4.0.0 기능</dt>
-                <dd data-i18n-html="m1.r2.v">CycloneDX 1.5 SBOM(<code>--format cyclonedx</code>) · 수정 플랜(<code>--format fix-plan</code>) · 원클릭 MCP 설치(<code>--install-mcp</code>) · MCP 서버 5도구</dd>
+                <dt data-i18n="m1.r2.k">v4.3.0 + 런타임</dt>
+                <dd data-i18n-html="m1.r2.v">결정적 자동 정화(<code>--autofix</code>) · 6도구 MCP 서버 · <code>mcp-runtime-guard v0.1.0</code>(SHA-256 러그풀 차단·55 PASS) 연동</dd>
               </div>
               <div class="eng-spec-row">
                 <dt data-i18n="m1.r3.k">리포터·생태계</dt>
-                <dd data-i18n-html="m1.r3.v">8종 리포터(<code>json</code>·<code>sarif(2.1.0)</code>·<code>sbom</code>·<code>badge-svg</code>·<code>github-comment</code>·<code>markdown</code>·<code>html</code>·<code>text</code>), OWASP LLM/MCP &amp; CWE, GitHub Action</dd>
+                <dd data-i18n-html="m1.r3.v">11종 리포터(<code>json</code>·<code>sarif(2.1.0)</code>·<code>cyclonedx</code>·<code>sbom</code>·<code>fix-plan</code>·<code>diff</code>·<code>badge-svg</code>·<code>github-comment</code>·<code>markdown</code>·<code>html</code>·<code>text</code>), OWASP LLM/MCP &amp; CWE</dd>
               </div>
             </dl>
           </article>
@@ -773,15 +774,15 @@
             <dl class="case-specs">
               <div>
                 <dt class="label" data-i18n="p2.s1.k">출력·매핑</dt>
-                <dd data-i18n-html="p2.s1.v">5종 리포터(<code>text</code>·<code>json</code>·<code>sarif(2.1.0)</code>·<code>markdown</code>·<code>html</code>) + OWASP LLM Top 10 &amp; CWE 매핑</dd>
+                <dd data-i18n-html="p2.s1.v">11종 리포터(<code>text</code>·<code>json</code>·<code>sarif(2.1.0)</code>·<code>cyclonedx</code>·<code>fix-plan</code>·<code>diff</code>·<code>html</code> 등) + OWASP LLM/MCP &amp; CWE 매핑</dd>
               </div>
               <div>
-                <dt class="label" data-i18n="p2.s2.k">v2.1.0 실측</dt>
-                <dd data-i18n="p2.s2.v">80케이스 적대적 벤치마크 80/80(P/R/F1 1.000) · 중앙값 6.41ms · 74 PASS + 15 subtests</dd>
+                <dt class="label" data-i18n="p2.s2.k">v4.3.0 실측</dt>
+                <dd data-i18n="p2.s2.v">70규칙 · 640/640 회귀 스위트(F1 1.000) · 180 PASS + 15 subtests · 야생 244번들 검증 + mcp-runtime-guard 55 PASS</dd>
               </div>
               <div>
                 <dt class="label" data-i18n="p2.s3.k">확장 기능</dt>
-                <dd data-i18n-html="p2.s3.v">AST 오염 추적 + MCP 스캐너(<code>--mode auto|skill|mcp</code>) · Suppression/Baseline · <code>--git-diff</code> · SHA-256 자동 릴리스</dd>
+                <dd data-i18n-html="p2.s3.v">5대 심층 분석기 + 결정적 <code>--autofix</code> + 6도구 MCP 서버 + 런타임 stdio 프록시(<code>mcp-runtime-guard</code>) 이중 계층 결합</dd>
               </div>
             </dl>
 

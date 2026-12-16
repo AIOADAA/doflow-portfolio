@@ -429,5 +429,17 @@
     selectScenario("benign");
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", init);
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      canonicalString,
+      hasDuplicateKeys,
+      sanitizeNode,
+      stableJson,
+      BASELINE_TOOLS,
+      SCENARIOS
+    };
+  }
 })();
