@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP 런타임 가드 시뮬레이터 — DoFlow mcp-runtime-guard v0.1.0</title>
+  <meta
+    name="description"
+    content="MCP stdio JSON-RPC 양방향 보안 프록시(mcp-runtime-guard v0.1.0, MIT, 런타임 의존성 0, 55 테스트 통과)를 브라우저에서 실시간 체험합니다. SHA-256 도구 스키마 러그풀 차단, 이중 인코딩 경로 이탈, 시크릿 마스킹·차단, 셸 메타문자 방어와 무민감정보 JSONL 감사 로그를 검증하세요."
+  />
+  <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/mcp-runtime/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MCP Runtime Guard Interactive Simulator — DoFlow Dual-Layer Agent Security" />
+  <meta property="og:description" content="Simulate bidirectional MCP stdio JSON-RPC defense: SHA-256 tool schema rug-pull detection, NFKC+unquote path traversal blocking, secret masking, shell injection guard, and content-free JSONL audit logs." />
+  <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./runtime.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="DoFlow 홈">
+        <span class="brand-mark" aria-hidden="true">DF</span>
+        <span class="brand-text">
+          <strong>DoFlow</strong>
+          <span class="brand-sub" data-rt="hdr.sub">MCP 런타임 가드</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="사이트 이동">
+        <a href="../" data-rt="nav.home">포트폴리오</a>
+        <a href="../scanner/" data-rt="nav.scanner">스킬 스캐너</a>
+        <a href="../mcp-inspector/" data-rt="nav.inspector">MCP 인스펙터</a>
+        <a href="./" aria-current="page" data-rt="nav.runtime">MCP 런타임 가드</a>
+        <a href="../research/" data-rt="nav.research">연구 리포트</a>
+      </nav>
+      <button type="button" class="btn btn-outline" id="btn-lang">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="rt-hero">
+      <div class="container rt-hero-grid">
+        <div>
+          <p class="eyebrow mono">DUAL-LAYER AGENT SECURITY // LAYER 2 · MCP-RUNTIME-GUARD V0.1.0</p>
+          <h1 class="display" data-rt="hero.title">MCP 런타임 stdio 보안 프록시 시뮬레이터</h1>
+          <p class="lead" data-rt="hero.lead">
+            <strong>Layer 1(<code>skill-audit-guard v4.3.0</code>)</strong>이 설치 전 70개 정적 규칙으로 악성 스킬과 설정을 걸러낸다면,
+            <strong>Layer 2(<code>mcp-runtime-guard v0.1.0</code>)</strong>는 실행 중 클라이언트와 MCP 서버 사이의 모든 <code>stdio JSON-RPC 2.0</code> 트래픽을 양방향 감시합니다.
+            SHA-256 도구 스키마 러그풀, 이중 인코딩 경로 이탈, 시크릿 유출, 셸 메타문자 주입을 브라우저에서 직접 테스트해 보세요.
+          </p>
+        </div>
+        <dl class="facts">
+          <div class="facts-row"><dt class="label" data-rt="fact.1k">런타임 의존성</dt><dd class="mono">0 External Deps (Python stdlib · MIT)</dd></div>
+          <div class="facts-row"><dt class="label" data-rt="fact.2k">검증 스위트</dt><dd class="mono">55 pytest PASS · Ruff 0 · Wheel Verified</dd></div>
+          <div class="facts-row"><dt class="label" data-rt="fact.3k">이중 계층 결합</dt><dd class="mono">skill-audit-guard v4.3.0 + mcp-runtime-guard v0.1.0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="rt-arch" aria-label="이중 계층 방어 파이프라인">
+      <div class="container">
+        <div class="pipeline-strip" id="pipeline-strip" data-state="ALLOW">
+          <div class="pipe-node">
+            <span class="mono pipe-tag">CLIENT</span>
+            <strong data-rt="pipe.client">AI 에이전트 (Claude · Codex · Cursor)</strong>
+            <span class="pipe-sub mono">JSON-RPC 2.0 Request</span>
+          </div>
+          <div class="pipe-arrow mono" aria-hidden="true">⇄</div>
+          <div class="pipe-node pipe-guard" id="pipe-guard">
+            <span class="mono pipe-tag">LAYER 2 · PROXY</span>
+            <strong>mcp-runtime-guard v0.1.0</strong>
+            <span class="pipe-sub mono" id="pipe-status-text">ALLOW · Policy Verified</span>
+          </div>
+          <div class="pipe-arrow mono" aria-hidden="true">⇄</div>
+          <div class="pipe-node">
+            <span class="mono pipe-tag">UPSTREAM</span>
+            <strong data-rt="pipe.server">로컬 MCP 서버 (stdio)</strong>
+            <span class="pipe-sub mono">tools/list · tools/call</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rt-work" aria-label="실시간 프록시 시뮬레이터">
+      <div class="container">
+        <div class="rt-controls-row">
+          <div class="preset-bar" role="group" aria-label="시나리오 선택">
+            <button type="button" class="preset-btn" data-scenario="benign" aria-pressed="true">01 정상 호출 (ALLOW)</button>
+            <button type="button" class="preset-btn" data-scenario="rugpull" aria-pressed="false">02 스키마 러그풀 (DENY)</button>
+            <button type="button" class="preset-btn" data-scenario="traversal" aria-pressed="false">03 이중 인코딩 경로 이탈 (DENY)</button>
+            <button type="button" class="preset-btn" data-scenario="secret" aria-pressed="false">04 응답 시크릿 유출 (BLOCK/MASK)</button>
+            <button type="button" class="preset-btn" data-scenario="shell" aria-pressed="false">05 셸 메타문자 주입 (DENY)</button>
+            <button type="button" class="preset-btn" data-scenario="dupkey" aria-pressed="false">06 중복 JSON 키 밀반입 (DENY)</button>
+          </div>
+          <div class="mode-switch" role="group" aria-label="시크릿 처리 정책">
+            <span class="label" data-rt="mode.label">응답 시크릿 정책</span>
+            <button type="button" class="mode-btn is-active" data-mode="block" aria-pressed="true">BLOCK</button>
+            <button type="button" class="mode-btn" data-mode="mask" aria-pressed="false">MASK ([REDACTED])</button>
+          </div>
+        </div>
+
+        <div class="rt-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <label class="label" for="rpc-input" data-rt="lbl.input">JSON-RPC 2.0 프레임 입력 (직접 수정 후 실행 가능)</label>
+              <span class="mono status-chip" id="dir-badge">client → server</span>
+            </div>
+            <p class="scenario-desc" id="scenario-desc"></p>
+            <textarea id="rpc-input" class="rt-textarea mono" rows="15" spellcheck="false" aria-label="JSON-RPC 프레임 입력"></textarea>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="btn-run" data-rt="btn.run">프록시 정책 평가 실행</button>
+              <button type="button" class="btn btn-outline" id="btn-reset-baseline" data-rt="btn.pin">현재 스키마 SHA-256 고정</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="summary-bar" id="verdict-bar" data-verdict="ALLOW">
+              <div>
+                <p class="eyebrow mono" style="margin:0;">RUNTIME PROXY DECISION</p>
+                <p class="verdict-big mono" id="verdict-title">ALLOW · Forwarded</p>
+              </div>
+              <div class="summary-nums mono">
+                <span>Reason <strong id="reason-val">ok</strong></span>
+                <span>Mode <strong id="mode-val">BLOCK</strong></span>
+              </div>
+            </div>
+
+            <div class="hash-box" id="hash-box">
+              <div class="hash-row">
+                <span class="label">Pinned Baseline SHA-256</span>
+                <code class="mono" id="hash-baseline">—</code>
+              </div>
+              <div class="hash-row">
+                <span class="label">Observed Schema SHA-256</span>
+                <code class="mono" id="hash-observed">—</code>
+              </div>
+            </div>
+
+            <h2 class="label" style="margin:1rem 0 0.45rem;" data-rt="lbl.output">프록시 출력 (클라이언트/서버 전달 프레임)</h2>
+            <pre id="rpc-output" class="code-pre mono"></pre>
+
+            <div class="panel-head" style="margin-top:1rem;">
+              <h2 class="label" style="margin:0;" data-rt="lbl.audit">무민감정보 JSONL 감사 로그 (Content-Free Audit Trail)</h2>
+              <div style="display:flex;gap:0.4rem;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-copy-log">JSONL 복사</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-clear-log">초기화</button>
+              </div>
+            </div>
+            <pre id="audit-log" class="code-pre mono audit-pre"></pre>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-head">
+            <h2 class="label" style="margin:0;" data-rt="lbl.cli">실제 로컬 실행 명령어 (Claude Desktop · Cursor · Codex 래핑)</h2>
+            <span class="mono" style="font-size:0.78rem;color:var(--muted,#57534e);">Python 3.12+ · 0 External Dependencies</span>
+          </div>
+          <pre class="code-pre mono"># 1. Wheel 오프라인 설치 (외부 런타임 의존성 0)
+pip install mcp_runtime_guard-0.1.0-py3-none-any.whl
+
+# 2. 기존 MCP 서버를 stdio 프록시로 감싸기 (SHA-256 기준선 + JSONL 감사 로그)
+mcp-runtime-guard --baseline ./mcp_baseline.sha256.json --audit-log ./mcp_audit.jsonl -- python my_mcp_server.py
+
+# 3. 응답 시크릿은 차단이 아닌 [REDACTED] 마스킹 모드로 실행
+mcp-runtime-guard --mask-secrets --baseline ./mcp_baseline.sha256.json -- npx -y @modelcontextprotocol/server-filesystem ./workspace</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">DoFlow Studio · Dual-Layer Security: skill-audit-guard v4.3.0 (180+15 tests) + mcp-runtime-guard v0.1.0 (55 tests)</p>
+      <p><a href="../">← 포트폴리오 홈</a> · <a href="../scanner/">스킬 스캐너</a> · <a href="../mcp-inspector/">MCP 인스펙터</a> · <a href="../research/">연구 리포트</a></p>
+    </div>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="./runtime.js"></script>
+</body>
+</html>

@@ -1,8 +1,13 @@
 {
   "schema": "doflow-public-status/v1",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "studio": "DoFlow Studio (AIOADAA)",
   "author": "Dohyeon Kim — Information Security, Chosun University",
+  "dual_layer_security_stack": {
+    "layer_1_pre_install": "skill-audit-guard v4.3.0 (Static Audit & Deterministic Auto-Fix)",
+    "layer_2_runtime_proxy": "mcp-runtime-guard v0.1.0 (Bidirectional stdio JSON-RPC Guard)",
+    "combined_tests": "235 pytest PASS + 15 subtests (0 runtime dependencies, Ruff 0 errors)"
+  },
   "open_source": {
     "name": "skill-audit-guard",
     "version": "4.3.0",
@@ -33,12 +38,12 @@
       "generate_fix_plan",
       "autofix_skill_text"
     ],
-    "unit_tests": "160 PASS + 15 subtests",
+    "unit_tests": "180 PASS + 15 subtests",
     "labeled_benchmark_suites": {
       "total_cases": 640,
       "matched": 640,
       "f1": 1.0,
-      "note": "Self-constructed regression benchmark fixtures; see technical report for wild empirical studies."
+      "note": "Self-constructed regression benchmark fixtures plus 20 boundary-contract hardening tests; see technical report for wild empirical studies."
     },
     "empirical_studies": {
       "public_vendor_monorepos": 11,
@@ -58,9 +63,27 @@
       }
     }
   },
+  "mcp_runtime_guard": {
+    "name": "mcp-runtime-guard",
+    "version": "0.1.0",
+    "license": "MIT",
+    "runtime_dependencies": 0,
+    "transport": "MCP stdio JSON-RPC 2.0 bidirectional proxy",
+    "controls": [
+      "Persistent SHA-256 tool description & inputSchema baseline pinning (rug-pull detection)",
+      "3-pass NFKC + URL-unquote path traversal blocking",
+      "Strict duplicate JSON key smuggling rejection",
+      "Shell metacharacter guard on command/shell/script/args fields",
+      "Secret leak BLOCK or [REDACTED] MASK modes",
+      "Content-free JSONL operational audit log"
+    ],
+    "unit_tests": "55 PASS",
+    "python_verified": "3.12 (offline wheel verified)"
+  },
   "live_tools": {
     "home": "https://aioadaa.github.io/doflow-portfolio/",
     "scanner_46_rules_autofix": "https://aioadaa.github.io/doflow-portfolio/scanner/",
+    "mcp_runtime_guard_simulator": "https://aioadaa.github.io/doflow-portfolio/mcp-runtime/",
     "mcp_visual_inspector": "https://aioadaa.github.io/doflow-portfolio/mcp-inspector/",
     "research_lab": "https://aioadaa.github.io/doflow-portfolio/research/",
     "ctf_workbench": "https://aioadaa.github.io/doflow-portfolio/workbench/",
