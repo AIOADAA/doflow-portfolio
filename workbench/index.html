@@ -54,6 +54,10 @@
           <span class="mono kbd-hint">3</span>
           <span>체크리스트 · 오답노트</span>
         </button>
+        <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod-tab="wargame" id="tab-wargame">
+          <span class="mono kbd-hint">4</span>
+          <span>실전 CTF 워게임</span>
+        </button>
       </nav>
 
       <div class="header-right">
@@ -376,12 +380,102 @@
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         MODULE 4: INTERACTIVE AI & WEB SECURITY CTF WARGAME (8 CHALLENGES)
+         ==================================================================== -->
+    <section id="mod-wargame" class="mod-panel" role="tabpanel" aria-labelledby="tab-wargame" data-mod-panel="wargame" hidden>
+      <div class="mod-head">
+        <div>
+          <p class="eyebrow mono">MODULE 04 // INTERACTIVE AI &amp; WEB SECURITY WARGAME</p>
+          <h1>실전 AI·웹 보안 CTF 워게임 (8문제 · SHA-256 검증)</h1>
+        </div>
+        <div class="inline-actions">
+          <span class="wg-rank-badge mono" id="wg-rank">UNRANKED</span>
+          <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-reset">진행 초기화</button>
+        </div>
+      </div>
+
+      <div class="wg-scorebar panel block-gap" aria-label="워게임 진행 현황">
+        <div class="wg-stat">
+          <span class="mono meta-dim">SOLVED</span>
+          <strong class="mono" id="wg-solved-count">0 / 8</strong>
+        </div>
+        <div class="wg-stat">
+          <span class="mono meta-dim">SCORE</span>
+          <strong class="mono" id="wg-points">0 / 1,000 pts</strong>
+        </div>
+        <div class="wg-progress-wrap" aria-label="완료율">
+          <div class="wg-progress-track">
+            <div class="wg-progress-fill" id="wg-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wg-grid">
+        <aside class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">CHALLENGE BOARD (8)</span>
+          </div>
+          <ul class="wg-list" id="wg-list" role="listbox" aria-label="CTF 문제 목록"></ul>
+        </aside>
+
+        <div class="panel wg-detail" id="wg-detail">
+          <div class="panel-head">
+            <span class="mono panel-tag" id="wg-ch-meta">CH-01 · EASY · 100 PTS</span>
+            <span class="mono wg-status-pill" id="wg-ch-status">UNSOLVED</span>
+          </div>
+
+          <h2 class="wg-ch-title" id="wg-ch-title">문제를 선택하세요</h2>
+          <p class="wg-ch-prompt" id="wg-ch-prompt"></p>
+
+          <div class="wg-artifact-head">
+            <span class="field-label mono">CHALLENGE ARTIFACT</span>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-copy">아티팩트 복사</button>
+              <button type="button" class="btn btn-sm btn-primary mono" id="btn-wg-send">파이프라인으로 보내기 &rarr;</button>
+            </div>
+          </div>
+          <pre class="code-out code-sm mono" id="wg-ch-artifact" tabindex="0"></pre>
+
+          <form class="wg-flag-form" id="wg-flag-form">
+            <label class="field-label mono" for="wg-flag-input">FLAG SUBMISSION (SHA-256 VERIFIED)</label>
+            <div class="wg-flag-row">
+              <input
+                id="wg-flag-input"
+                type="text"
+                class="field-input mono"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="DoFlow{...}"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="btn-wg-submit">플래그 제출</button>
+            </div>
+            <p class="wg-feedback mono" id="wg-feedback" aria-live="polite"></p>
+          </form>
+
+          <div class="wg-hints">
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-hint1">힌트 1 보기</button>
+              <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-hint2">힌트 2 보기</button>
+            </div>
+            <p class="wg-hint-box" id="wg-hint-box" hidden></p>
+          </div>
+
+          <div class="wg-writeup" id="wg-writeup" hidden>
+            <span class="mono panel-tag">SECURITY WRITEUP (SOLVED UNLOCKED)</span>
+            <p id="wg-writeup-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="wb-footer">
     <div class="container footer-inner mono">
       <span>DoFlow CTF &amp; Security Workbench · 100% Browser LocalStorage</span>
-      <span>Shortcuts: Alt+1/2/3 Modules · Ctrl+Enter Run · Alt+T Theme</span>
+      <span>Shortcuts: Alt+1/2/3/4 Modules · Ctrl+Enter Run · Alt+T Theme</span>
     </div>
   </footer>
 

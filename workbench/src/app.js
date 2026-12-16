@@ -10,9 +10,11 @@ import {
   exportDatabaseJson,
   importDatabaseJson,
 } from "./core/writeup.js";
+import { WARGAME_CHALLENGES, verifyChallengeFlag, computeWargameRank } from "./core/wargame.js";
 
 const STORAGE_THEME = "doflow_ctf_theme";
 const STORAGE_WRITEUPS = "doflow_ctf_writeups_v1";
+const STORAGE_WARGAME = "doflow_ctf_wargame_v1";
 
 const $ = (id) => document.getElementById(id);
 
@@ -68,6 +70,7 @@ function initThemeAndNav() {
       if (e.key === "1") { e.preventDefault(); switchMod("pipeline"); }
       if (e.key === "2") { e.preventDefault(); switchMod("calc"); }
       if (e.key === "3") { e.preventDefault(); switchMod("writeup"); }
+      if (e.key === "4") { e.preventDefault(); switchMod("wargame"); }
       if (e.key.toLowerCase() === "t") {
         e.preventDefault();
         const cur = document.documentElement.getAttribute("data-theme");
@@ -799,8 +802,193 @@ function initWriteupModule() {
   renderWriteupList();
 }
 
+/* ==========================================================================
+   MODULE 4: Interactive AI & Web Security CTF Wargame (SHA-256 Verified)
+   ========================================================================== */
+function initWargameModule() {
+  const listEl = $("wg-list");
+  if (!listEl) return;
+
+  let solved = new Set();
+  try {
+    const raw = localStorage.getItem(STORAGE_WARGAME);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) solved = new Set(arr.filter((x) => typeof x === "string"));
+    }
+  } catch (_) {
+    // ignore
+  }
+
+  let activeId = WARGAME_CHALLENGES[0].id;
+
+  function persistSolved() {
+    try {
+      localStorage.setItem(STORAGE_WARGAME, JSON.stringify(Array.from(solved)));
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function switchTab(modId) {
+    const btn = document.querySelector(`[data-mod-tab="${modId}"]`);
+    if (btn) btn.click();
+  }
+
+  function renderScoreboard() {
+    const stats = computeWargameRank(solved);
+    $("wg-solved-count").textContent = `${stats.solvedCount} / ${stats.totalCount}`;
+    $("wg-points").textContent = `${stats.points.toLocaleString()} / ${stats.totalPoints.toLocaleString()} pts`;
+    $("wg-rank").textContent = stats.rank;
+    const pct = Math.round((stats.points / stats.totalPoints) * 100);
+    $("wg-progress-fill").style.width = `${pct}%`;
+  }
+
+  function renderList() {
+    listEl.replaceChildren();
+    for (const ch of WARGAME_CHALLENGES) {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wg-item";
+      if (ch.id === activeId) btn.classList.add("is-active");
+      if (solved.has(ch.id)) btn.classList.add("is-solved");
+      btn.setAttribute("data-wg-id", ch.id);
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", ch.id === activeId ? "true" : "false");
+
+      const top = document.createElement("div");
+      top.className = "wg-item-top mono";
+      const codeSpan = document.createElement("span");
+      codeSpan.textContent = `${ch.code} · ${ch.difficulty}`;
+      const ptsSpan = document.createElement("span");
+      ptsSpan.textContent = solved.has(ch.id) ? `SOLVED (${ch.points})` : `${ch.points} pts`;
+      top.append(codeSpan, ptsSpan);
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "wg-item-title";
+      titleDiv.textContent = ch.title;
+
+      btn.append(top, titleDiv);
+      btn.addEventListener("click", () => {
+        activeId = ch.id;
+        renderList();
+        renderDetail();
+      });
+      li.appendChild(btn);
+      listEl.appendChild(li);
+    }
+  }
+
+  function renderDetail() {
+    const ch = WARGAME_CHALLENGES.find((c) => c.id === activeId) || WARGAME_CHALLENGES[0];
+    const isSolved = solved.has(ch.id);
+    $("wg-ch-meta").textContent = `${ch.code} · ${ch.category} · ${ch.difficulty} · ${ch.points} PTS`;
+    const pill = $("wg-ch-status");
+    pill.textContent = isSolved ? "SOLVED" : "UNSOLVED";
+    pill.classList.toggle("is-solved", isSolved);
+    $("wg-ch-title").textContent = ch.title;
+    $("wg-ch-prompt").textContent = ch.prompt;
+    $("wg-ch-artifact").textContent = ch.artifact;
+    $("btn-wg-send").textContent =
+      ch.sendTarget === "jwt" ? "JWT 점검기로 보내기 →" : "파이프라인으로 보내기 →";
+    $("wg-flag-input").value = "";
+    $("wg-feedback").textContent = isSolved ? "이미 해결한 문제입니다. 아래 해설을 확인하세요." : "";
+    $("wg-feedback").className = isSolved ? "wg-feedback mono is-ok" : "wg-feedback mono";
+    const hintBox = $("wg-hint-box");
+    hintBox.hidden = true;
+    hintBox.textContent = "";
+    const wu = $("wg-writeup");
+    wu.hidden = !isSolved;
+    $("wg-writeup-text").textContent = ch.writeup;
+  }
+
+  $("btn-wg-copy").addEventListener("click", async () => {
+    const ch = WARGAME_CHALLENGES.find((c) => c.id === activeId);
+    if (!ch) return;
+    const ok = await copyText(ch.sendPayload);
+    $("btn-wg-copy").textContent = ok ? "복사 완료" : "복사 실패";
+    setTimeout(() => {
+      $("btn-wg-copy").textContent = "아티팩트 복사";
+    }, 1500);
+  });
+
+  $("btn-wg-send").addEventListener("click", () => {
+    const ch = WARGAME_CHALLENGES.find((c) => c.id === activeId);
+    if (!ch) return;
+    if (ch.sendTarget === "jwt") {
+      const jwtInput = $("jwt-input");
+      if (jwtInput) {
+        jwtInput.value = ch.sendPayload;
+        jwtInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      switchTab("calc");
+    } else {
+      const pipeInput = $("pipe-input");
+      if (pipeInput) {
+        pipeInput.value = ch.sendPayload;
+        pipeInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      switchTab("pipeline");
+    }
+  });
+
+  $("btn-wg-hint1").addEventListener("click", () => {
+    const ch = WARGAME_CHALLENGES.find((c) => c.id === activeId);
+    if (!ch) return;
+    const box = $("wg-hint-box");
+    box.textContent = ch.hints[0] || "";
+    box.hidden = false;
+  });
+
+  $("btn-wg-hint2").addEventListener("click", () => {
+    const ch = WARGAME_CHALLENGES.find((c) => c.id === activeId);
+    if (!ch) return;
+    const box = $("wg-hint-box");
+    box.textContent = ch.hints[1] || ch.hints[0] || "";
+    box.hidden = false;
+  });
+
+  $("wg-flag-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = $("wg-flag-input");
+    const fb = $("wg-feedback");
+    try {
+      const res = await verifyChallengeFlag(activeId, input.value);
+      if (res.ok) {
+        solved.add(activeId);
+        persistSolved();
+        renderScoreboard();
+        renderList();
+        renderDetail();
+        fb.textContent = `정답입니다! +${res.challenge.points} pts 획득 (SHA-256 일치 · 해설 잠금 해제)`;
+        fb.className = "wg-feedback mono is-ok";
+      } else {
+        fb.textContent = "오답입니다. 플래그 형식(DoFlow{...})과 대소문자를 확인하세요.";
+        fb.className = "wg-feedback mono is-err";
+      }
+    } catch (err) {
+      fb.textContent = `검증 오류: ${err && err.message ? err.message : String(err)}`;
+      fb.className = "wg-feedback mono is-err";
+    }
+  });
+
+  $("btn-wg-reset").addEventListener("click", () => {
+    solved.clear();
+    persistSolved();
+    renderScoreboard();
+    renderList();
+    renderDetail();
+  });
+
+  renderScoreboard();
+  renderList();
+  renderDetail();
+}
+
 /* Boot */
 initThemeAndNav();
 initPipelineModule();
 initCalcModule();
 initWriteupModule();
+initWargameModule();

@@ -857,3 +857,221 @@ ul, ol {
     gap: 2px;
   }
 }
+
+
+/* ==========================================================================
+   MODULE 4: Interactive CTF Wargame Arena (.wg-*)
+   ========================================================================== */
+.wg-scorebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.wg-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wg-stat strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.wg-progress-wrap {
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+
+.wg-progress-track {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.wg-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 240ms ease;
+}
+
+.wg-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.wg-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.wg-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wg-item {
+  width: 100%;
+  min-height: var(--touch);
+  text-align: left;
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--surface-alt);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.wg-item:hover {
+  border-color: var(--rule-strong);
+}
+
+.wg-item.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.wg-item.is-solved .wg-item-top span:last-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wg-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.wg-item-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wg-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.wg-status-pill {
+  font-size: 0.74rem;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-muted);
+}
+
+.wg-status-pill.is-solved {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wg-ch-title {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.wg-ch-prompt {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+.wg-artifact-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.wg-flag-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wg-flag-row {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.wg-flag-row .field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wg-feedback {
+  font-size: 0.82rem;
+  min-height: 1.2em;
+}
+
+.wg-feedback.is-ok {
+  color: var(--accent);
+}
+
+.wg-feedback.is-err {
+  color: var(--crit-fg);
+}
+
+.wg-hints {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wg-hint-box {
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.wg-writeup {
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wg-writeup p {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .wg-grid {
+    grid-template-columns: 1fr;
+  }
+  .wg-flag-row {
+    flex-direction: column;
+  }
+}
