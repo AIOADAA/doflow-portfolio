@@ -6,7 +6,25 @@
   "dual_layer_security_stack": {
     "layer_1_pre_install": "skill-audit-guard v4.3.0 (Static Audit & Deterministic Auto-Fix)",
     "layer_2_runtime_proxy": "mcp-runtime-guard v0.1.0 (Bidirectional stdio JSON-RPC Guard)",
-    "combined_tests": "235 pytest PASS + 15 subtests (0 runtime dependencies, Ruff 0 errors)"
+    "combined_tests": "235 pytest PASS + 15 subtests (0 runtime dependencies, Ruff 0 errors)",
+    "flow": [
+      {
+        "stage": "pre-install",
+        "tool": "skill-audit-guard",
+        "tests": 180,
+        "subtests": 15,
+        "web_rules": 46,
+        "route": "scanner/"
+      },
+      {
+        "stage": "runtime",
+        "tool": "mcp-runtime-guard",
+        "tests": 55,
+        "transport": "client <-> stdio proxy <-> server",
+        "route": "mcp-runtime/"
+      }
+    ],
+    "case_study": "docs/DUAL_LAYER_AGENT_SECURITY.md"
   },
   "open_source": {
     "name": "skill-audit-guard",
@@ -51,7 +69,11 @@
       "internal_production_skills": 73,
       "live_multimodel_llm_study": {
         "cases_paired": 37,
-        "models": ["openai/gpt-oss-20b", "gemini-flash-lite-latest", "recursive/flint-v1.1:free"],
+        "models": [
+          "openai/gpt-oss-20b",
+          "gemini-flash-lite-latest",
+          "recursive/flint-v1.1:free"
+        ],
         "static_recall": 1.0,
         "static_f1": 0.976,
         "static_median_ms": 0.66,
@@ -70,11 +92,11 @@
     "runtime_dependencies": 0,
     "transport": "MCP stdio JSON-RPC 2.0 bidirectional proxy",
     "controls": [
-      "Persistent SHA-256 tool description & inputSchema baseline pinning (rug-pull detection)",
+      "Persistent SHA-256 full tool definition baseline pinning (rug-pull detection)",
       "3-pass NFKC + URL-unquote path traversal blocking",
       "Strict duplicate JSON key smuggling rejection",
       "Shell metacharacter guard on command/shell/script/args fields",
-      "Secret leak BLOCK or [REDACTED] MASK modes",
+      "Secret blocking with optional [REDACTED] masking of tools/call argument values",
       "Content-free JSONL operational audit log"
     ],
     "unit_tests": "55 PASS",

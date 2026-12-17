@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="./research.css" />
+  <link rel="stylesheet" href="../assets/dual.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -58,11 +59,7 @@
           <div>
             <p class="eyebrow mono" data-r="hero.eyebrow">EMPIRICAL AI SECURITY RESEARCH // V4.3.0</p>
             <h1 class="res-title" data-r="hero.title">서드파티 AI 에이전트 스킬·MCP의 프롬프트 인젝션 및 공급망 위험 실측 연구</h1>
-            <p class="lead" data-r="hero.lead">
-              후보 코드를 단 한 줄도 실행하지 않는 오프라인 심층 정적 감사기(<code>skill-audit-guard v4.3.0</code>, 70개 내장 규칙 · 5개 분석기 · 결정적 <code>--autofix</code> · 180+15 테스트)와
-              실행 중 MCP <code>stdio JSON-RPC</code> 양방향 방어 프록시(<code>mcp-runtime-guard v0.1.0</code>, SHA-256 스키마 러그풀 차단 · 55 테스트)로
-              자체 640케이스 스위트, 내부 73개 운영 스킬, 그리고 11개 공개 벤더 모노레포 244개 번들을 교차 실측했습니다.
-            </p>
+            <p class="lead" data-r="hero.lead">정적 감사기는 자체 사례 640건, 운영 스킬 73개, 공개 번들 244개로 평가했습니다. 실행 중 통신을 검사하는 프록시는 별도로 테스트 55건을 통과했습니다.</p>
           </div>
           <aside class="res-meta-card" aria-label="연구 메타데이터">
             <dl>
@@ -90,6 +87,31 @@
             </dl>
           </aside>
         </div>
+
+        <section class="dual" aria-label="Dual-layer AI agent security">
+          <div class="caption">AI AGENT SECURITY &nbsp; / &nbsp; MIT × 2</div>
+          <div class="flow">
+            <a href="../scanner/">
+              <b>01 &nbsp; PRE-INSTALL</b>
+              <strong>skill-audit-guard <small>v4.3.0</small></strong>
+              <span lang="ko">설치 전 정적 감사 · 70규칙 · MCP 도구 6개</span>
+              <span lang="en">Static audit · 70 rules · 6 MCP tools</span>
+              <code>--autofix · 180 PASS + 15 subtests</code>
+              <em lang="ko">브라우저판 46규칙 체험 ↗</em><em lang="en">Try the 46-rule web scanner ↗</em>
+            </a>
+            <i aria-hidden="true">→</i>
+            <a href="../mcp-runtime/">
+              <b>02 &nbsp; RUNTIME</b>
+              <strong>mcp-runtime-guard <small>v0.1.0</small></strong>
+              <span lang="ko">도구 정의 변경 감지 · 위험 인자 차단</span>
+              <span lang="en">Detect definition drift and block risky arguments</span>
+              <code>Client ⇄ stdio proxy ⇄ Server · SHA-256 · 55 PASS</code>
+              <em lang="ko">MCP 호출 시뮬레이션 ↗</em><em lang="en">Simulate an MCP call ↗</em>
+            </a>
+          </div>
+          <div class="links"><a href="../docs/DUAL_LAYER_AGENT_SECURITY.md">Case study · 한국어 / EN ↗</a>
+            <a href="../research/">Research ↗</a><a href="../mcp-inspector/">MCP Inspector ↗</a></div>
+        </section>
 
         <div class="res-kpi-strip" aria-label="핵심 실측 지표">
           <div class="res-kpi">
@@ -187,7 +209,7 @@
               <div class="mcell is-good"><span>True Negative (Benign → PASS)</span><strong class="mono" id="cm-tn">228</strong></div>
             </div>
             <p class="mono" id="cm-summary" style="font-size:0.86rem;color:var(--accent,#0f5c48);font-weight:600;margin:0.5rem 0 0;">
-              Precision: 1.000 · Recall: 1.000 · F1: 1.000 · 70 Rules · Unit Tests: 160 PASS + 15 subtests
+              Precision: 1.000 · Recall: 1.000 · F1: 1.000 · 70 Rules · Unit Tests: 180 PASS + 15 subtests
             </p>
           </div>
 

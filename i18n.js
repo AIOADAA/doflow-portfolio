@@ -63,7 +63,7 @@
 
     "metrics.eyebrow": "01 · Verified Engineering Results",
     "metrics.title": "Measured security accuracy and hardened runtime",
-    "metrics.lead": "Dual-layer AI agent security results: skill-audit-guard v4.3.0 (70 rules, 640/640 suite, 180+15 PASS, 244 wild bundles, 37-case live LLM study) + mcp-runtime-guard v0.1.0 (stdio proxy, 55 PASS).",
+    "metrics.lead": "Check a skill before installing it. Then verify each MCP exchange while it runs.",
 
     "m1.tag": "SKILL-AUDIT-GUARD V4.3.0 · 70 RULES",
     "m1.badge": "640/640 · F1 1.000",

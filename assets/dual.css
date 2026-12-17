@@ -1,0 +1,14 @@
+.dual{margin:24px 0 40px;padding:clamp(16px,3vw,32px);background:#101617;color:#f5f7f7;border:1px solid #334142;border-radius:16px;text-align:left;overflow-wrap:anywhere}
+.dual .caption,.dual b,.dual code{font:500 13px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.dual .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:14px;margin:20px 0}
+.dual .flow a{display:flex;flex-direction:column;gap:10px;border:1px solid #435052;border-radius:10px;padding:clamp(14px,2vw,26px);color:inherit;text-decoration:none;background:#171e20}
+.dual .flow a:is(:hover,:focus-visible){border-color:#83edcd;background:#1b2928}
+.dual strong{font-size:clamp(18px,2vw,26px);letter-spacing:-.03em;line-height:1.3}
+.dual small,.dual code{color:#b9c8cc;font-size:13px}
+.dual b,.dual i,.dual em,.dual .links a{color:#83edcd;font-style:normal}
+.dual i{align-self:center;font-size:24px}
+.dual em{margin-top:auto;padding-top:12px}
+.dual .links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+html:lang(en) .dual [lang=ko],html:lang(ko) .dual [lang=en]{display:none}
+@media(max-width:860px){.dual .flow{grid-template-columns:minmax(0,1fr);gap:6px}.dual i{justify-self:center;transform:rotate(90deg);line-height:1.2}}
+.dual .flow a code{background:transparent;color:#cedcde;border:0;padding:0;white-space:normal}

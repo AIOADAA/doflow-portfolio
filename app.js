@@ -434,7 +434,7 @@
     {
       project: "skill-audit-guard v4.3.0",
       category: "AI 에이전트 스킬 · MCP 심층 보안 감사",
-      metric: "640/640 F1 1.000 · 160 PASS · 70규칙 · 자동 정화(--autofix) · 11모노레포(244번들)",
+      metric: "640/640 F1 1.000 · 180 PASS + 15 subtests · 70규칙 · 자동 정화(--autofix) · 11모노레포(244번들)",
       ops: "MIT · CycloneDX 1.5 · HTML 2.0 · MCP 비주얼 인스펙터",
       href: "./scanner/",
       cta: "보안 스캐너 체험 ↗",

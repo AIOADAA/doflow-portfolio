@@ -53,7 +53,7 @@
     all: {
       tp: 412, fp: 0, fn: 0, tn: 228,
       cmd: "python -m benchmarks.adversarial_200 && python -m benchmarks.redteam_evasion && python -m benchmarks.supply_chain_60 && python -m benchmarks.v33_50rule_suite && python -m benchmarks.v34_remediation_suite && python -m benchmarks.v40_deep_analysis_suite && python -m benchmarks.v41_deserialization_ssrf_suite && python -m benchmarks.v42_indirect_webhook_suite && python -m benchmarks.v43_autofix_70rule_suite",
-      summary: "640/640 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 70 Rules · Unit Tests: 160 PASS + 15 subtests",
+      summary: "640/640 Matched · Precision 1.000 · Recall 1.000 · F1 1.000 · 70 Rules · Unit Tests: 180 PASS + 15 subtests",
       layers: ["Deterministic Auto-Fix (--autofix)", "SQL/NoSQL Injection & SSH Key Tamper", "Env Dump, Agent Loop DoS & Screen Spy", "Indirect Prompt Injection", "Binary Droppers & Exfil Webhooks", "Pickle/YAML/Torch Deserialization", "RFC-1918 & Tailscale SSRF", "Shell Obfuscation & JS Secret Egress", "Cross-File Kill-Chain Graph", "Python AST Taint", "Unicode/Homoglyph/Base64", "MCP Schema/Transport/Shadow"],
     },
     adv200: {
@@ -150,9 +150,10 @@
     "nav.scanner": "Skill Scanner",
     "nav.workbench": "Workbench",
     "nav.paper": "Full Paper ↗",
-    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V4.0.0",
+    "hero.eyebrow": "EMPIRICAL AI SECURITY RESEARCH // V4.3.0 + V0.1.0",
     "hero.title": "Measuring Prompt-Injection & Supply-Chain Risk in Third-Party AI Agent Skills & MCP",
-    "hero.lead": "Using an offline, zero-dependency 5-analyzer auditor, CycloneDX 1.5 SBOM exporter & 5-tool MCP server (skill-audit-guard v4.0.0, 60 rules), we evaluate 500 labeled benchmark cases, 73 internal production skills, 244 real vendor bundles across 11 public monorepos, and a 37-case 3-model live LLM-as-Judge study.",
+    "nav.runtime": "Runtime guard",
+    "hero.lead": "The static auditor was evaluated on 640 curated cases, 73 internal skills and 244 public bundles. The runtime proxy has a separate suite of 55 tests.",
     "meta.author.k": "Author · Affiliation",
     "meta.author.v": "Dohyeon Kim (AIOADAA) · Information Security, Chosun Univ.",
     "meta.engine.k": "Audit Engine",
