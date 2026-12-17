@@ -1,0 +1,317 @@
+/* DoFlow 10-Second Freelance Estimator Stylesheet — aligns with ../styles.css */
+
+.quote-shell {
+  padding: var(--sp-10) 0 var(--sp-16);
+}
+
+.quote-hero {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: var(--sp-6);
+  margin-bottom: var(--sp-8);
+}
+
+.quote-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--sp-2);
+}
+
+.quote-hero h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0 0 var(--sp-3);
+}
+
+.quote-lead {
+  color: var(--ink-muted);
+  max-width: 68ch;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+.quote-step {
+  margin-bottom: var(--sp-8);
+}
+
+.quote-step-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 var(--sp-3);
+}
+
+.quote-step-num {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.q-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.q-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--sp-1);
+  padding: var(--sp-4);
+  min-height: 108px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.q-card:hover {
+  border-color: var(--accent);
+}
+
+.q-card.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.q-card-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.q-card-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.q-card-meta {
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.q-chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.q-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.q-chip:hover {
+  border-color: var(--accent);
+}
+
+.q-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.q-chip-badge {
+  font-size: 0.78rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.q-note {
+  width: 100%;
+  min-height: 84px;
+  padding: var(--sp-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.quote-summary {
+  position: sticky;
+  top: 84px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: var(--sp-6);
+}
+
+.q-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--sp-4);
+}
+
+.q-kpi-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  margin-bottom: var(--sp-1);
+}
+
+.q-kpi-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.q-kpi-val.accent {
+  color: var(--accent);
+}
+
+.q-savings-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--pass-bg);
+  color: var(--pass-fg);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: var(--sp-4);
+}
+
+.q-deliverables {
+  margin: 0 0 var(--sp-4);
+  padding-left: var(--sp-5);
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.q-brief-box {
+  width: 100%;
+  min-height: 148px;
+  padding: var(--sp-3);
+  border: 1px solid var(--code-rule);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.q-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.q-actions .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.q-copy-status {
+  min-height: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin: var(--sp-2) 0 0;
+}
+
+.q-trust-note {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  line-height: 1.5;
+}
+
+html[data-theme="dark"] .q-card,
+html[data-theme="dark"] .q-chip,
+html[data-theme="dark"] .q-note,
+html[data-theme="dark"] .quote-summary {
+  background: #171a1f;
+  color: #e8ecf2;
+  border-color: #2b313a;
+}
+
+html[data-theme="dark"] .q-card.is-active,
+html[data-theme="dark"] .q-chip.is-active {
+  background: #132c24;
+  border-color: #34d399;
+}
+
+html[data-theme="dark"] .q-card-desc,
+html[data-theme="dark"] .q-deliverables,
+html[data-theme="dark"] .quote-lead {
+  color: #a9b3c1;
+}
+
+html[data-theme="dark"] .q-kpi-val {
+  color: #f3f6fa;
+}
+
+html[data-theme="dark"] .q-kpi-val.accent,
+html[data-theme="dark"] .q-card-meta,
+html[data-theme="dark"] .q-chip-badge,
+html[data-theme="dark"] .quote-eyebrow {
+  color: #34d399;
+}
+
+@media (max-width: 900px) {
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+  .quote-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .q-cards,
+  .q-kpis,
+  .q-actions {
+    grid-template-columns: 1fr;
+  }
+}

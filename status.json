@@ -1,6 +1,6 @@
 {
   "schema": "doflow-public-status/v1",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "studio": "DoFlow Studio (AIOADAA)",
   "author": "Dohyeon Kim — Information Security, Chosun University",
   "dual_layer_security_stack": {
@@ -109,6 +109,7 @@
     "mcp_visual_inspector": "https://aioadaa.github.io/doflow-portfolio/mcp-inspector/",
     "research_lab": "https://aioadaa.github.io/doflow-portfolio/research/",
     "ctf_workbench": "https://aioadaa.github.io/doflow-portfolio/workbench/",
-    "security_spec": "https://aioadaa.github.io/doflow-portfolio/security/"
+    "security_spec": "https://aioadaa.github.io/doflow-portfolio/security/",
+    "quote_calculator": "https://aioadaa.github.io/doflow-portfolio/quote/"
   }
 }
