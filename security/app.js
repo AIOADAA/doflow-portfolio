@@ -154,11 +154,11 @@
     "s2.title": "Threat Model to Control Matrix",
     "s2.lead": "Real attack surfaces in agent automation mapped 1:1 to deterministic code and infrastructure controls.",
     "flt.all": "All",
-    "s3.eyebrow": "03 · VERIFY LIVE",
-    "s3.title": "Test the static security tools in your browser",
-    "s3.lead": "Upload a local SKILL.md to export a SARIF 2.1.0 report, or try the zero-server order reconciler.",
-    "s3.cta1": "Open SKILL.md Scanner",
-    "s3.cta2": "Open Local Reconciler",
+    "s3.eyebrow": "04 · VERIFY LIVE",
+    "s3.title": "Test the dual-layer security tools in your browser",
+    "s3.lead": "Run the v4.3.0 static SKILL.md scanner (46 rules + 1-click Auto-Fix & SARIF 2.1.0) or simulate the mcp-runtime-guard v0.1.0 stdio proxy locally.",
+    "s3.cta1": "Open v4.3.0 Skill Scanner",
+    "s3.cta2": "Open CTF Security Workbench",
     "ftr.sub": "White-Box Security Architecture Case Study",
   };
 
