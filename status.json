@@ -5,8 +5,8 @@
   "author": "Dohyeon Kim — Information Security, Chosun University",
   "dual_layer_security_stack": {
     "layer_1_pre_install": "skill-audit-guard v4.3.0 (Static Audit & Deterministic Auto-Fix)",
-    "layer_2_runtime_proxy": "mcp-runtime-guard v0.1.0 (Bidirectional stdio JSON-RPC Guard)",
-    "combined_tests": "235 pytest PASS + 15 subtests (0 runtime dependencies, Ruff 0 errors)",
+    "layer_2_runtime_proxy": "mcp-runtime-guard v0.2.0 (Bidirectional stdio JSON-RPC Guard + CLI wrap/doctor/report)",
+    "combined_tests": "318 pytest PASS + 15 subtests (0 runtime dependencies, Ruff 0 errors)",
     "flow": [
       {
         "stage": "pre-install",
@@ -19,7 +19,7 @@
       {
         "stage": "runtime",
         "tool": "mcp-runtime-guard",
-        "tests": 55,
+        "tests": 138,
         "transport": "client <-> stdio proxy <-> server",
         "route": "mcp-runtime/"
       }
@@ -87,20 +87,21 @@
   },
   "mcp_runtime_guard": {
     "name": "mcp-runtime-guard",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "runtime_dependencies": 0,
-    "transport": "MCP stdio JSON-RPC 2.0 bidirectional proxy",
+    "repo": "https://github.com/AIOADAA/mcp-runtime-guard",
+    "transport": "MCP stdio JSON-RPC 2.0 bidirectional request & response proxy",
     "controls": [
       "Persistent SHA-256 full tool definition baseline pinning (rug-pull detection)",
-      "3-pass NFKC + URL-unquote path traversal blocking",
+      "3-pass NFKC + URL-unquote path traversal blocking (POSIX + Windows UNC)",
       "Strict duplicate JSON key smuggling rejection",
       "Shell metacharacter guard on command/shell/script/args fields",
-      "Secret blocking with optional [REDACTED] masking of tools/call argument values",
-      "Content-free JSONL operational audit log"
+      "Bidirectional secret blocking/masking + response hidden Unicode & prompt-injection detection",
+      "Policy profiles (strict/balanced/audit-only), rate limiting, wrap/unwrap/doctor/report CLI & offline HTML audit dashboard"
     ],
-    "unit_tests": "55 PASS",
-    "python_verified": "3.12 (offline wheel verified)"
+    "unit_tests": "138 PASS",
+    "python_verified": "3.11/3.12/3.13 CI matrix (Windows + Ubuntu)"
   },
   "live_tools": {
     "home": "https://aioadaa.github.io/doflow-portfolio/",

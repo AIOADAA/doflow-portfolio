@@ -6,7 +6,7 @@
   <title>DoFlow(도플로우) — 월 0원 업무 자동화 · 에이전트 스킬 보안 검사</title>
   <meta
     name="description"
-    content="이중 계층 AI 에이전트 보안 스택(skill-audit-guard v4.3.0 70규칙·640/640 F1 1.000·180+15 PASS + mcp-runtime-guard v0.1.0 55 PASS)과 월 0원 업무 자동화 스튜디오. 스킬 스캐너·MCP 인스펙터·MCP 런타임 가드·CTF 워크벤치를 브라우저에서 바로 검증할 수 있습니다."
+    content="이중 계층 AI 에이전트 보안 스택(skill-audit-guard v4.3.0 70규칙·640/640 F1 1.000·180+15 PASS + mcp-runtime-guard v0.2.0 138 PASS)과 월 0원 업무 자동화 스튜디오. 스킬 스캐너·MCP 인스펙터·MCP 런타임 가드·10초 견적 계산기를 브라우저에서 바로 검증할 수 있습니다."
   />
   <link rel="canonical" href="https://aioadaa.github.io/doflow-portfolio/" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="DoFlow(도플로우) — 월 0원 업무 자동화 · 정적 보안 엔지니어링" />
   <meta
     property="og:description"
-    content="이중 계층 AI 에이전트 보안 스택: skill-audit-guard v4.3.0 (70규칙 · 640/640 · --autofix · 180+15 PASS) + mcp-runtime-guard v0.1.0 (MCP stdio 프록시 · 55 PASS) 및 12개 라이브 웹 도구."
+    content="이중 계층 AI 에이전트 보안 스택: skill-audit-guard v4.3.0 (70규칙 · 640/640 · --autofix · 180+15 PASS) + mcp-runtime-guard v0.2.0 (양방향 MCP stdio 프록시 · 138 PASS) 및 13개 라이브 웹 도구."
   />
   <meta property="og:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
   <meta property="og:image:type" content="image/svg+xml" />
@@ -30,7 +30,7 @@
   <meta name="twitter:title" content="DoFlow — Zero-Cost Automation & Static Security Engineering" />
   <meta
     name="twitter:description"
-    content="Dual-Layer AI Agent Security Stack: skill-audit-guard v4.3.0 (70 rules, 180+15 PASS, --autofix) + mcp-runtime-guard v0.1.0 (stdio proxy, 55 PASS) & 12 zero-server web tools."
+    content="Dual-Layer AI Agent Security Stack: skill-audit-guard v4.3.0 (70 rules, 180+15 PASS, --autofix) + mcp-runtime-guard v0.2.0 (bidirectional stdio proxy, 138 PASS) & 13 zero-server web tools."
   />
   <meta name="twitter:image" content="https://aioadaa.github.io/doflow-portfolio/assets/og-preview.svg" />
 
@@ -378,10 +378,10 @@
             <i aria-hidden="true">→</i>
             <a href="./mcp-runtime/">
               <b>02 &nbsp; RUNTIME</b>
-              <strong>mcp-runtime-guard <small>v0.1.0</small></strong>
-              <span lang="ko">도구 정의 변경 감지 · 위험 인자 차단</span>
-              <span lang="en">Detect definition drift and block risky arguments</span>
-              <code>Client ⇄ stdio proxy ⇄ Server · SHA-256 · 55 PASS</code>
+              <strong>mcp-runtime-guard <small>v0.2.0</small></strong>
+              <span lang="ko">양방향 요청·응답 감시 · wrap/doctor/report CLI</span>
+              <span lang="en">Bidirectional request/response guard · wrap/doctor/report CLI</span>
+              <code>Client ⇄ stdio proxy ⇄ Server · SHA-256 · 138 PASS</code>
               <em lang="ko">MCP 호출 시뮬레이션 ↗</em><em lang="en">Simulate an MCP call ↗</em>
             </a>
           </div>
@@ -419,7 +419,7 @@
               </div>
               <div class="eng-spec-row">
                 <dt data-i18n="m1.r2.k">v4.3.0 + 런타임</dt>
-                <dd data-i18n-html="m1.r2.v">결정적 자동 정화(<code>--autofix</code>) · 6도구 MCP 서버 · <code>mcp-runtime-guard v0.1.0</code>(SHA-256 러그풀 차단·55 PASS) 연동</dd>
+                <dd data-i18n-html="m1.r2.v">결정적 자동 정화(<code>--autofix</code>) · 6도구 MCP 서버 · <code>mcp-runtime-guard v0.2.0</code>(양방향 가드·CLI·138 PASS) 연동</dd>
               </div>
               <div class="eng-spec-row">
                 <dt data-i18n="m1.r3.k">리포터·생태계</dt>
@@ -803,7 +803,7 @@
               </div>
               <div>
                 <dt class="label" data-i18n="p2.s2.k">v4.3.0 실측</dt>
-                <dd data-i18n="p2.s2.v">70규칙 · 640/640 회귀 스위트(F1 1.000) · 180 PASS + 15 subtests · 야생 244번들 검증 + mcp-runtime-guard 55 PASS</dd>
+                <dd data-i18n="p2.s2.v">70규칙 · 640/640 회귀 스위트(F1 1.000) · 180 PASS + 15 subtests · 야생 244번들 검증 + mcp-runtime-guard v0.2.0 138 PASS</dd>
               </div>
               <div>
                 <dt class="label" data-i18n="p2.s3.k">확장 기능</dt>

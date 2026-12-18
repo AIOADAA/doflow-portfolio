@@ -156,7 +156,7 @@
     "flt.all": "All",
     "s3.eyebrow": "04 · VERIFY LIVE",
     "s3.title": "Test the dual-layer security tools in your browser",
-    "s3.lead": "Run the v4.3.0 static SKILL.md scanner (46 rules + 1-click Auto-Fix & SARIF 2.1.0) or simulate the mcp-runtime-guard v0.1.0 stdio proxy locally.",
+    "s3.lead": "Run the v4.3.0 static SKILL.md scanner (46 rules + 1-click Auto-Fix & SARIF 2.1.0) or simulate the mcp-runtime-guard v0.2.0 bidirectional stdio proxy locally.",
     "s3.cta1": "Open v4.3.0 Skill Scanner",
     "s3.cta2": "Open CTF Security Workbench",
     "ftr.sub": "White-Box Security Architecture Case Study",
